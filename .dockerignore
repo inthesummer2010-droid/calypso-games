@@ -33,3 +33,5 @@
 !oauth-providers.cjs
 !oauth-flows.cjs
 !service-monitor.cjs
+!web-assets
+!web-assets/**

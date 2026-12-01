@@ -13,6 +13,21 @@ function verify(root=__dirname){
   for(const name of entries.slice(0,-1))required.add(name.replace(/^\.\//,''));
  }
  if(required.has('royal-cards')){required.add('royal-cards/runtime-manifest.json');try{const manifest=JSON.parse(read('royal-cards/runtime-manifest.json'));for(const [file,hash]of Object.entries(manifest)){if(file.includes('..')||file.startsWith('/')){errors.push('Ungültiger Royal-Ressourcenpfad');continue;}const name='royal-cards/'+file;required.add(name);try{if(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,name))).digest('hex')!==hash)errors.push('Royal-Ressource veraltet: '+name);}catch{errors.push('Royal-Ressource fehlt: '+name);}}if(Object.keys(manifest).filter(n=>n.endsWith('.svg')).length!==52)errors.push('Royal-Kartenbestand ist unvollständig');}catch{errors.push('Royal-Ressourcenmanifest fehlt oder ist ungültig');}}
+ if(required.has('web-assets')){
+  required.add('web-assets/index.html');required.add('web-assets/manifest.json');
+  try{
+   const manifest=JSON.parse(read('web-assets/manifest.json')),names=Object.keys(manifest).sort();
+   const html=read('web-assets/index.html'),references=[...new Set(Array.from(html.matchAll(/\/web-assets\/([a-z-]+\.[a-f0-9]{64}\.(?:webp|png))/g),m=>m[1]))].sort();
+   if(names.length!==14||JSON.stringify(names)!==JSON.stringify(references))throw Error('HTML und Bildmanifest stimmen nicht überein');
+   for(const name of names){
+    const match=name.match(/^[a-z]+(?:-[a-z]+)?\.([a-f0-9]{64})\.(?:webp|png)$/);
+    if(!match||match[1]!==manifest[name])throw Error('Ungültiger Bildpfad: '+name);
+    const file='web-assets/'+name;required.add(file);
+    const hash=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
+    if(hash!==match[1])throw Error('Beschädigte Bilddatei: '+name);
+   }
+  }catch(error){errors.push('Web-Bilder unvollständig: '+error.message);}
+ }
  if(required.has('music')){
   required.add('music/manifest.json');required.add('music/CREDITS.txt');
   try{const catalogue=JSON.parse(read('music/manifest.json'));if(catalogue.publication?.status!=='licensed')throw new Error('Keine dokumentierte Veröffentlichungsfreigabe – Musik nicht paketieren');const ids=new Set(['hub','arena','snake','breaker','rally','orbit','salvage','prism','cloud','tower','crystalrun','newyork','minigolf','royal']);

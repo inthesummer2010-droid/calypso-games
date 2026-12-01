@@ -343,6 +343,12 @@ function createServer(options={}){
       json(res,200,{rooms:rooms.publicRooms(game,capacity)});return;
     }
     if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
+    if(/^\/web-assets\/(?:[a-z]+(?:-[a-z]+)?\.[a-f0-9]{64}\.webp|ny-city\.[a-f0-9]{64}\.png)$/.test(url.pathname)){
+      const file=path.join(__dirname,url.pathname.slice(1)),stat=fs.statSync(file,{throwIfNoEntry:false});
+      if(!stat?.isFile()){json(res,404,{error:'Not found'});return;}
+      res.writeHead(200,{'Content-Type':file.endsWith('.png')?'image/png':'image/webp','Content-Length':stat.size,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'});
+      if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;
+    }
     if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!fs.existsSync(file)){json(res,404,{error:'not_found'});return;}res.writeHead(200,{'Content-Type':url.pathname.endsWith('.png')?'image/png':'image/svg+xml','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;}
     if(url.pathname.startsWith('/royal-cards/')){const name=url.pathname.slice(1);if(!/^royal-cards\/(?:CREDITS\.txt|[a-z][a-z0-9-]*\.(?:html|js|css|txt)|assets\/(?:cards|kenney)\/[a-zA-Z0-9_-]+\.(?:svg|png|ogg|txt)|assets\/royale-room\.webp)$/.test(name)){json(res,404,{error:'not_found'});return;}const file=path.join(__dirname,name);if(!fs.existsSync(file)){json(res,404,{error:'not_found'});return;}const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8'}[path.extname(file)];res.writeHead(200,{'Content-Type':mime,'Cache-Control':/\.(html|js|css)$/.test(file)?'no-cache':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;}
     // Withdrawn pending a purchased output license; never serve stale deployed files.
@@ -351,7 +357,7 @@ function createServer(options={}){
     if(url.pathname==='/online-config.json'){json(res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
     if(url.pathname==='/'||url.pathname==='/index.html'||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
       // Explicit allowlist: neither source, configuration secrets nor user paths are served.
-      const file=path.join(__dirname,'index.html');if(!fs.existsSync(file)){json(res,503,{error:'Build index.html first.'});return;}
+      const file=path.join(__dirname,'web-assets','index.html');if(!fs.existsSync(file)){json(res,503,{error:'Build index.html first.'});return;}
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;
     }json(res,404,{error:'Not found'});
   });
