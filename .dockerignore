@@ -35,3 +35,6 @@
 !service-monitor.cjs
 !web-assets
 !web-assets/**
+
+!spiele
+!spiele/**

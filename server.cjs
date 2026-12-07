@@ -1,6 +1,6 @@
 const Unlocks=require('./arcade-unlocks.js');
 'use strict';
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const {WebSocketServer}=require('ws'),QRCode=require('qrcode'),{Rally}=require('./arcade.js'),{Model:SnakeModel,DEFAULTS:SnakeDefaults}=require('./snake.js'),{TowerDefense}=require('./bonus-games.js'),{Model:MinigolfModel}=require('./minigolf.js');
 const {createSocial}=require('./social-server.cjs');
 const {Model:SalvageModel}=require('./neon-salvage-model.js');
@@ -24,6 +24,33 @@ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randomCode=()=>Array.from({length:6},()=>alphabet[crypto.randomInt(alphabet.length)]).join('');
 const token=()=>crypto.randomBytes(24).toString('hex');
 const GAME_TYPES=new Set(['rally','snake','tower','minigolf','salvage','arena-catch','arena-zombie','arena-boss']);
+const COMPRESSIBLE_MIME=/^(?:text\/(?:html|css|javascript|plain)|application\/json|image\/svg\+xml)(?:;|$)/;
+const BROTLI_OPTS={params:{[zlib.constants.BROTLI_PARAM_QUALITY]:5,[zlib.constants.BROTLI_PARAM_MODE]:zlib.constants.BROTLI_MODE_TEXT}};
+function pickEncoding(req){
+  const raw=String(req.headers['accept-encoding']||'').toLowerCase();if(!raw)return null;
+  const weights=new Map();
+  for(const part of raw.split(',')){
+    const [enc,...params]=part.trim().split(';');if(!enc)continue;
+    let q=1;for(const p of params){const m=p.trim().match(/^q=([0-9.]+)$/);if(m)q=Number(m[1]);}
+    if(Number.isFinite(q))weights.set(enc.trim(),q);
+  }
+  const br=weights.get('br')||0,gz=weights.get('gzip')||0;
+  return br>0&&br>=gz?'br':gz>0?'gzip':null;
+}
+function weakEtag(stat){return `W/"${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;}
+function etagMatches(header,etag){
+  if(typeof header!=='string'||!header.trim())return false;
+  if(header.trim()==='*')return true;
+  const norm=t=>t.trim().replace(/^W\//,''),target=norm(etag);
+  return header.split(',').some(part=>norm(part)===target);
+}
+function compressBuffer(buf,enc){
+  return new Promise((resolve,reject)=>{
+    const cb=(err,out)=>err?reject(err):resolve(out);
+    if(enc==='br')zlib.brotliCompress(buf,BROTLI_OPTS,cb);
+    else zlib.gzip(buf,{level:6},cb);
+  });
+}
 
 // Rally and Snake keep their original models on the server. Ultimate Arena
 // keeps the original browser state machine authoritative; this server only
@@ -321,11 +348,86 @@ function createServer(options={}){
   const rooms=new Rooms({siteUrl:site.href,maxRooms,maxRoomsPerAddress,...options.rooms,send:safeSend});
   const base=()=>external?.href||`http://127.0.0.1:${server.address().port}/`;
   const wsUrl=()=>{const u=new URL('/play',base());u.protocol=u.protocol==='https:'?'wss:':'ws:';return u.href;};
+  // Framing only by this site; no plugins or foreign <base>. Scripts stay inline, so no script-src here.
+  const pageHeaders={'X-Frame-Options':'SAMEORIGIN','Content-Security-Policy':"base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()',...(local?{}:{'Strict-Transport-Security':'max-age=31536000'})};
   const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));};
+  const compressedCache=new Map(),compressInFlight=new Map();let compressedBytes=0;
+  const MAX_CACHE_ENTRIES=32,MAX_CACHE_BYTES=16*1024*1024;
+  function cacheCompressed(key,buf){
+    if(buf.length>MAX_CACHE_BYTES)return;
+    if(compressedCache.has(key)){compressedBytes-=compressedCache.get(key).length;compressedCache.delete(key);}
+    while(compressedCache.size>=MAX_CACHE_ENTRIES||compressedBytes+buf.length>MAX_CACHE_BYTES){
+      const oldest=compressedCache.keys().next().value;if(oldest===undefined)break;
+      compressedBytes-=compressedCache.get(oldest).length;compressedCache.delete(oldest);
+    }
+    compressedCache.set(key,buf);compressedBytes+=buf.length;
+  }
+  function getCompressed(file,stat,enc){
+    const key=`${file}\0${stat.size}\0${Math.trunc(stat.mtimeMs)}\0${enc}`;
+    const hit=compressedCache.get(key);if(hit)return Promise.resolve(hit);
+    let pending=compressInFlight.get(key);
+    if(!pending){
+      pending=fs.promises.readFile(file).then(buf=>compressBuffer(buf,enc)).then(out=>{cacheCompressed(key,out);return out;}).finally(()=>compressInFlight.delete(key));
+      compressInFlight.set(key,pending);
+    }
+    return pending;
+  }
+  // Compress public JSON responses when requested; social/account routes stay untouched.
+  const sendJson=(req,res,status,value,extraHeaders={})=>{
+    const raw=Buffer.from(JSON.stringify(value));
+    const enc=(req.method==='GET'||req.method==='HEAD')&&raw.length<=65536?pickEncoding(req):null;
+    const body=enc==='br'?zlib.brotliCompressSync(raw,BROTLI_OPTS):enc==='gzip'?zlib.gzipSync(raw,{level:6}):raw;
+    const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Accept-Encoding','Content-Length':body.length,...(enc?{'Content-Encoding':enc}:{}),...extraHeaders};
+    res.writeHead(status,headers);res.end(req.method==='HEAD'?undefined:body);
+  };
+  function sendFile(req,res,file,{stat,mime,cacheControl,extraHeaders,acceptRanges=false}){
+    const info=stat||fs.statSync(file,{throwIfNoEntry:false});if(!info?.isFile())return false;
+    const etag=weakEtag(info),isRange=acceptRanges&&Boolean(req.headers.range);
+    const compressible=!isRange&&COMPRESSIBLE_MIME.test(mime)&&info.size>=256;
+    const headers={'Content-Type':mime,'Cache-Control':cacheControl,'X-Content-Type-Options':'nosniff','ETag':etag,...(compressible?{'Vary':'Accept-Encoding'}:{}),...(extraHeaders||{})};
+    if(!isRange&&etagMatches(req.headers['if-none-match'],etag)){res.writeHead(304,headers);res.end();return true;}
+    if(acceptRanges){
+      headers['Accept-Ranges']='bytes';
+      if(req.headers.range){
+        let start=0,end=info.size-1;
+        const range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
+        if(range&&(range[1]||range[2])){if(range[1]){start=Number(range[1]);end=range[2]?Math.min(Number(range[2]),end):end;}else start=Math.max(0,info.size-Number(range[2]));}
+        if(!range||!(range[1]||range[2])||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>end||start>=info.size||(!range[1]&&Number(range[2])===0)){res.writeHead(416,{...headers,'Content-Length':0,'Content-Range':'bytes */'+info.size});res.end();return true;}
+        res.writeHead(206,{...headers,'Content-Range':`bytes ${start}-${end}/${info.size}`,'Content-Length':end-start+1});
+        if(req.method==='HEAD')res.end();else fs.createReadStream(file,{start,end}).on('error',()=>res.destroy()).pipe(res);return true;
+      }
+    }
+    const enc=compressible?pickEncoding(req):null;
+    if(!enc){
+      res.writeHead(200,{...headers,'Content-Length':info.size});
+      if(req.method==='HEAD')res.end();else fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);return true;
+    }
+    getCompressed(file,info,enc).then(body=>{
+      if(res.destroyed||res.writableEnded)return;
+      res.writeHead(200,{...headers,'Content-Encoding':enc,'Content-Length':body.length});
+      res.end(req.method==='HEAD'?undefined:body);
+    }).catch(()=>{if(!res.headersSent)json(res,500,{error:'unavailable'});else res.destroy();});
+    return true;
+  }
   const monitor=require('./service-monitor.cjs').createMonitor();
   const server=http.createServer((req,res)=>{
     monitor.observe(req,res);
     let url;try{url=new URL(req.url,'http://internal');}catch{json(res,400,{error:'Invalid URL'});return;}
+    // Check the raw path before URL normalization can hide traversal segments.
+    if(req.url.startsWith('/spiele/schrottflitzer/')){
+      let raw;try{raw=decodeURIComponent(req.url.split('?')[0]);}catch{json(res,400,{error:'invalid_path'});return;}
+      if(raw.includes('\\')||raw.split('/').some(s=>s==='.'||s==='..')){json(res,404,{error:'not_found'});return;}
+    }
+    if(url.pathname.startsWith('/spiele/schrottflitzer/')&&url.pathname!=='/spiele/schrottflitzer/'){
+      let name;try{name=decodeURIComponent(url.pathname.slice('/spiele/schrottflitzer/'.length));}catch{json(res,400,{error:'invalid_path'});return;}
+      const mime={js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',svg:'image/svg+xml',json:'application/json; charset=utf-8',webp:'image/webp',png:'image/png',webm:'video/webm',mp4:'video/mp4'};
+      const ext=path.extname(name).slice(1),base=path.join(__dirname,'spiele','schrottflitzer');
+      if(!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.[a-z0-9]+$/.test(name)||!Object.hasOwn(mime,ext)){json(res,404,{error:'not_found'});return;}
+      const file=path.join(base,name);let stat;
+      try{if(!fs.realpathSync(file).startsWith(fs.realpathSync(base)+path.sep))throw Error();stat=fs.statSync(file);if(!stat.isFile())throw Error();}catch{json(res,404,{error:'not_found'});return;}
+      if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{'Allow':'GET, HEAD'});res.end();return;}
+      sendFile(req,res,file,{stat,mime:mime[ext],cacheControl:/^(js|css|json)$/.test(ext)?'no-cache':'public, max-age=604800',acceptRanges:ext==='mp4'||ext==='webm'});return;
+    }
     if(url.pathname==='/diagnostics'){
       const origin=req.headers.origin;if(req.method!=='POST'||!origin||!originAllowed(origin)){json(res,403,{error:'forbidden'});return;}
       if(!monitor.allowReport(clientAddress(req))){json(res,429,{error:'rate'});return;}if(!String(req.headers['content-type']||'').startsWith('application/json')){json(res,400,{error:'invalid_input'});return;}
@@ -340,25 +442,25 @@ function createServer(options={}){
       if(!rate(roomAttempts,'http:'+clientAddress(req),60,60000)){json(res,429,{error:'rate'});return;}
       const game=url.searchParams.get('game'),capacity=Number(url.searchParams.get('capacity'));
       if(!GAME_TYPES.has(game)||!rooms.validCapacity(game,capacity)){json(res,400,{error:'invalid_input'});return;}
-      json(res,200,{rooms:rooms.publicRooms(game,capacity)});return;
+      sendJson(req,res,200,{rooms:rooms.publicRooms(game,capacity)},origin?{'Vary':'Origin, Accept-Encoding'}:undefined);return;
     }
     if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
     if(/^\/web-assets\/(?:[a-z]+(?:-[a-z]+)?\.[a-f0-9]{64}\.webp|ny-city\.[a-f0-9]{64}\.png)$/.test(url.pathname)){
-      const file=path.join(__dirname,url.pathname.slice(1)),stat=fs.statSync(file,{throwIfNoEntry:false});
-      if(!stat?.isFile()){json(res,404,{error:'Not found'});return;}
-      res.writeHead(200,{'Content-Type':file.endsWith('.png')?'image/png':'image/webp','Content-Length':stat.size,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'});
-      if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;
+      const file=path.join(__dirname,url.pathname.slice(1));
+      if(!sendFile(req,res,file,{mime:file.endsWith('.png')?'image/png':'image/webp',cacheControl:'public, max-age=31536000, immutable'}))json(res,404,{error:'Not found'});
+      return;
     }
-    if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!fs.existsSync(file)){json(res,404,{error:'not_found'});return;}res.writeHead(200,{'Content-Type':url.pathname.endsWith('.png')?'image/png':'image/svg+xml','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;}
-    if(url.pathname.startsWith('/royal-cards/')){const name=url.pathname.slice(1);if(!/^royal-cards\/(?:CREDITS\.txt|[a-z][a-z0-9-]*\.(?:html|js|css|txt)|assets\/(?:cards|kenney)\/[a-zA-Z0-9_-]+\.(?:svg|png|ogg|txt)|assets\/royale-room\.webp)$/.test(name)){json(res,404,{error:'not_found'});return;}const file=path.join(__dirname,name);if(!fs.existsSync(file)){json(res,404,{error:'not_found'});return;}const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8'}[path.extname(file)];res.writeHead(200,{'Content-Type':mime,'Cache-Control':/\.(html|js|css)$/.test(file)?'no-cache':'public, max-age=86400','X-Content-Type-Options':'nosniff'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;}
+    if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!sendFile(req,res,file,{mime:url.pathname.endsWith('.png')?'image/png':'image/svg+xml',cacheControl:'public, max-age=604800'}))json(res,404,{error:'not_found'});return;}
+    if(url.pathname.startsWith('/royal-cards/')){const name=url.pathname.slice(1);if(!/^royal-cards\/(?:CREDITS\.txt|[a-z][a-z0-9-]*\.(?:html|js|css|txt)|assets\/(?:cards|kenney)\/[a-zA-Z0-9_-]+\.(?:svg|png|ogg|txt)|assets\/royale-room\.webp)$/.test(name)){json(res,404,{error:'not_found'});return;}const file=path.join(__dirname,name);const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8'}[path.extname(file)];if(!sendFile(req,res,file,{mime,cacheControl:/\.(html|js|css)$/.test(file)?'no-cache':/\.txt$/.test(file)?'public, max-age=86400':'public, max-age=604800',extraHeaders:file.endsWith('.html')?pageHeaders:undefined}))json(res,404,{error:'not_found'});return;}
     // Withdrawn pending a purchased output license; never serve stale deployed files.
     if(url.pathname.startsWith('/music/')){res.writeHead(410,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:JSON.stringify({error:'music_license_required'}));return;}
-    if(url.pathname==='/health'){json(res,200,{ok:true,protocol:1});return;}
-    if(url.pathname==='/online-config.json'){json(res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
-    if(url.pathname==='/'||url.pathname==='/index.html'||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
+    if(url.pathname==='/health'){sendJson(req,res,200,{ok:true,protocol:1});return;}
+    if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
+    if(url.pathname==='/'||url.pathname==='/index.html'||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal|schrottflitzer)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
       // Explicit allowlist: neither source, configuration secrets nor user paths are served.
-      const file=path.join(__dirname,'web-assets','index.html');if(!fs.existsSync(file)){json(res,503,{error:'Build index.html first.'});return;}
-      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);return;
+      const file=path.join(__dirname,'web-assets','index.html');
+      if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'no-referrer',...pageHeaders}}))json(res,503,{error:'Build index.html first.'});
+      return;
     }json(res,404,{error:'Not found'});
   });
   function originAllowed(origin){if(allowed.has(origin))return true;if(local){try{const u=new URL(origin);return u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.port===String(server.address().port);}catch{}}return false;}
@@ -406,7 +508,7 @@ function createServer(options={}){
   // Render routes traffic to the container network interface. Keep local tests
   // on loopback, but never let a production process bind only to localhost.
   const defaultHost=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');
-  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();for(const ws of connections)ws.terminate();wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();monitor.close();}};
+  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();monitor.close();}};
 }
 if(require.main===module){const app=createServer();app.listen().then(a=>console.log(`Arcade room server listening on port ${a.port}`));for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
 module.exports={Rooms,createServer,SnakeDuel,TowerCoop,MinigolfDuel,SalvageCoop,OriginalArenaRelay,clientAddress};

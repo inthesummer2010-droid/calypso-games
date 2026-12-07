@@ -13,7 +13,7 @@ function install(Store,ErrorType){
  Store.prototype.achievementSave=async function(code,db){const row=(await this.query('SELECT revision,progress,updated_at,reset_at FROM social_achievement_saves WHERE code=$1',[code],db))[0];return {schema:1,revision:Number(row?.revision||0),progress:row?.progress||{},updatedAt:Number(row?.updated_at||0),resetAt:Number(row?.reset_at||0)};};
  Store.prototype.resetAchievementSave=async function(code,db){const at=this.now();await this.query("INSERT INTO social_achievement_saves(code,revision,progress,updated_at,reset_at) VALUES($1,1,'{}'::jsonb,$2,$2) ON CONFLICT(code) DO UPDATE SET revision=social_achievement_saves.revision+1,progress='{}'::jsonb,updated_at=$2,reset_at=$2",[code,at],db);await this.query('DELETE FROM social_achievement_versions WHERE code=$1',[code],db);await this.query('DELETE FROM social_achievement_writes WHERE code=$1',[code],db);};
  Store.prototype.putAchievementSave=async function(code,body){
-  if(!body||Object.keys(body).some(k=>!['schema','baseRevision','writeId','progress'].includes(k))||body.schema!==1||!Number.isSafeInteger(body.baseRevision)||body.baseRevision<0||!(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i).test(body.writeId||''))fail('invalid_input');
+  if(!body||Object.keys(body).some(k=>!['schema','baseRevision','writeId','progress'].includes(k))||body.schema!==1||!Number.isSafeInteger(body.baseRevision)||body.baseRevision<0||!(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i).test(typeof body.writeId==='string'?body.writeId:''))fail('invalid_input');
   let input;try{input=rules.normalize(body.progress);}catch{fail('invalid_input');}
   const digest=crypto.createHash('sha256').update(JSON.stringify([body.baseRevision,Object.entries(input).sort()])).digest('hex');
   return this.transaction(async db=>{
@@ -27,6 +27,8 @@ function install(Store,ErrorType){
    await this.query('DELETE FROM social_achievement_versions WHERE code=$1 AND revision<$2',[code,revision-2],db);
    await this.query('INSERT INTO social_achievement_writes(code,id,payload_hash,response,created_at) VALUES($1,$2,$3,$4::jsonb,$5)',[code,body.writeId,digest,JSON.stringify(response),updatedAt],db);
    await this.query('DELETE FROM social_achievement_writes WHERE code=$1 AND created_at<$2',[code,updatedAt-8*864e5],db);
+   // Keep idempotency receipts bounded per account (20 writes/min would otherwise retain ~230k rows).
+   await this.query('DELETE FROM social_achievement_writes WHERE code=$1 AND id NOT IN (SELECT id FROM social_achievement_writes WHERE code=$1 ORDER BY created_at DESC LIMIT 200)',[code],db);
    return response;
   });
  };

@@ -18,7 +18,7 @@ function verify(root=__dirname){
   try{
    const manifest=JSON.parse(read('web-assets/manifest.json')),names=Object.keys(manifest).sort();
    const html=read('web-assets/index.html'),references=[...new Set(Array.from(html.matchAll(/\/web-assets\/([a-z-]+\.[a-f0-9]{64}\.(?:webp|png))/g),m=>m[1]))].sort();
-   if(names.length!==14||JSON.stringify(names)!==JSON.stringify(references))throw Error('HTML und Bildmanifest stimmen nicht überein');
+   if(names.length!==15||JSON.stringify(names)!==JSON.stringify(references))throw Error('HTML und Bildmanifest stimmen nicht überein');
    for(const name of names){
     const match=name.match(/^[a-z]+(?:-[a-z]+)?\.([a-f0-9]{64})\.(?:webp|png)$/);
     if(!match||match[1]!==manifest[name])throw Error('Ungültiger Bildpfad: '+name);
@@ -27,6 +27,11 @@ function verify(root=__dirname){
     if(hash!==match[1])throw Error('Beschädigte Bilddatei: '+name);
    }
   }catch(error){errors.push('Web-Bilder unvollständig: '+error.message);}
+ }
+ if(required.has('spiele')){
+  for(const name of ['schrottflitzer.js','schrottflitzer.css','preview.webm','preview.mp4','ASSETS.md','CREDITS.md','licenses/three.js-LICENSE.txt','licenses/CC0-1.0-Universal.txt','assets/audio/licenses/Kenney_Impact_Sounds_License.txt','assets/audio/licenses/Kenney_Interface_Sounds_License.txt','assets/audio/licenses/Kenney_Music_Jingles_License.txt'])required.add('spiele/schrottflitzer/'+name);
+  const audio='spiele/schrottflitzer/assets/audio';required.add(audio);
+  try{const files=fs.readdirSync(path.join(root,audio));if(!files.some(n=>/\.(mp3|ogg|wav)$/.test(n)))errors.push('Schrottflitzer-Audio fehlt');for(const n of files)required.add(audio+'/'+n);}catch{errors.push('Schrottflitzer-Audioordner fehlt');}
  }
  if(required.has('music')){
   required.add('music/manifest.json');required.add('music/CREDITS.txt');

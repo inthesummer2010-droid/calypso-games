@@ -72,7 +72,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    res.setHeader('Set-Cookie',cookieHeader(binding,600));return {nonce,clientId:googleAuth.clientId};
   }
   if(url.pathname==='/social/google/complete'&&req.method==='POST'){
-   if(Object.keys(body).some(k=>!['nonce','credential','password','newPassword'].includes(k))||!TOKEN.test(body.nonce||'')||typeof body.credential!=='string'||body.credential.length>8192)fail('invalid_input');
+   if(Object.keys(body).some(k=>!['nonce','credential','password','newPassword'].includes(k))||typeof body.nonce!=='string'||!TOKEN.test(body.nonce)||typeof body.credential!=='string'||body.credential.length>8192)fail('invalid_input');
    const key=sessionHash(body.nonce),challenge=googleChallenges.get(key);
    if(!cookie||!challenge||!['login','link','password'].includes(challenge.mode)||challenge.until<=now()||challenge.binding!==sessionHash(cookie))fail('google_invalid',401);
    // Consume before network/database work so parallel callbacks cannot replay.
@@ -107,7 +107,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    return sessionResult(account,session);
   }
   if(url.pathname==='/social/google/link-existing'&&req.method==='POST'){
-   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','identifier','password'].includes(k))||!TOKEN.test(body.registrationToken||'')||typeof body.identifier!=='string'||!body.identifier.trim()||body.identifier.trim().length>18)fail('invalid_input');
+   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','identifier','password'].includes(k))||typeof body.registrationToken!=='string'||!TOKEN.test(body.registrationToken)||typeof body.identifier!=='string'||!body.identifier.trim()||body.identifier.trim().length>18)fail('invalid_input');
    const key=sessionHash(body.registrationToken),pending=googleChallenges.get(key);
    if(!cookie||!pending||pending.mode!=='register'||pending.until<=now()||pending.binding!==sessionHash(cookie))fail('google_invalid',401);
    if(pending.inFlight)fail('rate',429);rate('google-link-existing:'+ip,10,60000);pending.inFlight=true;
@@ -116,7 +116,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    }finally{pending.inFlight=false;}
   }
   if(url.pathname==='/social/google/register'&&req.method==='POST'){
-   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','name','username','password','avatar','publicProfile'].includes(k))||!TOKEN.test(body.registrationToken||'')||'publicProfile'in body&&typeof body.publicProfile!=='boolean')fail('invalid_input');
+   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','name','username','password','avatar','publicProfile'].includes(k))||typeof body.registrationToken!=='string'||!TOKEN.test(body.registrationToken)||'publicProfile'in body&&typeof body.publicProfile!=='boolean')fail('invalid_input');
    const key=sessionHash(body.registrationToken),pending=googleChallenges.get(key);
    if(!cookie||!pending||pending.mode!=='register'||pending.until<=now()||pending.binding!==sessionHash(cookie))fail('google_invalid',401);
    if(pending.inFlight)fail('rate',429);
@@ -286,7 +286,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    }else{
     const {account,token}=await authenticateRequest(req),code=account.code;
     if(req.method==='POST'&&url.pathname==='/social/play'){
-     if(Object.keys(body).some(k=>!['device','tab','active'].includes(k))||!TOKEN.test(body.device||'')||!TOKEN.test(body.tab||'')||typeof body.active!=='boolean')fail('invalid_input');rate('play:'+code,120,60e3);
+     if(Object.keys(body).some(k=>!['device','tab','active'].includes(k))||typeof body.device!=='string'||!TOKEN.test(body.device)||typeof body.tab!=='string'||!TOKEN.test(body.tab)||typeof body.active!=='boolean')fail('invalid_input');rate('play:'+code,120,60e3);
      const hashes=await store.playSession(code,sessionHash(token),sessionHash(body.device),sessionHash(body.tab),body.active);prune();for(const h of hashes){if(displacedSessions.size>=10000)break;displacedSessions.set(h,now()+30*60e3);}if(hashes.length)revokeSockets(code,{hashes});value={ok:true};
     }
     else if(req.method==='POST'&&url.pathname==='/social/me/export'){
@@ -347,7 +347,9 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
     }else fail('not_found',404);
    }
    json(res,status,value);
-  }catch(error){const fallback=url.pathname==='/social/ad-policy'?{adsDisabled:true,exempt:false}:url.pathname==='/social/notice'?{active:false,messages:{de:'',en:'',fr:'',es:''},until:null,updatedAt:0}:url.pathname==='/social/salvage/leaderboard'?{enabled:false}:{};if(error instanceof SocialError)json(res,error.status,{error:error.code,...fallback});else{available=false;json(res,503,{error:'unavailable',...fallback});}}
+  }catch(error){const fallback=url.pathname==='/social/ad-policy'?{adsDisabled:true,exempt:false}:url.pathname==='/social/notice'?{active:false,messages:{de:'',en:'',fr:'',es:''},until:null,updatedAt:0}:url.pathname==='/social/salvage/leaderboard'?{enabled:false}:{};if(error instanceof SocialError)json(res,error.status,{error:error.code,...fallback});else{
+   // Input/type faults (TypeError, SQLSTATE 22/23) must not mark the database offline for everyone.
+   if(!(error instanceof TypeError||error instanceof RangeError||/^2[23]/.test(String(error?.code||''))))available=false;json(res,503,{error:'unavailable',...fallback});}}
   return true;
  }
  async function close(){closed=true;clearInterval(timer);rates.clear();presence.clear();adminSessions.clear();displacedSessions.clear();googleChallenges.clear();oauth.close();await initializing?.catch(()=>{});if(pool)await pool.end();}

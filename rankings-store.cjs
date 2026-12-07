@@ -42,7 +42,7 @@ function install(Store,SocialError){
    if(game==='salvage'&&cat.config.mode==='challenge'&&!(await this.playerAccess(code,db)).allLooks&&!Challenges.isUnlocked(await this.challengeProgress(code,db),cat.config.challengeId,cat.config.players))fail('challenge_locked',409);
    const id=crypto.randomUUID();await this.query('INSERT INTO arcade_runs(id,code,session_hash,category,started_at) VALUES($1,$2,$3,$4,$5)',[id,code,hash,cat.id,this.now()],db);return {id,category:cat};
   });},
-  async finishRun(code,hash,id,raw){if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id||''))fail('invalid_input');return this.transaction(async db=>{
+  async finishRun(code,hash,id,raw){if(typeof id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id))fail('invalid_input');return this.transaction(async db=>{
    const row=(await this.query('SELECT r.*,c.definition FROM arcade_runs r JOIN arcade_categories c ON c.id=r.category WHERE r.id=$1 AND r.code=$2 AND r.session_hash=$3 FOR UPDATE OF r',[id,code,hash],db))[0];if(!row)fail('not_found',404);if(row.finished_at!==null)return {...row.response,duplicate:true};
    const wall=this.now()-Number(row.started_at);if(wall<100||wall>86400000)fail('invalid_input');
    let normalized;try{normalized=Rules.result(row.definition,raw,wall);}catch{fail('invalid_input');}
