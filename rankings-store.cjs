@@ -17,6 +17,9 @@ ALTER TABLE arcade_bests ADD COLUMN IF NOT EXISTS details JSONB NOT NULL DEFAULT
 CREATE TABLE IF NOT EXISTS arcade_bests_by_trust(code TEXT NOT NULL REFERENCES social_accounts(code) ON DELETE CASCADE,category TEXT NOT NULL REFERENCES arcade_categories(id),verification TEXT NOT NULL CHECK(verification IN ('verified','reported')),value BIGINT NOT NULL,primary_value BIGINT NOT NULL,secondary_value BIGINT NOT NULL,elapsed_ms BIGINT NOT NULL,achieved_at BIGINT NOT NULL,team JSONB NOT NULL DEFAULT '[]',source TEXT NOT NULL,details JSONB NOT NULL DEFAULT '{}',PRIMARY KEY(code,category,verification));
 CREATE INDEX IF NOT EXISTS arcade_bests_verified_board ON arcade_bests_by_trust(category,verification,primary_value DESC,secondary_value DESC,achieved_at,code);
 CREATE INDEX IF NOT EXISTS arcade_bests_board ON arcade_bests(category,primary_value DESC,secondary_value DESC,achieved_at,code);
+-- Auftrag 2026-007 D (Hotspot 8): Suche "ist dieser Spieler im Team" ohne ganze Tabelle zu lesen
+CREATE INDEX IF NOT EXISTS arcade_bests_trust_team ON arcade_bests_by_trust USING GIN(team jsonb_path_ops);
+CREATE INDEX IF NOT EXISTS arcade_bests_team ON arcade_bests USING GIN(team jsonb_path_ops);
 CREATE TABLE IF NOT EXISTS arcade_challenges(code TEXT PRIMARY KEY REFERENCES social_accounts(code) ON DELETE CASCADE, progress JSONB NOT NULL DEFAULT '{"version":1,"records":{}}');
 `;
 function install(Store,SocialError){
@@ -74,7 +77,9 @@ function install(Store,SocialError){
   },
   async onlineResult(run){return this.transaction(async db=>{
    const cat=await this.rankingCategory(run.game,run.config,db),members=[];
-   for(const member of run.members){const a=(await this.query('SELECT code FROM social_sessions WHERE hash=$1 AND code=$2 AND expires_at>$3',[member.hash,member.code,this.now()],db))[0];if(a&&!members.some(x=>x.code===a.code))members.push(member);}
+   // Auftrag 2026-007 D (Hotspot 5): alle Sitzungen mit einer Abfrage statt einer pro Spieler
+   const live=new Set((await this.query('SELECT hash,code FROM social_sessions WHERE hash=ANY($1::text[]) AND expires_at>$2',[run.members.map(m=>m.hash),this.now()],db)).map(x=>x.hash+'\n'+x.code));
+   for(const member of run.members){if(live.has(member.hash+'\n'+member.code)&&!members.some(x=>x.code===member.code))members.push(member);}
    // A simulated match proves the score, not that a guest opponent is a
    // different account. Self-play stays playable without public PvP credit.
    if(run.game==='rally'&&cat.config.mode==='online'&&(cat.config.players!==2||run.members.length!==2||members.length!==2||new Set(members.map(m=>m.slot)).size!==2||!members.every(m=>m.slot===0||m.slot===1)))return {ok:true,results:[],reason:'distinct_opponents_required'};

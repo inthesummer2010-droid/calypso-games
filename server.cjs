@@ -1,5 +1,5 @@
-const Unlocks=require('./arcade-unlocks.js');
 'use strict';
+const Unlocks=require('./arcade-unlocks.js');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const {WebSocketServer}=require('ws'),QRCode=require('qrcode'),{Rally}=require('./arcade.js'),{Model:SnakeModel,DEFAULTS:SnakeDefaults}=require('./snake.js'),{TowerDefense}=require('./bonus-games.js'),{Model:MinigolfModel}=require('./minigolf.js');
 const {createSocial}=require('./social-server.cjs');
@@ -24,7 +24,9 @@ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randomCode=()=>Array.from({length:6},()=>alphabet[crypto.randomInt(alphabet.length)]).join('');
 const token=()=>crypto.randomBytes(24).toString('hex');
 const GAME_TYPES=new Set(['rally','snake','tower','minigolf','salvage','arena-catch','arena-zombie','arena-boss']);
-const COMPRESSIBLE_MIME=/^(?:text\/(?:html|css|javascript|plain)|application\/json|image\/svg\+xml)(?:;|$)/;
+// Auftrag 2026-007 A: Wer mehr als 128 KB ungesendete Daten staut (z. B. Ping-Flut, liest nicht), wird getrennt.
+const MAX_BUFFERED_BYTES=128*1024;
+const COMPRESSIBLE_MIME=/^(?:text\/(?:html|css|javascript|plain)|application\/json|application\/octet-stream|image\/svg\+xml)(?:;|$)/;
 const BROTLI_OPTS={params:{[zlib.constants.BROTLI_PARAM_QUALITY]:5,[zlib.constants.BROTLI_PARAM_MODE]:zlib.constants.BROTLI_MODE_TEXT}};
 function pickEncoding(req){
   const raw=String(req.headers['accept-encoding']||'').toLowerCase();if(!raw)return null;
@@ -200,7 +202,7 @@ function createGame(type,options={}){if(type==='snake')return new SnakeDuel(opti
 function publicUrl(value,local=false){const u=new URL(value);if(u.username||u.password||u.search||u.hash||!['https:',...(local?['http:']:[])].includes(u.protocol))throw Error('Use an HTTPS public URL without credentials, query or fragment.');return u;}
 
 class Rooms {
-  constructor({now=()=>Date.now(),send=(ws,msg)=>ws.send(JSON.stringify(msg)),maxRooms=100,maxRoomsPerAddress=8,roomMs=30*60e3,reconnectMs=30e3,siteUrl='https://calypso-games.onrender.com/',rankingsAvailable=()=>false,saveSalvageRun=async()=>({ok:false}),saveOnlineResult=async()=>({ok:false})}={}){
+  constructor({now=()=>Date.now(),send=(ws,msg,payload)=>ws.send(typeof payload==='string'?payload:JSON.stringify(msg)),maxRooms=100,maxRoomsPerAddress=8,roomMs=30*60e3,reconnectMs=30e3,siteUrl='https://calypso-games.onrender.com/',rankingsAvailable=()=>false,saveSalvageRun=async()=>({ok:false}),saveOnlineResult=async()=>({ok:false})}={}){
     Object.assign(this,{now,send,maxRooms,roomMs,reconnectMs,siteUrl,rankingsAvailable,saveSalvageRun,saveOnlineResult});this.rooms=new Map();this.members=new Map();this.pendingRankings=new Set();
     this.maxRoomsPerAddress=capacityLimit(maxRoomsPerAddress,8);
   }
@@ -222,7 +224,9 @@ class Rooms {
   }
   invalidateCosmetics(){for(const r of this.rooms.values()){for(const p of r.players)if(p){p.cosmeticRevision=(p.cosmeticRevision||0)+1;p.cosmeticGrant=null;p.cosmeticCheckedAt=0;if(p.ws)this.refreshCosmetics(p.ws,true);}this.broadcast(r);}}
   snapshot(r){const game=r.game.snapshot? r.game.snapshot() : {w:600,h:800,paddles:[...r.game.paddles],ball:{...r.game.ball},scores:[...r.game.scores],wait:r.game.wait||0,hits:r.game.hits||0,longest:r.game.longest||0,elapsed:r.game.elapsed||0,winner:r.phase==='over'?r.game.winner:null};return {type:'state',v:1,code:r.code,gameType:r.gameType,capacity:r.capacity,visibility:r.visibility,requiredPlayers:r.requiredPlayers,round:r.round,phase:r.phase,profileRanking:r.rankingStatus||'private',countdown:Math.max(0,Math.ceil((r.countdown-this.now())/1000)),remaining:Math.max(0,Math.ceil((r.expires-this.now())/1000)),players:r.players.map(p=>p?{connected:!!p.ws,ready:p.ready,away:p.away,reconnect:p.ws?0:Math.max(0,Math.ceil((this.reconnectMs-this.now()+p.disconnectedAt)/1000)),name:p.name,vote:p.vote,cosmetics:this.visibleCosmetics(p)}:null),game,events:r.events.slice(-16),...(r.gameType==='salvage'?{salvage:{...r.salvage,votes:r.players.map(p=>p?{...p.salvageVote}:null)},ranking:{available:this.rankingsAvailable()===true,sharing:r.players.map(p=>p?.shareResult===true),status:r.rankingStatus||'private'}}:{})};}
-  broadcast(r){const s=this.snapshot(r);for(const p of r.players)if(p?.ws)this.send(p.ws,s);}
+  broadcast(r){const s=this.snapshot(r),payload=JSON.stringify(s);r.lastBroadcast=payload;for(const p of r.players)if(p?.ws)this.send(p.ws,s,payload);}
+  // Takt-Broadcast (30 Hz): im Spiel immer, in Lobby/Pause/Ergebnis nur, wenn sich der Zustand geaendert hat.
+  broadcastTick(r){if(['playing','countdown'].includes(r.phase))return this.broadcast(r);const s=this.snapshot(r),payload=JSON.stringify(s);if(payload===r.lastBroadcast)return;r.lastBroadcast=payload;for(const p of r.players)if(p?.ws)this.send(p.ws,s,payload);}
   newPlayer(ws,slot=0,game='rally'){return {ws,token:token(),name:`Spieler ${slot+1}`,vote:game,cosmetics:Unlocks.normalize(null),shareResult:false,salvageVote:{mode:'arcade',challengeId:null},ready:false,away:false,disconnectedAt:0,input:{axis:0,target:null,dx:0,dy:0,dir:null,fire:false},seq:-1,inputAt:0};}
   createRoomGame(r){return createGame(r.gameType,{players:r.capacity,salvageMode:r.salvage?.mode,challengeId:r.salvage?.challengeId,onSound:(name,player)=>{r.events.push({id:++r.eventSeq,name,player});r.events=r.events.slice(-16);},onRoundEnd:result=>this.finishRound(r,result)});}
   finishRound(r,result={}){
@@ -344,7 +348,8 @@ function createServer(options={}){
   const maxClientsPerAddress=capacityLimit(options.maxClientsPerAddress??process.env.ONLINE_MAX_CLIENTS_PER_ADDRESS,32);
   const maxRoomsPerAddress=capacityLimit(options.maxRoomsPerAddress??process.env.ONLINE_MAX_ROOMS_PER_ADDRESS,8);
   const wss=new WebSocketServer({noServer:true,maxPayload:128*1024,perMessageDeflate:false});
-  const safeSend=(ws,msg)=>{if(ws.readyState!==1)return;if(ws.bufferedAmount>128*1024){ws.terminate();return;}ws.send(JSON.stringify(msg));};
+  // payload: schon fertig serialisierter Text (Broadcast), sonst wird msg hier serialisiert.
+  const safeSend=(ws,msg,payload)=>{if(ws.readyState!==1)return;if(ws.bufferedAmount>MAX_BUFFERED_BYTES){ws.terminate();return;}ws.send(typeof payload==='string'?payload:JSON.stringify(msg));};
   const rooms=new Rooms({siteUrl:site.href,maxRooms,maxRoomsPerAddress,...options.rooms,send:safeSend});
   const base=()=>external?.href||`http://127.0.0.1:${server.address().port}/`;
   const wsUrl=()=>{const u=new URL('/play',base());u.protocol=u.protocol==='https:'?'wss:':'ws:';return u.href;};
@@ -352,7 +357,7 @@ function createServer(options={}){
   const pageHeaders={'X-Frame-Options':'SAMEORIGIN','Content-Security-Policy':"base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'",'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()',...(local?{}:{'Strict-Transport-Security':'max-age=31536000'})};
   const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));};
   const compressedCache=new Map(),compressInFlight=new Map();let compressedBytes=0;
-  const MAX_CACHE_ENTRIES=32,MAX_CACHE_BYTES=16*1024*1024;
+  const MAX_CACHE_ENTRIES=160,MAX_CACHE_BYTES=24*1024*1024;
   function cacheCompressed(key,buf){
     if(buf.length>MAX_CACHE_BYTES)return;
     if(compressedCache.has(key)){compressedBytes-=compressedCache.get(key).length;compressedCache.delete(key);}
@@ -445,9 +450,11 @@ function createServer(options={}){
       sendJson(req,res,200,{rooms:rooms.publicRooms(game,capacity)},origin?{'Vary':'Origin, Accept-Encoding'}:undefined);return;
     }
     if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
-    if(/^\/web-assets\/(?:[a-z]+(?:-[a-z]+)?\.[a-f0-9]{64}\.webp|ny-city\.[a-f0-9]{64}\.png)$/.test(url.pathname)){
-      const file=path.join(__dirname,url.pathname.slice(1));
-      if(!sendFile(req,res,file,{mime:file.endsWith('.png')?'image/png':'image/webp',cacheControl:'public, max-age=31536000, immutable'}))json(res,404,{error:'Not found'});
+    if(/^\/web-assets\/(?:[a-z]+(?:-[a-z]+)?\.[a-f0-9]{64}\.webp|ny-city\.[a-f0-9]{64}\.png|ny-city-geometry\.[a-f0-9]{64}\.bin|js\/[a-z0-9]+(?:-[a-z0-9]+)*\.[a-f0-9]{64}\.js)$/.test(url.pathname)){
+      // Dateiname enthaelt den Inhalts-Hash: darf ein Jahr im Browser-Cache bleiben (Auftrag 2026-007 B).
+      const file=path.join(__dirname,url.pathname.slice(1)),ext=path.extname(file);
+      const mime={'.png':'image/png','.webp':'image/webp','.js':'text/javascript; charset=utf-8','.bin':'application/octet-stream'}[ext];
+      if(!sendFile(req,res,file,{mime,cacheControl:'public, max-age=31536000, immutable'}))json(res,404,{error:'Not found'});
       return;
     }
     if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!sendFile(req,res,file,{mime:url.pathname.endsWith('.png')?'image/png':'image/svg+xml',cacheControl:'public, max-age=604800'}))json(res,404,{error:'not_found'});return;}
@@ -503,8 +510,8 @@ function createServer(options={}){
     ws.on('close',()=>{connections.delete(ws);rooms.disconnect(ws);});ws.on('error',()=>{});
   });
   let last=performance.now(),acc=0,broadcastAcc=0;
-  const loop=setInterval(()=>{const now=performance.now(),elapsed=Math.min(.1,(now-last)/1000);last=now;acc+=elapsed;broadcastAcc+=elapsed;while(acc>=1/60){rooms.tick(1/60);acc-=1/60;}if(broadcastAcc>=1/30){broadcastAcc=0;for(const r of rooms.rooms.values())rooms.broadcast(r);}},1000/60);loop.unref();
-  const heartbeat=setInterval(()=>{clearExpiredRates();for(const ws of connections){if(!ws.alive){ws.terminate();continue;}ws.alive=false;ws.ping();}},10000);heartbeat.unref();
+  const loop=setInterval(()=>{const now=performance.now(),elapsed=Math.min(.1,(now-last)/1000);last=now;acc+=elapsed;broadcastAcc+=elapsed;while(acc>=1/60){rooms.tick(1/60);acc-=1/60;}if(broadcastAcc>=1/30){broadcastAcc=0;for(const r of rooms.rooms.values())rooms.broadcastTick(r);}},1000/60);loop.unref();
+  const heartbeat=setInterval(()=>{clearExpiredRates();for(const ws of connections){if(!ws.alive||ws.bufferedAmount>MAX_BUFFERED_BYTES){ws.terminate();continue;}ws.alive=false;ws.ping();}},10000);heartbeat.unref();
   // Render routes traffic to the container network interface. Keep local tests
   // on loopback, but never let a production process bind only to localhost.
   const defaultHost=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');

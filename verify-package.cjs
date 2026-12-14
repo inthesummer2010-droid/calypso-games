@@ -17,7 +17,9 @@ function verify(root=__dirname){
   required.add('web-assets/index.html');required.add('web-assets/manifest.json');
   try{
    const manifest=JSON.parse(read('web-assets/manifest.json')),names=Object.keys(manifest).sort();
-   const html=read('web-assets/index.html'),references=[...new Set(Array.from(html.matchAll(/\/web-assets\/([a-z-]+\.[a-f0-9]{64}\.(?:webp|png))/g),m=>m[1]))].sort();
+   // Bildpfade stehen auch in den ausgelagerten Skripten (build-web-split.py)
+   const scripts=(()=>{try{return Object.keys(JSON.parse(read('web-assets/scripts-manifest.json')||'{}')).filter(n=>n.endsWith('.js')).map(n=>read('web-assets/'+n)).join('\n');}catch{return '';}})();
+   const html=read('web-assets/index.html')+scripts,references=[...new Set(Array.from(html.matchAll(/\/web-assets\/([a-z-]+\.[a-f0-9]{64}\.(?:webp|png))/g),m=>m[1]))].sort();
    if(names.length!==15||JSON.stringify(names)!==JSON.stringify(references))throw Error('HTML und Bildmanifest stimmen nicht überein');
    for(const name of names){
     const match=name.match(/^[a-z]+(?:-[a-z]+)?\.([a-f0-9]{64})\.(?:webp|png)$/);
@@ -27,6 +29,21 @@ function verify(root=__dirname){
     if(hash!==match[1])throw Error('Beschädigte Bilddatei: '+name);
    }
   }catch(error){errors.push('Web-Bilder unvollständig: '+error.message);}
+  // Auftrag 2026-007 B: ausgelagerte Skripte und NY-Geometrie (build-web-split.py)
+  try{
+   const raw=read('web-assets/scripts-manifest.json');
+   if(raw){
+    required.add('web-assets/scripts-manifest.json');
+    const list=JSON.parse(raw),html=read('web-assets/index.html');
+    for(const m of html.matchAll(/\/web-assets\/(js\/[a-z0-9-]+\.[a-f0-9]{64}\.js)/g))if(!Object.hasOwn(list,m[1]))throw Error('Skript fehlt im Manifest: '+m[1]);
+    for(const [name,hash]of Object.entries(list)){
+     const match=name.match(/^(?:js\/[a-z0-9]+(?:-[a-z0-9]+)*|ny-city-geometry)\.([a-f0-9]{64})\.(?:js|bin)$/);
+     if(!match||match[1]!==hash)throw Error('Ungültiger Dateiname: '+name);
+     const file='web-assets/'+name;required.add(file);
+     if(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')!==hash)throw Error('Beschädigte Datei: '+name);
+    }
+   }else if(/<script src="\/web-assets\/js\//.test(read('web-assets/index.html')))throw Error('scripts-manifest.json fehlt');
+  }catch(error){errors.push('Ausgelagerte Web-Skripte unvollständig: '+error.message);}
  }
  if(required.has('spiele')){
   for(const name of ['schrottflitzer.js','schrottflitzer.css','preview.webm','preview.mp4','ASSETS.md','CREDITS.md','licenses/three.js-LICENSE.txt','licenses/CC0-1.0-Universal.txt','assets/audio/licenses/Kenney_Impact_Sounds_License.txt','assets/audio/licenses/Kenney_Interface_Sounds_License.txt','assets/audio/licenses/Kenney_Music_Jingles_License.txt'])required.add('spiele/schrottflitzer/'+name);
@@ -46,7 +63,7 @@ function verify(root=__dirname){
   if(!exists){errors.push('Pflichtdatei fehlt oder falsche Groß-/Kleinschreibung: '+name);continue;}
   if(!['Dockerfile','.dockerignore'].includes(name)&&!included(name))errors.push('.dockerignore schließt benötigte Datei aus: '+name);
   if(fs.statSync(current).isDirectory())continue;
-  if(!/\.(cjs|js)$/.test(name))continue;
+  if(!/\.(cjs|js)$/.test(name)||name.startsWith('web-assets/'))continue; // Browser-Skripte laden nichts per require
   for(const match of read(name).matchAll(/require\(\s*['"](\.\.?\/[^'"]+)['"]\s*\)/g)){
    let dependency=path.posix.normalize(path.posix.join(path.posix.dirname(name),match[1]));
    if(!path.posix.extname(dependency))dependency+='.js';

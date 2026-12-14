@@ -153,7 +153,9 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
  function unbind(ws){ws.socialAuthGeneration=(ws.socialAuthGeneration||0)+1;ws.socialCode=null;ws.socialTokenHash=null;ws.socialPendingTokenHash=null;ws.socialExpiresAt=null;if(ws.readyState===1&&typeof ws.send==='function')try{ws.send(JSON.stringify({type:'account',ok:false}));}catch{}}
  function revokeSockets(code,{hashes,all=false,except}={}){authGeneration++;const set=new Set(hashes||[]);for(const ws of sockets()){const bound=ws.socialCode===code&&(all&&ws.socialTokenHash!==except||set.has(ws.socialTokenHash)),pending=ws.socialAuthPending&&set.has(ws.socialPendingTokenHash);if(bound||pending)unbind(ws);}}
  const live=(ws,code)=>ws?.socialCode===code&&(ws.readyState===undefined||ws.readyState===1)&&(ws.socialExpiresAt===undefined||ws.socialExpiresAt>now());
- const timer=setInterval(()=>{prune();for(const ws of sockets())if(ws.socialCode&&Number.isFinite(ws.socialExpiresAt)&&ws.socialExpiresAt<=now())unbind(ws);if(available)store.cleanup().catch(()=>{available=false;});else if(configured&&now()-lastAttempt>=retryMs)initialize();},cleanupMs);timer.unref?.();
+ // Auftrag 2026-007 D (Hotspot 6): Datenbank-Aufraeumen hoechstens alle 60 s (Tests mit kurzem cleanupMs bleiben schnell)
+ const storeCleanupMs=cleanupMs<10000?cleanupMs:60000;let lastStoreCleanup=-Infinity;
+ const timer=setInterval(()=>{prune();for(const ws of sockets())if(ws.socialCode&&Number.isFinite(ws.socialExpiresAt)&&ws.socialExpiresAt<=now())unbind(ws);if(available){if(now()-lastStoreCleanup>=storeCleanupMs){lastStoreCleanup=now();store.cleanup().catch(()=>{available=false;});}}else if(configured&&now()-lastAttempt>=retryMs)initialize();},cleanupMs);timer.unref?.();
  const online=(account,viewer,isFriend)=>!!account.show_online&&(account.code===viewer||isFriend)&&((presence.get(account.code)||0)>now()||Array.from(sockets()).some(ws=>live(ws,account.code)));
  function roomData(sender,code,expectedGame){
   const r=rooms?.rooms?.get(code);if(!r||r.expires<=now()||!['lobby','over'].includes(r.phase)||expectedGame&&r.gameType!==expectedGame)fail('room_unavailable',409);

@@ -106,6 +106,11 @@ CREATE TABLE IF NOT EXISTS social_admin_audit (
  id UUID PRIMARY KEY, code TEXT NOT NULL, action TEXT NOT NULL, created_at BIGINT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS salvage_ranked_board ON salvage_ranked_runs(rules_version,mode,players,challenge_id,score DESC,elapsed_ms);
+-- Auftrag 2026-007 D (Hotspots 6, 7, 9): Indizes fuer Aufraeumen, Admin-Verlauf und E-Mail-Bestaetigung
+CREATE INDEX IF NOT EXISTS social_email_expiry ON social_email(expires_at) WHERE expires_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS social_email_verify ON social_email(verify_hash) WHERE verify_hash IS NOT NULL;
+CREATE INDEX IF NOT EXISTS social_recovery_expiry ON social_recovery(expires_at);
+CREATE INDEX IF NOT EXISTS social_admin_audit_code ON social_admin_audit(code,created_at DESC,id DESC);
 `;
 
 class SocialStore{
@@ -187,8 +192,9 @@ class SocialStore{
   if(action==='block-rankings'||action==='allow-rankings')await this.query('UPDATE social_player_access SET ranking_blocked=$2 WHERE code=$1',[code,action==='block-rankings'],db);
   if(['reset-progress','reset-rankings','block-rankings'].includes(action)){
    // Team records must not retain a removed participant's identity/results.
-   await this.query("DELETE FROM arcade_bests_by_trust WHERE code=$1 OR team @> $2::jsonb",[code,JSON.stringify([code])],db);
-   await this.query("DELETE FROM arcade_bests WHERE code=$1 OR team @> $2::jsonb",[code,JSON.stringify([code])],db);
+   // Auftrag 2026-007 D (Hotspot 8): zwei einfache DELETEs nutzen Primaerschluessel bzw. GIN-Index auf team
+   await this.query("DELETE FROM arcade_bests_by_trust WHERE code=$1",[code],db);await this.query("DELETE FROM arcade_bests_by_trust WHERE team @> $1::jsonb",[JSON.stringify([code])],db);
+   await this.query("DELETE FROM arcade_bests WHERE code=$1",[code],db);await this.query("DELETE FROM arcade_bests WHERE team @> $1::jsonb",[JSON.stringify([code])],db);
    await this.query('DELETE FROM arcade_runs WHERE code=$1',[code],db);
    await this.query('DELETE FROM arcade_rally_totals WHERE code=$1',[code],db);
   }
@@ -383,8 +389,8 @@ class SocialStore{
   const account=(await this.query('SELECT password_hash FROM social_accounts WHERE code=$1 FOR UPDATE',[code],db))[0];
   if(!account||account.password_hash!==passwordHash)fail('wrong_password',401);
   // Team membership is JSON, so account FK cascades cannot purge these rows.
-  await this.query('DELETE FROM arcade_bests_by_trust WHERE code=$1 OR team @> $2::jsonb',[code,JSON.stringify([code])],db);
-  await this.query('DELETE FROM arcade_bests WHERE code=$1 OR team @> $2::jsonb',[code,JSON.stringify([code])],db);
+  await this.query('DELETE FROM arcade_bests_by_trust WHERE code=$1',[code],db);await this.query('DELETE FROM arcade_bests_by_trust WHERE team @> $1::jsonb',[JSON.stringify([code])],db);
+  await this.query('DELETE FROM arcade_bests WHERE code=$1',[code],db);await this.query('DELETE FROM arcade_bests WHERE team @> $1::jsonb',[JSON.stringify([code])],db);
   await this.query('DELETE FROM social_admin_audit WHERE code=$1',[code],db);
   await this.query('DELETE FROM social_accounts WHERE code=$1',[code],db);
  });}
