@@ -250,7 +250,7 @@
   const challengeSnapshot=()=>isOnline?model.challenge:Challenges.snapshot(model);
   const ct=value=>Challenges.text(value,host.lang);
   const persistControls=()=>options.onPreferences?.({autoFire,turnSensitivity});
-  const isOnline=!!options.online,onlineSlot=options.online?.slot===1?1:0;
+  const isOnline=!!options.online,onlineSlot=options.online?.slot===1?1:0;let onlineRoomPlayers=[];
   const onlineActive=()=>isOnline&&host.style.display!=='none'&&!host.hidden&&model.phase==='playing';
   host.dataset.network=String(isOnline);
   const $ = id => host.querySelector(`[data-ns="${id}"]`);
@@ -835,7 +835,7 @@
     if ((model.time<5||model.players===2) && model.phase==='playing') {
       ctx.save(); ctx.globalAlpha=model.players===2?.85:Math.min(1,5-model.time);
       ctx.fillStyle=p2?'#ffc5e0':'#b5ddd6';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';
-      const pilotLabel=tr('pilot',{player:actor.playerIndex});
+      const namedPilot=isOnline?String(onlineRoomPlayers?.[actor.playerIndex-1]?.name||'').replace(/[\u0000-\u001f]/g,'').trim():'';const pilotLabel=namedPilot||tr('pilot',{player:actor.playerIndex});
       ctx.fillText(model.players===2?pilotLabel+(isOnline&&actor.playerIndex===onlineSlot+1?' · '+tr('ship'):''):tr('ship'),ship.x,ship.y+33*s);ctx.restore();
     }
   }
@@ -1251,7 +1251,7 @@
       panel.dataset.alive=String(actor.alive);
       const active=activeWeapon(actor),weapon=active?.[0],weaponTime=active?.[1];
       const state=!actor.alive?tr('out'):actor.shieldTime>0?tr('shield')+' '+Math.ceil(actor.shieldTime)+'s':actor.invulnerable>0?tr('protectedShort'):tr('oneHit');
-      const text='P'+actor.playerIndex+' · '+state+(weapon&&actor.alive?' · '+tr(weapon)+' '+(loadout===weapon?'∞':Math.ceil(weaponTime)+'s'):'')+'\n'+tr('nova')+' · '+(lockedNova?'—':percent>=100?tr('novaReady'):percent+'%');
+      const pilotTag=isOnline?(String(onlineRoomPlayers?.[actor.playerIndex-1]?.name||'').replace(/[\u0000-\u001f]/g,'').trim()||('Spieler '+actor.playerIndex)):('P'+actor.playerIndex);const text=pilotTag+' · '+state+(weapon&&actor.alive?' · '+tr(weapon)+' '+(loadout===weapon?'∞':Math.ceil(weaponTime)+'s'):'')+'\n'+tr('nova')+' · '+(lockedNova?'—':percent>=100?tr('novaReady'):percent+'%');
       if(panel.textContent!==text)panel.textContent=text;
     }
     const hint=tr(model.players===2&&model.actors.some(a=>!a.alive)?'waiting':model.gravityWells?.length?'singularityHint':model.shieldTime>0?'shieldHint':model.invulnerable>0?'protected':model.mode!=='salvage'?(model.novaCharge>=1?'novaHelp':'pickupWeapons'):model.attachedId!==null?'secured':
@@ -1517,8 +1517,8 @@
     current=view;
     return view;
 
-    function applyOnlineState(game,roomPhase,round,code){
-      if(!isOnline||closed||!game)return;
+    function applyOnlineState(game,roomPhase,round,code,roomPlayers){
+      if(!isOnline||closed||!game)return;if(Array.isArray(roomPlayers))onlineRoomPlayers=roomPlayers;
       const roundKey=String(code)+':'+round,changed=roundKey!==onlineRound;
       if(changed){
         onlineRound=roundKey;onlineEventId=Math.max(0,...(game.events||[]).map(e=>e.id));onlinePrevious=null;onlineLatest=null;resetEffects();clearInput();
