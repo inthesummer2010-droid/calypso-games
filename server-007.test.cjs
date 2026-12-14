@@ -24,6 +24,15 @@ test('Takt-Broadcast in der Lobby nur bei Aenderung',()=>{
   assert.equal(sent.length,1,'Restzeit hat sich geaendert: einmal senden');
 });
 
+test('Hub-HTML sendet die Origin an eingebettete Frames',async()=>{
+  const app=createServer();const addr=await app.listen(0,'127.0.0.1');
+  try{
+    const res=await fetch('http://127.0.0.1:'+addr.port+'/');
+    assert.equal(res.headers.get('referrer-policy'),'strict-origin-when-cross-origin');
+    assert.equal(res.headers.get('content-type'),'text/html; charset=utf-8');
+  }finally{await app.close();}
+});
+
 test('WebSocket /play: hello, pong, Raum anlegen, wenige Lobby-Updates',async()=>{
   const app=createServer();const addr=await app.listen(0,'127.0.0.1');const origin='http://127.0.0.1:'+addr.port;
   try{

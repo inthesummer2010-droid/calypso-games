@@ -416,10 +416,11 @@ function textCenter(context, text, font, color, cx, y) {
     context.textAlign = "center"; context.textBaseline = "top";
     context.fillText(text, cx, y);
 }
-function drawText(context, text, font, color, x, y) {
+function drawText(context, text, font, color, x, y, maxWidth) {
     context.font = font; context.fillStyle = arenaMenuInk(color);
     context.textAlign = "left"; context.textBaseline = "top";
-    context.fillText(text, x, y);
+    if(Number.isFinite(maxWidth)) context.fillText(text, x, y, maxWidth);
+    else context.fillText(text, x, y);
 }
 
 let particles = [];
@@ -1091,6 +1092,10 @@ let state = "HUB"; // Startet im Hub-Screen!
 // supplies the two input vectors and carries the snapshot produced below.
 let onlineArenaBridge = null;
 let onlineArenaLobby = null;
+function onlineArenaName(slot){
+    const name=String(onlineArenaLobby?.players?.[slot]?.name||'').replace(/[\u0000-\u001f]/g,'').trim();
+    return name||('Spieler '+(slot+1));
+}
 let highscores = load_highscores();
 let stats = load_stats();
 if(stats.mouse_ctrl === undefined) stats.mouse_ctrl = true;
@@ -1489,8 +1494,9 @@ function update() {
 
         if(mode_idx===0 && time_left<=0) {
             state="GAME_OVER";
-            let p2name = player2.is_bot ? "Computer" : "Spieler 2";
-            if(player1.score > player2.score) { winner_text="Spieler 1 gewinnt!"; winner_color=player1.base_color; if(player2.is_bot) stats.bot_wins=(stats.bot_wins||0)+1; }
+            let p1name = onlineArenaLobby?.active ? onlineArenaName(0) : "Spieler 1";
+            let p2name = onlineArenaLobby?.active ? onlineArenaName(1) : (player2.is_bot ? "Computer" : "Spieler 2");
+            if(player1.score > player2.score) { winner_text=`${p1name} gewinnt!`; winner_color=player1.base_color; if(player2.is_bot) stats.bot_wins=(stats.bot_wins||0)+1; }
             else if(player2.score > player1.score) { winner_text=`${p2name} gewinnt!`; winner_color=player2.base_color; }
             else { winner_text="Unentschieden!"; winner_color=WHITE; }
             save_stats(stats);
@@ -1556,25 +1562,29 @@ function draw() {
 
     // --- HUD ---
     if(["PLAYING","PAUSED","GAME_OVER"].includes(state)) {
-        let p2name = player2.is_bot ? "CPU" : "P2";
+        const arenaOnline = !!onlineArenaLobby?.active;
+        const p1Hud = arenaOnline ? onlineArenaName(0) : "P1";
+        let p2name = arenaOnline ? onlineArenaName(1) : (player2.is_bot ? "CPU" : "P2");
+        const arenaScore = (who, points) => arenaOnline ? `${who}: ${points}` : `${who} Punkte: ${points}`;
         if(mode_idx===0) {
-            drawPanel(ctx, new Rect(28,20,400,64), 170, 12); drawText(ctx, `P1 Punkte: ${player1.score}`, "bold 34px Arial", toRGB(player1.base_color), 56, 32);
+            drawPanel(ctx, new Rect(28,20,400,64), 170, 12); drawText(ctx, arenaScore(p1Hud, player1.score), "bold 34px Arial", toRGB(player1.base_color), 56, 32, 340);
             drawPanel(ctx, new Rect(WIDTH-548,20,400,64), 170, 12);
-            ctx.font="bold 34px Arial"; let tw = ctx.measureText(`${p2name} Punkte: ${player2.score}`).width;
-            drawText(ctx, `${p2name} Punkte: ${player2.score}`, "bold 34px Arial", toRGB(player2.base_color), WIDTH-176-tw, 32);
+            const p2Score = arenaScore(p2name, player2.score);
+            ctx.font="bold 34px Arial"; let tw = Math.min(ctx.measureText(p2Score).width, 340);
+            drawText(ctx, p2Score, "bold 34px Arial", toRGB(player2.base_color), WIDTH-176-tw, 32, 340);
             
             drawPanel(ctx, new Rect(cx-170, 20, 340, 64), 170, 12);
             let sec = time_left%60; textCenter(ctx, `Zeit: ${Math.floor(time_left/60)}:${sec<10?'0'+sec:sec}`, "bold 34px Arial", time_left<=30?toRGB(RED):toRGB(WHITE), cx, 32);
 
-            let stat = catcher_idx===-1 ? "Berühre die LILA Kugel in der Mitte!" : (catcher_idx===0 ? `P1 [ROT] jagt!  ${p2name} muss Punkte sammeln!` : `${p2name} [ROT] jagt!  P1 muss Punkte sammeln!`);
+            let stat = catcher_idx===-1 ? "Berühre die LILA Kugel in der Mitte!" : (catcher_idx===0 ? `${p1Hud} [ROT] jagt!  ${p2name} muss Punkte sammeln!` : `${p2name} [ROT] jagt!  ${p1Hud} muss Punkte sammeln!`);
             drawPanel(ctx, new Rect(cx-430,94,860,46), 140, 12); textCenter(ctx, stat, "bold 34px Arial", catcher_idx===-1?toRGB(PURPLE):toRGB(RED), cx, 98);
         } else {
             drawPanel(ctx, new Rect(28,20,400,64), 170, 12);
-            drawText(ctx, player1.alive?"P1: Lebt":`P1: Wiederbelebung in ${Math.floor(player1.revive_timer/FPS)}s`, "bold 34px Arial", player1.alive?toRGB(player1.base_color):toRGB(RED), 56, 32);
+            drawText(ctx, player1.alive?`${p1Hud}: Lebt`:`${p1Hud}: Wiederbelebung in ${Math.floor(player1.revive_timer/FPS)}s`, "bold 34px Arial", player1.alive?toRGB(player1.base_color):toRGB(RED), 56, 32, 340);
             if([2,4].includes(mode_idx)) {
                 drawPanel(ctx, new Rect(WIDTH-548,20,400,64), 170, 12);
                 let t = player2.alive?`${p2name}: Lebt`:`${p2name}: Wiederbelebung in ${Math.floor(player2.revive_timer/FPS)}s`;
-                ctx.font="bold 34px Arial"; let tw = ctx.measureText(t).width; drawText(ctx, t, "bold 34px Arial", player2.alive?toRGB(player2.base_color):toRGB(RED), WIDTH-176-tw, 32);
+                ctx.font="bold 34px Arial"; let tw = Math.min(ctx.measureText(t).width, 340); drawText(ctx, t, "bold 34px Arial", player2.alive?toRGB(player2.base_color):toRGB(RED), WIDTH-176-tw, 32, 340);
             }
             if(boss_active && boss) {
                 drawPanel(ctx, new Rect(cx-340,16,680,76), 190, 12);
