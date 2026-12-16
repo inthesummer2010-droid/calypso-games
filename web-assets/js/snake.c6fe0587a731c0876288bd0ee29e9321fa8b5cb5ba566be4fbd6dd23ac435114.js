@@ -42,6 +42,10 @@
   Object.assign(COPY.fr,{survival:'Survie',mirror:'Commandes miroir',fruit_frenzy:'Pluie de fruits',controls:'Disposition du clavier',wasd:'WASD',esdf:'ESDF',ijkl:'IJKL',mode_desc:'Classique, speedrun, labyrinthe, survie, commandes inversées ou pluie de fruits',controls_desc:'Touches supplémentaires pour le joueur 1 ; les flèches restent disponibles en solo.'});
   Object.assign(COPY.es,{survival:'Supervivencia',mirror:'Controles espejo',fruit_frenzy:'Lluvia de fruta',controls:'Distribución del teclado',wasd:'WASD',esdf:'ESDF',ijkl:'IJKL',mode_desc:'Clásico, speedrun, laberinto, supervivencia, controles espejo o lluvia de fruta',controls_desc:'Teclas extra para el jugador 1; las flechas siguen disponibles en solitario.'});
   for(const [lang,labels] of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Ton: an','Ton: aus'],en:['Sound: on','Sound: off'],fr:['Son : activé','Son : coupé'],es:['Sonido: sí','Sonido: no']})))Object.assign(COPY[lang],{audio_on:labels[0],audio_off:labels[1]});
+  Object.assign(COPY.de,{toolbarPause:'Pause',toolbarResume:'Weiter',dirUp:'Hoch',dirDown:'Runter',dirLeft:'Links',dirRight:'Rechts'});
+  Object.assign(COPY.en,{toolbarPause:'Pause',toolbarResume:'Resume',dirUp:'Up',dirDown:'Down',dirLeft:'Left',dirRight:'Right'});
+  Object.assign(COPY.fr,{toolbarPause:'Pause',toolbarResume:'Reprendre',dirUp:'Haut',dirDown:'Bas',dirLeft:'Gauche',dirRight:'Droite'});
+  Object.assign(COPY.es,{toolbarPause:'Pausa',toolbarResume:'Continuar',dirUp:'Arriba',dirDown:'Abajo',dirLeft:'Izquierda',dirRight:'Derecha'});
   const val = (cfg,key) => { const o = OPTIONS.find(o => o[0]===key); return o[1][cfg[key]]; };
   const same = (a,b) => a[0]===b[0] && a[1]===b[1];
   const contains = (list,p) => list.some(q => same(q,p));
@@ -330,7 +334,7 @@
       this.wrapper.append(this.canvas,this.actions);this.host.append(this.wrapper);document.body.append(this.host);
       this.status=document.createElement('div');this.status.setAttribute('aria-live','polite');Object.assign(this.status.style,{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clipPath:'inset(50%)'});this.host.append(this.status);
       this.toolbar=document.createElement('div');this.toolbar.className='snake-game-toolbar';Object.assign(this.toolbar.style,{position:'relative',display:'flex',justifyContent:'center',gap:'8px',flexWrap:'wrap',maxWidth:'calc(100% - 16px)',marginTop:'8px',flexShrink:'0'});
-      this.exitButton=this.domControl(this.tr('exit'),()=>this.requestExit());this.pauseButton=this.domControl(this.tr('pause'),()=>this.togglePause());
+      this.exitButton=this.domControl(this.tr('exit'),()=>this.requestExit());this.pauseButton=this.domControl(this.tr('toolbarPause'),()=>this.togglePause());
       this.toolbar.append(this.exitButton,this.pauseButton);this.host.append(this.toolbar);
       if(options.audio){
         const label=()=>this.tr(options.audio.getSettings().muted?'audio_off':'audio_on');
@@ -338,9 +342,10 @@
         this.toolbar.append(this.audioButton);
       }
       this.touch=document.createElement('div');Object.assign(this.touch.style,{display:'flex',gap:'5px'});
-      [['←','left'],['↑','up'],['↓','down'],['→','right']].forEach(([label,dir])=>{const b=this.domControl(label,()=>this.model.setDirection(1,dir));b.setAttribute('aria-label',dir);this.touch.append(b);});this.toolbar.append(this.touch);
+      [['←','left'],['↑','up'],['↓','down'],['→','right']].forEach(([label,dir])=>{const b=this.domControl(label,()=>this.model.setDirection(1,dir));this.touch.append(b);});this.toolbar.append(this.touch);
       this.touch2=document.createElement('div');this.touch2.className='snake-touch-pair';this.touch.className='snake-touch-pair';
       [['P2 ←','left'],['P2 ↑','up'],['P2 ↓','down'],['P2 →','right']].forEach(([label,dir])=>{const b=this.domControl(label,()=>this.model.setDirection(2,dir));this.touch2.append(b);});this.toolbar.append(this.touch2);this.touch2.hidden=true;
+      this.host.addEventListener('hub-language',()=>this.labelControls());
       this.swipes=new Map();this.canvas.addEventListener('pointerdown',e=>{if(this.page!=='playing'||e.pointerType!=='touch')return;e.preventDefault();this.canvas.setPointerCapture?.(e.pointerId);const r=this.canvas.getBoundingClientRect();this.swipes.set(e.pointerId,{x:e.clientX,y:e.clientY,player:this.model.multiplayer&&e.clientX>r.left+r.width/2?2:1});});
       this.canvas.addEventListener('pointermove',e=>{const p=this.swipes.get(e.pointerId);if(!p||this.page!=='playing')return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.hypot(dx,dy)<15)return;this.model.setDirection(p.player,Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up');p.x=e.clientX;p.y=e.clientY;});
       for(const name of ['pointerup','pointercancel','lostpointercapture'])this.canvas.addEventListener(name,e=>this.swipes.delete(e.pointerId));
@@ -367,16 +372,17 @@
     domControl(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;Object.assign(b.style,{font:'600 13px "Segoe UI",Arial,sans-serif',color:'#f0f0f5',border:'1px solid #55606b',borderRadius:'7px',background:'#252d35',padding:'8px 12px',minHeight:'36px',cursor:'pointer',maxWidth:'100%',whiteSpace:'normal',overflowWrap:'anywhere'});b.addEventListener('keydown',e=>e.stopPropagation());b.addEventListener('click',()=>{this.model.sound('click');action();});return b;}
     resize(){const reserved=(this.toolbar?.getBoundingClientRect?.().height||(window.innerWidth<650?108:62))+16;const scale=Math.min(window.innerWidth/W,Math.max(120,window.innerHeight-reserved)/H);this.wrapper.style.width=`${W*scale}px`;this.wrapper.style.height=`${H*scale}px`;}
     makeDemo(){const m=this.model;this.demo=new Model(m.settings,{random:m.random,storage:m.storage});this.demo.snakes=[this.demo.makeSnake(1)];const s=this.demo.snakes[0];s.positions=Array.from({length:8},(_,i)=>[22-i,15]);s.length=8;this.demo.food=this.demo.makeFood();this.demo.obstacles=[];this.demo.backgroundTheme=THEMES[m.settings.theme];this.demoTimer=0;}
+    labelControls(){const key={left:'dirLeft',up:'dirUp',down:'dirDown',right:'dirRight'},dirs=['left','up','down','right'],p2=this.tr('p2').replace(/\s*:\s*$/,'');[...this.touch.children].forEach((b,i)=>b.setAttribute('aria-label',this.tr(key[dirs[i]])));[...this.touch2.children].forEach((b,i)=>b.setAttribute('aria-label',p2+' '+this.tr(key[dirs[i]])));this.pauseButton.textContent=this.tr(this.page==='pause'?'toolbarResume':'toolbarPause');}
     setPage(page){
       if(page==='pause'&&this.page==='playing')this.model.sound('pause');
       else if(page==='playing'&&this.page==='pause')this.model.sound('resume');
       this.page=page;this.selected=0;this.buttonSignature='';this.status.textContent=this.tr(page==='menu'?'version':page==='gameover'?'gameover':page==='pause'?'pause':page==='settings'?'settings':page==='countdown'?'start':'');
       if(page==='pause')this.model.state='paused';
-      this.pauseButton.hidden=!['playing','pause'].includes(page);this.pauseButton.textContent=this.tr(page==='pause'?'continue':'pause');this.touch.hidden=page!=='playing';this.touch2.hidden=page!=='playing'||!this.model.multiplayer;this.swipes.clear();
+      this.pauseButton.hidden=!['playing','pause'].includes(page);this.labelControls();this.touch.hidden=page!=='playing';this.touch2.hidden=page!=='playing'||!this.model.multiplayer;this.swipes.clear();
       this.buildButtons();this.resize();
     }
     start(){this.model.start();this.setPage('countdown');}
-    togglePause(){if(this.page==='playing')this.setPage('pause');else if(this.page==='pause'){this.model.resume();this.setPage('playing');}}
+    togglePause(){if(this.page==='playing'||this.page==='countdown'){this.resumePage=this.page;this.setPage('pause');}else if(this.page==='pause'){const back=this.resumePage==='countdown'?'countdown':'playing';if(back==='playing')this.model.resume();else this.model.state='countdown';this.setPage(back);}}
     openSettings(){this.settingReturn=this.page;this.setPage('settings');}
     backSettings(){if(this.settingReturn==='pause')this.setPage('pause');else{this.demo.settings={...this.model.settings};this.demo.backgroundTheme=THEMES[this.model.settings.theme];this.setPage('menu');}}
     menu(){this.model.state='menu';this.makeDemo();this.setPage('menu');}

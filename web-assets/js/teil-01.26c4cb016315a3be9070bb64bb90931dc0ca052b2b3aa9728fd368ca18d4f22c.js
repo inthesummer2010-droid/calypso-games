@@ -1094,7 +1094,7 @@ let onlineArenaBridge = null;
 let onlineArenaLobby = null;
 function onlineArenaName(slot){
     const name=String(onlineArenaLobby?.players?.[slot]?.name||'').replace(/[\u0000-\u001f]/g,'').trim();
-    return name||('Spieler '+(slot+1));
+    if(name)return name;const word=({de:'Spieler',en:'Player',fr:'Joueur',es:'Jugador'})[document.documentElement.lang]||'Player';return word+' '+(slot+1);
 }
 let highscores = load_highscores();
 let stats = load_stats();

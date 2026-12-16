@@ -1251,7 +1251,7 @@
       panel.dataset.alive=String(actor.alive);
       const active=activeWeapon(actor),weapon=active?.[0],weaponTime=active?.[1];
       const state=!actor.alive?tr('out'):actor.shieldTime>0?tr('shield')+' '+Math.ceil(actor.shieldTime)+'s':actor.invulnerable>0?tr('protectedShort'):tr('oneHit');
-      const pilotTag=isOnline?(String(onlineRoomPlayers?.[actor.playerIndex-1]?.name||'').replace(/[\u0000-\u001f]/g,'').trim()||('Spieler '+actor.playerIndex)):('P'+actor.playerIndex);const text=pilotTag+' · '+state+(weapon&&actor.alive?' · '+tr(weapon)+' '+(loadout===weapon?'∞':Math.ceil(weaponTime)+'s'):'')+'\n'+tr('nova')+' · '+(lockedNova?'—':percent>=100?tr('novaReady'):percent+'%');
+      const pilotTag=isOnline?(String(onlineRoomPlayers?.[actor.playerIndex-1]?.name||'').replace(/[\u0000-\u001f]/g,'').trim()||(tr('pilot')+' '+actor.playerIndex)):('P'+actor.playerIndex);const text=pilotTag+' · '+state+(weapon&&actor.alive?' · '+tr(weapon)+' '+(loadout===weapon?'∞':Math.ceil(weaponTime)+'s'):'')+'\n'+tr('nova')+' · '+(lockedNova?'—':percent>=100?tr('novaReady'):percent+'%');
       if(panel.textContent!==text)panel.textContent=text;
     }
     const hint=tr(model.players===2&&model.actors.some(a=>!a.alive)?'waiting':model.gravityWells?.length?'singularityHint':model.shieldTime>0?'shieldHint':model.invulnerable>0?'protected':model.mode!=='salvage'?(model.novaCharge>=1?'novaHelp':'pickupWeapons'):model.attachedId!==null?'secured':
