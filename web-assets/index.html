@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-    <title>Ultimate Arena - Full-HD, Maus, Touch & Computer-Gegner</title>
+    <title>Calypso Arcade</title>
     <style>
         body, html {
             margin: 0; padding: 0; width: 100%; height: 100%;
@@ -939,7 +939,7 @@ window.HubStartup = (() => {
 })();
 
 </script>
-<script src="/web-assets/js/teil-01.6a7d36a202bf3a06acce859f47a536f659af6873f367a7826c38142e56f7a7e1.js"></script>
+<script src="/web-assets/js/teil-01.26c4cb016315a3be9070bb64bb90931dc0ca052b2b3aa9728fd368ca18d4f22c.js"></script>
 <script src="/web-assets/js/translations.eb7d2fe2514df7d7f7525f341c67835ea1236fcd94a8740883b08a026058481e.js"></script>
 <script src="/web-assets/js/legal.60013c299072e548bb3ebb2ef512399d827cb4d50cea59b059a019181bbbf19d.js"></script>
 <script src="/web-assets/js/soundtrack.e7454a09d304f0152318cdf54bea08b69be38dc6a5cf3d4cfe4655126a37835e.js"></script>
@@ -999,7 +999,7 @@ window.HubStartup = (() => {
 (function(root){let allowed=()=>false,sent=0;const report=category=>{if(sent>=3||!allowed()||!['http:','https:'].includes(root.location?.protocol))return;sent++;try{Promise.resolve(root.fetch('/diagnostics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({category}),credentials:'omit',cache:'no-store',redirect:'error',keepalive:true})).catch(()=>{});}catch{}};root.addEventListener?.('error',event=>{if(event.error)report('browser_runtime');});root.addEventListener?.('unhandledrejection',()=>report('browser_rejection'));root.HubDiagnostics={configure(check){if(typeof check==='function')allowed=check;}};})(typeof window!=='undefined'?window:globalThis);
 
 </script>
-<script src="/web-assets/js/snake.695ccc835659bd0b7f910791f6a90e4c7fcba645973a6d57917c280b2e4f15dc.js"></script>
+<script src="/web-assets/js/snake.c6fe0587a731c0876288bd0ee29e9321fa8b5cb5ba566be4fbd6dd23ac435114.js"></script>
 <script src="/web-assets/js/breaker.e38db521fd6810f434497e3ca4e8a0b212d796cfc5075191c805dfadc2bd462b.js"></script>
 <script>
 /* Shared identifiers only: no uploaded assets, physics or public score claims. */
@@ -1260,7 +1260,7 @@ window.HubOnlineConfig = {
 
 
 </script>
-<script src="/web-assets/js/online-client.969b91d0a25ac2177d2a5992e7fd171bea833dcce042191c2dac5d557cfe5d90.js"></script>
+<script src="/web-assets/js/online-client.cea77b9601e8b4fc24b35d3b059d03687ff2a9f56ee5dea06698b9bacfbf22a6.js"></script>
 <script src="/web-assets/js/public-rooms.15a35c170748c5c30aea27a4d30a05a333b1848a171c80592b0c9748cf8757ec.js"></script>
 <script src="/web-assets/js/social.4287a7bfcf6bf220b510db1da4c624227cbdd5cca947cba2c8c950f0525fa6d7.js"></script>
 <script>
@@ -1464,115 +1464,13 @@ window.HubOnlineConfig = {
 <script src="/web-assets/js/neon-salvage-backdrop.5b450f39b22d76085f681c33c99ee08d52fc058f510a5f1a8cf16f5383218904.js"></script>
 <script src="/web-assets/js/neon-salvage-effects.c4ea6ad1b5398e1e80a5750532a0e7c427ba6855e8961d8c3322e577bbb885f6.js"></script>
 <script src="/web-assets/js/neon-salvage-arsenal-art.915dccd0dc3c05f7db3fafcd46bc09fcab92975270ea032412977303c2079d6b.js"></script>
-<script src="/web-assets/js/neon-salvage.b538e1111d835011cc57518ce44a00ddc0f86b04fa03660cf57d2dad4f41cb25.js"></script>
+<script src="/web-assets/js/neon-salvage.c273242734f52d08d7afe92ba8126acf90585aa48d28563554001fe36334ca0e.js"></script>
 <script src="/web-assets/js/achievement-icon-catalog.fca103259960b82db6334c280fc85c8d9cd2ae8d23af5c8ab46c842118e78222.js"></script>
 <script src="/web-assets/js/achievement-icon-art.09fc3cf70c35bcf4e37ea494f6934629b0b15da7f93ae6ef55c6bbc8d8395318.js"></script>
 <script src="/web-assets/js/achievements.77ce4df743c745c5b96821a8c55a70e66824e41896f60c3bd62c69da91baff31.js"></script>
 <script src="/web-assets/js/teil-30.ae194a7f1e6f2930efb30aedeffa07558759f71ccb7c8c10561dccd2ac91c392.js"></script>
 <script src="/web-assets/js/teil-31.989b55e744bbf4fdc2d367585f7babc5658b043b61b3a6ee43e358d5b8122a4a.js"></script>
-<script>
-// Reloadable game and online selection links use the same document. No game or
-// room session state is stored in the selection URLs.
-(function(root,factory){
-  if(typeof module==='object'&&module.exports)module.exports={createHubNavigation:factory};
-  else root.HubNavigation=factory(root);
-})(typeof window==='object'?window:globalThis,function(env){
-  'use strict';
-  const titles={arena:'Ultimate Arena',snake:'Snake',breaker:'Neon Breaker',rally:'Neon Rally',orbit:'Orbit Dash',salvage:'Neon Salvage',prism:'Prism Merge',cloud:'Cloud Hop',tower:'Tower Bastion',crystalrun:'Crystal Run 3D',newyork:'New York Rush',minigolf:'Minigolf Cup',royal:'Royal Cards',schrottflitzer:'Schrottflitzer'};
-  const onlineModes=Object.freeze(['rally','snake','tower','minigolf','arena-catch','arena-zombie','arena-boss','salvage']);
-  const onlineTitles={rally:'Neon Rally',snake:'Snake',tower:'Tower Bastion · Koop',minigolf:'Minigolf Cup','arena-catch':'Arena: Fangen','arena-zombie':'Arena: Zombie-Koop','arena-boss':'Arena: Bosskampf',salvage:'Neon Salvage · Duo'};
-  titles.online='Online spielen';for(const mode of onlineModes)titles['online/'+mode]=onlineTitles[mode]+' · Online';
-  const valid=id=>Object.prototype.hasOwnProperty.call(titles,id);
-  const isOnline=id=>id==='online'||typeof id==='string'&&id.startsWith('online/')&&valid(id);
-  const onlineGame=id=>isOnline(id)&&id!=='online'?id.slice(7):null;
-  const key='ua_navigation';let enabled=true,callbacks={},started=false,applying=false,current=null,index=0,currentURL='',pending=null,restoring=false;
-  try{const saved=JSON.parse(env.HubStorage?.getItem(key)||'null');if(typeof saved?.directLinks==='boolean')enabled=saved.directLinks;}catch{}
-  function url(){try{return new URL(env.location.href);}catch{return new URL('file:///index.html');}}
-  function parse(value=url()){
-    try{if(!(value instanceof URL))value=new URL(value,url());}catch{return null;}
-    // Invitations are handled by the room client. They take precedence over
-    // selection hints and retain their code and URL until the room is left.
-    const code='[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}';
-    if(new RegExp('^/room/'+code+'/?$','i').test(value.pathname)||new RegExp('^'+code+'$','i').test(value.searchParams.get('room')||'')||new RegExp('^#room='+code+'$','i').test(value.hash))return null;
-    if(/^\/online(?:\/|$)/.test(value.pathname)){
-      const route=value.pathname.replace(/^\//,'').replace(/\/$/,'');return isOnline(route)?route:null;
-    }
-    if(/^\/spiele\//.test(value.pathname)){
-      const id=value.pathname.match(/^\/spiele\/([a-z]+)\/?$/)?.[1];return valid(id)&&!isOnline(id)?id:null;
-    }
-    if(value.searchParams.has('online')){
-      const mode=value.searchParams.get('online'),route=mode==='1'?'online':'online/'+mode;return isOnline(route)?route:null;
-    }
-    const id=value.searchParams.get('game');return valid(id)&&!isOnline(id)?id:null;
-  }
-  function href(id){
-    const target=url();target.hash='';target.search='';
-    // Standalone downloads retain their filename; the online server has clean paths.
-    if(target.protocol==='file:'||(!/^\/(?:index\.html|spiele\/[a-z]+\/?|online(?:\/[a-z-]+)?\/?|room\/[A-Za-z0-9]+\/?)?$/.test(target.pathname))){
-      if(isOnline(id))target.searchParams.set('online',onlineGame(id)||'1');
-      else if(valid(id))target.searchParams.set('game',id);
-    }else target.pathname=isOnline(id)?'/'+id:valid(id)?'/spiele/'+id:'/';
-    return target.href;
-  }
-  function persist(){try{env.HubStorage?.setItem(key,JSON.stringify({directLinks:enabled}));}catch{}}
-  function setTitle(){if(env.document)env.document.title=valid(current)?titles[current]+' · Calypso Arcade':'Calypso Arcade · Spiele-Hub';}
-  function write(replace=false){
-    const target=href(enabled?current:null),value={hubRoute:{v:1,index,game:current}};
-    try{env.history?.[replace?'replaceState':'pushState'](value,'',target);currentURL=target;}catch{currentURL=url().href;}
-    setTitle();
-  }
-  function observe(game){
-    if(game!==null&&!valid(game))return;
-    if(game===current)return;
-    current=game;setTitle();if(!started||applying)return;
-    if(enabled){index++;write();}else write(true);
-  }
-  function apply(game){
-    applying=true;
-    try{callbacks.leave?.();if(isOnline(game))callbacks.openOnline?.(onlineGame(game));else if(valid(game))callbacks.open?.(game);else callbacks.hub?.();current=valid(game)?game:null;}
-    finally{applying=false;setTitle();}
-  }
-  function pop(event){
-    if(restoring){restoring=false;return;}
-    const target=parse(),destination=url().href,targetIndex=event?.state?.hubRoute?.index;
-    if(target===current)return;
-    if(pending){pending.target=target;pending.destination=destination;pending.index=targetIndex;return;}
-    const accept=()=>{currentURL=destination;if(Number.isInteger(targetIndex))index=targetIndex;apply(target);if(!enabled)write(true);};
-    if(!callbacks.active?.()){accept();return;}
-    callbacks.pause?.();pending={target,destination,index:targetIndex};
-    callbacks.confirm?.(approved=>{
-      const choice=pending;pending=null;if(!choice)return;
-      if(approved){currentURL=choice.destination;if(Number.isInteger(choice.index))index=choice.index;apply(choice.target);if(!enabled)write(true);}
-      else if(Number.isInteger(choice.index)&&choice.index!==index&&env.history?.go){restoring=true;env.history.go(index-choice.index);}
-      else{try{env.history?.replaceState({hubRoute:{v:1,index,game:current}},'',currentURL);}catch{}setTitle();}
-    });
-  }
-  // Reuse the existing leave/pause/confirmation boundary for in-page game cards.
-  function select(id){
-    if(!valid(id)||pending||id===current)return false;
-    const commit=target=>{apply(target);if(enabled)index++;write(!enabled);};
-    if(callbacks.active?.()){
-      callbacks.pause?.();pending={target:id};
-      callbacks.confirm?.(approved=>{const choice=pending;pending=null;if(!choice)return;
-        if(approved){if(choice.destination){currentURL=choice.destination;if(Number.isInteger(choice.index))index=choice.index;apply(choice.target);if(!enabled)write(true);}else commit(choice.target);}
-        else if(choice.destination){if(Number.isInteger(choice.index)&&choice.index!==index&&env.history?.go){restoring=true;env.history.go(index-choice.index);}else{try{env.history?.replaceState({hubRoute:{v:1,index,game:current}},'',currentURL);}catch{}setTitle();}}
-      });
-    }else commit(id);
-    return true;
-  }
-  const api={select,titles,onlineModes,isOnline,onlineGame,valid,parse,href,observe,persist,
-    configure(value){callbacks=value||{};},
-    start(){if(started)return;started=true;const initial=parse();currentURL=url().href;const restored=env.history?.state?.hubRoute;if(restored?.v===1&&Number.isSafeInteger(restored.index)&&restored.index>=0)index=restored.index;try{env.history?.replaceState({hubRoute:{v:1,index,game:initial}},'',currentURL);}catch{}
-      if(initial){apply(initial);if(!enabled)write(true);}else setTitle();},
-    get enabled(){return enabled;},get current(){return current;},get pending(){return !!pending;},
-    setEnabled(value){enabled=!!value;persist();if(started)write(true);env.dispatchEvent?.(new env.Event('hub-navigation-change'));return enabled;},
-    reset(){enabled=true;persist();if(started)write(true);env.dispatchEvent?.(new env.Event('hub-navigation-change'));},
-    follow(event,id,action){if(event?.button>0||event?.ctrlKey||event?.metaKey||event?.shiftKey||event?.altKey)return false;event?.preventDefault?.();action();return true;}
-  };
-  env.addEventListener?.('popstate',pop);return api;
-});
-
-</script>
+<script src="/web-assets/js/teil-01.a57941d07142718d753e68ad5bdbc79c416c282f30da0e567fa154ab36f574bf.js"></script>
 <script src="/web-assets/js/hub-tutorials.01bd5fe73aab2f6ffed8aac1d8cd0eb3f9c15a70c52a024c8f6f5decbbc6019b.js"></script>
 <script src="/web-assets/js/appearance-surfaces.b3faadf49b445fc9c68f7eae2af6fcf94cf3c8aedf3c736f054df4f238e86dbb.js"></script>
 <script>
@@ -1660,7 +1558,7 @@ window.HubOnlineConfig = {
 });
 
 </script>
-<script src="/web-assets/js/enhancements.f79789153f3356374ae37167faa6bffba375129857544797508e2d208af624b3.js"></script>
+<script src="/web-assets/js/enhancements.939fc529ad9633bb58cc49abb6a8cd515adc66c6412eecfa5bbc67c4e632e27a.js"></script>
 <script>
 /* Optional Google H5 rewarded ads. Inert until an approved publisher AND a
  * site consent integration are supplied. No test ads or fake rewards in release. */
@@ -1855,7 +1753,7 @@ window.HubOnlineConfig = {
 
 </script>
 <script src="/web-assets/js/royal-hub.612d10ffb20ce0deef99ec618922b68c704801faecc377c34d384090174bd819.js"></script>
-<script src="/web-assets/js/game-shell.874ac388414d29c752726839189506cf4daa9ed2aa2a8f265ace8e86273ba553.js"></script>
+<script src="/web-assets/js/game-shell.6c915a8d09c39cb2ea1587cc8b00a7f807531e60aff33cfc6e8f1378694a2c2d.js"></script>
 <script>
 /* The hub owns navigation; the isolated module owns gameplay and audio. */
 (function(root){
@@ -1869,9 +1767,16 @@ window.HubOnlineConfig = {
  function open(options={}){
   const host=document.createElement('section');host.className='schrottflitzer-hub-view';host.setAttribute('aria-label','Schrottflitzer');
   const slot=document.createElement('div');slot.className='schrottflitzer-hub-slot';host.append(slot);document.body.append(host);
-  const loading=document.createElement('p');loading.textContent='Schrottflitzer wird geladen …';loading.setAttribute('role','status');slot.append(loading);
+  const loading=document.createElement('p');loading.setAttribute('role','status');slot.append(loading);
   const previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
-  let closed=false,instance=null,observer=null;
+  let closed=false,instance=null,observer=null,failed=false;
+  const shellCopy={
+    loading:{de:'Schrottflitzer wird geladen …',en:'Loading Schrottflitzer …',fr:'Chargement de Schrottflitzer …',es:'Cargando Schrottflitzer …'},
+    error:{de:'Schrottflitzer konnte nicht geladen werden. Bitte kehre zum Hub zurück und versuche es erneut.',en:'Schrottflitzer could not be loaded. Return to the hub and try again.',fr:'Schrottflitzer n’a pas pu être chargé. Revenez au hub et réessayez.',es:'No se pudo cargar Schrottflitzer. Vuelve al hub e inténtalo de nuevo.'},
+    pause:{de:'Pause',en:'Pause',fr:'Pause',es:'Pausa'},
+    resume:{de:'Weiter',en:'Resume',fr:'Reprendre',es:'Continuar'}
+  };
+  const phrase=key=>shellCopy[key][root.HubI18n?.language]||shellCopy[key].en;
   const phase=()=>{if(!instance)return 'menu';if(slot.querySelector('.sf-pause:not([hidden])'))return 'paused';return slot.querySelector('.sf-menu-mode')?'menu':'playing';};
   const model={get phase(){return phase();}};
   const view={host,model,options,title:'Schrottflitzer',get closed(){return closed;},
@@ -1882,7 +1787,8 @@ window.HubOnlineConfig = {
   };
   const back=document.createElement('button');back.type='button';back.onclick=()=>view.requestExit();view.exitButton=back;
   const pause=document.createElement('button');pause.type='button';pause.onclick=()=>phase()==='paused'?view.resume():view.pause();view.pauseButton=pause;
-  function labels(){back.textContent=root.HubI18n?.translate('Zum Hub')||'Zum Hub';pause.hidden=!instance||phase()==='menu';pause.textContent=phase()==='paused'?'Weiter':'Pause';pause.setAttribute('aria-pressed',String(phase()==='paused'));}
+  function labels(){back.textContent=root.HubI18n?.translate('Zum Hub')||'Back to hub';pause.hidden=!instance||phase()==='menu';pause.textContent=phase()==='paused'?phrase('resume'):phrase('pause');pause.setAttribute('aria-pressed',String(phase()==='paused'));if(loading.isConnected)loading.textContent=phrase(failed?'error':'loading');}
+  view.labels=labels;
   function visibility(){if(document.hidden)view.pause();}
   root.HubGameShell.attach(view,'schrottflitzer');labels();root.HubAudio?.setScene('closed');
   document.addEventListener('visibilitychange',visibility);
@@ -1894,7 +1800,7 @@ window.HubOnlineConfig = {
     quality:'hoch',onExit:()=>view.exit(),onGameComplete:()=>{}
    });
    observer=new MutationObserver(labels);observer.observe(slot,{attributes:true,attributeFilter:['class','hidden'],subtree:true});labels();
-  }).catch(()=>{if(closed)return;instance?.destroy();instance=null;slot.replaceChildren(loading);labels();loading.textContent='Schrottflitzer konnte nicht geladen werden. Bitte kehre zum Hub zurück und versuche es erneut.';});
+  }).catch(()=>{if(closed)return;failed=true;instance?.destroy();instance=null;slot.replaceChildren(loading);labels();});
   return view;
  }
  const style=document.createElement('style');style.textContent=`
@@ -1906,7 +1812,7 @@ window.HubOnlineConfig = {
 })(window);
 
 </script>
-<script src="/web-assets/js/rankings.15a3f7a25a363f225d82099aa26228154aed0dbdb661007dd1882be4ecc1eb95.js"></script>
+<script src="/web-assets/js/rankings.06a387f0e41f0d3aa11cdfe5ac1410c248a9419cab70aef0904d12de3a17b5f8.js"></script>
 <script src="/web-assets/js/arcade-collection.850ab55659c3576f1f16054508a13ecab91c136f17eaf245a5aec28a565ad594.js"></script>
 <script src="/web-assets/js/device-ui.9d8131fcc5d00ec01db8055e011b96b04ecc1b457fe8fe7f8c2a960537df5402.js"></script>
 </body>
