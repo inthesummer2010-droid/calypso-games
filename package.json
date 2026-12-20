@@ -11,7 +11,8 @@
     "check:package": "node verify-package.cjs",
     "build:web": "python3 build-web-split.py",
     "start": "node server.cjs",
-    "test:online": "node online-server.test.cjs",
+    "test": "node --test server-007.test.cjs schrottflitzer-online.test.cjs hub-schrottflitzer.test.cjs",
+    "test:online": "node --test schrottflitzer-online.test.cjs",
     "test:007": "node server-007.test.cjs"
   },
   "dependencies": {
