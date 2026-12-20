@@ -1797,7 +1797,8 @@ window.HubOnlineConfig = {
    instance=module.mount(slot,{assetBaseUrl:base+'assets/audio/',storage:root.HubStorage,
     musicVolume:audio.muted||audio.music===false?0:(audio.volume??1)*(audio.musicVolume??1),
     effectsVolume:audio.muted||audio.effects===false?0:(audio.volume??1)*(audio.effectsVolume??1),
-    quality:'hoch',onExit:()=>view.exit(),onGameComplete:()=>{}
+    quality:'hoch',onExit:()=>view.exit(),onGameComplete:()=>{},
+    serverUrl:(root.location?.protocol==='https:'?'wss:':'ws:')+'//'+root.location.host+'/schrottflitzer'
    });
    observer=new MutationObserver(labels);observer.observe(slot,{attributes:true,attributeFilter:['class','hidden'],subtree:true});labels();
   }).catch(()=>{if(closed)return;failed=true;instance?.destroy();instance=null;slot.replaceChildren(loading);labels();});
