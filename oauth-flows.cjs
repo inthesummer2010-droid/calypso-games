@@ -35,7 +35,7 @@ function createOAuthFlows({providers,now=Date.now,store,authenticateRequest,chec
    return {status:row.stage==='ready'?'ready':row.stage==='failed'?'failed':'waiting'};
   }
   if(url.pathname==='/social/oauth/finish'){
-   if(Object.keys(body).some(k=>!['flowId','newPassword'].includes(k)))fail('invalid_input',400);const row=bound(req,body.flowId);if(row.stage!=='ready')fail();
+   if(Object.keys(body).some(k=>!['flowId','newPassword','ageConfirmed'].includes(k)))fail('invalid_input',400);const row=bound(req,body.flowId);if(row.stage!=='ready')fail();
    let owner;if(row.owner){const auth=await authenticateRequest(req);if(auth.account.code!==row.owner.code||hash(auth.token)!==row.owner.hash||auth.account.password_hash!==row.owner.passwordHash)fail('unauthorized');owner=auth.account;}else if(req.headers.authorization)fail('invalid_input',400);
    row.stage='finishing';flows.delete(hash(body.flowId));
    const subjectHash=hash(row.provider+':'+row.identity.subject);
@@ -46,7 +46,7 @@ function createOAuthFlows({providers,now=Date.now,store,authenticateRequest,chec
    }
    if(body.newPassword!==undefined)fail('invalid_input',400);let account;
    try{account=await db.loginProvider(row.provider,subjectHash,session);}catch(error){
-    if(error.code!=='oauth_unlinked')throw error;rate('oauth-register:'+ip,5,3600000);
+    if(error.code!=='oauth_unlinked')throw error;if(body.ageConfirmed!==true)fail('age_required',400);rate('oauth-register:'+ip,5,3600000);
     for(let i=0;i<8&&!account;i++)try{const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code=Array.from({length:8},()=>alphabet[crypto.randomInt(alphabet.length)]).join('');account=await db.registerProvider({code,name:row.identity.name,username:'player.'+crypto.randomBytes(4).toString('hex'),provider:row.provider,subjectHash,passwordHash:'oauth-only:'+random()},session);}catch(createError){if(createError.code==='username_taken')continue;if(createError.code!=='oauth_already_linked')throw createError;account=await db.loginProvider(row.provider,subjectHash,session);}
     if(!account)fail('conflict',409);
    }

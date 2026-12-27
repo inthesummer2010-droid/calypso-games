@@ -23,6 +23,7 @@ function cleanName(value){if(typeof value!=='string')fail('invalid_input');const
 function username(value){if(typeof value!=='string')fail('invalid_input');const name=value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,15}$/.test(name))fail('invalid_input');return name;}
 function password(value){if(typeof value!=='string'||Array.from(value).length<10||Array.from(value).length>128)fail('invalid_input');return value;}
 function avatar(value){if(!Number.isInteger(value)||value<0||value>11)fail('invalid_input');return value;}
+function requireAgeConfirmed(body){if(body?.ageConfirmed!==true)fail('age_required');}
 function cleanNotice(body,time){
  if(Object.keys(body).some(key=>!['enabled','messages','until'].includes(key))||typeof body.enabled!=='boolean'||!object(body.messages)||Object.keys(body.messages).length!==4||Object.keys(body.messages).some(key=>!NOTICE_LANGS.includes(key)))fail('invalid_input');
  const messages={};for(const key of NOTICE_LANGS){if(typeof body.messages[key]!=='string')fail('invalid_input');const text=body.messages[key].replace(/[\u0000-\u001f\u007f-\u009f]/g,'').trim();if(Array.from(text).length>220)fail('invalid_input');messages[key]=text;}
@@ -72,7 +73,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    res.setHeader('Set-Cookie',cookieHeader(binding,600));return {nonce,clientId:googleAuth.clientId};
   }
   if(url.pathname==='/social/google/complete'&&req.method==='POST'){
-   if(Object.keys(body).some(k=>!['nonce','credential','password','newPassword'].includes(k))||typeof body.nonce!=='string'||!TOKEN.test(body.nonce)||typeof body.credential!=='string'||body.credential.length>8192)fail('invalid_input');
+   if(Object.keys(body).some(k=>!['nonce','credential','password','newPassword','ageConfirmed'].includes(k))||typeof body.nonce!=='string'||!TOKEN.test(body.nonce)||typeof body.credential!=='string'||body.credential.length>8192)fail('invalid_input');
    const key=sessionHash(body.nonce),challenge=googleChallenges.get(key);
    if(!cookie||!challenge||!['login','link','password'].includes(challenge.mode)||challenge.until<=now()||challenge.binding!==sessionHash(cookie))fail('google_invalid',401);
    // Consume before network/database work so parallel callbacks cannot replay.
@@ -96,6 +97,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    const session=freshSession();let account;
    try{account=await store.loginGoogle(subjectHash,session);}catch(error){
     if(!(error instanceof SocialError)||error.code!=='google_unlinked')throw error;
+    requireAgeConfirmed(body);
     rate('google-register:'+ip,5,3600000);
     for(let i=0;i<8&&!account;i++){
      const code=Array.from({length:8},()=>ALPHABET[crypto.randomInt(ALPHABET.length)]).join('');
@@ -116,7 +118,8 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    }finally{pending.inFlight=false;}
   }
   if(url.pathname==='/social/google/register'&&req.method==='POST'){
-   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','name','username','password','avatar','publicProfile'].includes(k))||typeof body.registrationToken!=='string'||!TOKEN.test(body.registrationToken)||'publicProfile'in body&&typeof body.publicProfile!=='boolean')fail('invalid_input');
+   if(req.headers.authorization||Object.keys(body).some(k=>!['registrationToken','name','username','password','avatar','publicProfile','ageConfirmed'].includes(k))||typeof body.registrationToken!=='string'||!TOKEN.test(body.registrationToken)||'publicProfile'in body&&typeof body.publicProfile!=='boolean')fail('invalid_input');
+   requireAgeConfirmed(body);
    const key=sessionHash(body.registrationToken),pending=googleChallenges.get(key);
    if(!cookie||!pending||pending.mode!=='register'||pending.until<=now()||pending.binding!==sessionHash(cookie))fail('google_invalid',401);
    if(pending.inFlight)fail('rate',429);
@@ -277,6 +280,7 @@ function createSocial({connectionString=process.env.DATABASE_URL,adminPasswordHa
    const body=req.method==='GET'?{}:await readBody(req,url.pathname==='/social/achievements-save'?65536:MAX_BODY);let value;
    if(url.pathname==='/social/register'&&req.method==='POST'){
     if('publicProfile'in body&&typeof body.publicProfile!=='boolean')fail('invalid_input');
+    requireAgeConfirmed(body);
     const loginName=body.username===undefined?null:username(body.username),name=cleanName(body.name),pass=password(body.password),icon=avatar(body.avatar??0),hash=await passwordJob(()=>hashPassword(pass));
     if(loginName&&Array.from(name).length>16)fail('invalid_input');const session=freshSession();let account=null;for(let i=0;i<8&&!account;i++){const code=Array.from({length:8},()=>ALPHABET[crypto.randomInt(ALPHABET.length)]).join('');account=await store.register({code,name,avatar:icon,passwordHash:hash,publicProfile:body.publicProfile===true,username:loginName},session);}if(!account)fail('conflict',409);value=await sessionResult(account,session);status=201;
    }else if(url.pathname==='/social/login'&&req.method==='POST'){

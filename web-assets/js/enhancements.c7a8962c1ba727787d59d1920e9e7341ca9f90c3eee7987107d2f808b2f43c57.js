@@ -630,13 +630,22 @@
             heading.addEventListener('click',()=>{const now=performance.now();taps=now-lastTap>1800?1:taps+1;lastTap=now;if(taps===5){taps=0;window.HubAdmin?.open();}});
         }
         if(state==='LEGAL'){
+            const legalPath=(location.pathname||'').replace(/\/$/,'')||'/';
+            const legalView=window.HubLegalView||({ '/impressum':'impressum','/legal':'impressum','/datenschutz':'privacy','/privacy':'privacy' }[legalPath]||'all');
+            const impressumHeading=/^(Impressum|Legal notice|Mentions légales|Aviso legal)\b/;
             const legalMeta=window.HubLegalMeta?.[HubI18n.language]||window.HubLegalMeta?.en;if(legalMeta?.updated)element('p',legalMeta.updated,inner,'notice');
+            const heading=inner.querySelector('h1');
+            if(heading)heading.textContent=legalView==='impressum'?(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Impressum',en:'Legal notice',fr:'Mentions légales',es:'Aviso legal'}))[HubI18n.language]:legalView==='privacy'?(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Datenschutz',en:'Privacy',fr:'Confidentialité',es:'Privacidad'}))[HubI18n.language]:tr('Datenschutz & Impressum');
             for(const item of (window.HubLegal?.[HubI18n.language]||window.HubLegal?.de||[])){
+                if(legalView==='impressum'&&!impressumHeading.test(item.heading))continue;
+                if(legalView==='privacy'&&impressumHeading.test(item.heading))continue;
                 const s=section(inner,item.heading,item.body);if(item.notice)s.classList.add('notice');
                 if(item.href){const a=element('a',item.link||item.href,s);a.href=item.href;a.target=item.href.startsWith('mailto:')?'_self':'_blank';a.rel='noopener noreferrer';}
             }
+            if(legalView!=='impressum'){
             const sources=section(inner,(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Quellen',en:'Sources',fr:'Sources',es:'Fuentes'}))[HubI18n.language]);
             for(const item of (window.HubLegalSources||[])){const p=element('p',undefined,sources);const a=element('a',item.label,p);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';}
+            }
             htmlButton(tr('Einstellungen'),()=>info('SETTINGS','LEGAL'),inner);
         }else if(state==='CREDITS'){
             const creation=((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Entstehung · Gestaltung & KI','Gestaltung und Projektentscheidungen: Manuel. Bei Programmierung, Fehlersuche und Überarbeitung wurden KI-Werkzeuge als Unterstützung verwendet. Die Spiel-Cover und das Calypso-Dreieckslogo wurden mit KI erstellt und nachbearbeitet; die Cover zeigen illustrative Spielszenen. Hover-Vorschauen und animierte Anleitungen werden durch Programmcode im Browser dargestellt. Quellen und Lizenzen fremder Modelle stehen unten.'],en:['Creation · design & AI','Design and project decisions: Manuel. AI tools assisted with programming, debugging and revisions. The game covers and the Calypso triangle logo were created with AI and edited; the covers depict illustrative game scenes. Hover previews and animated guides are rendered by code in the browser. Sources and licenses for third-party models are listed below.'],fr:['Création · graphisme et IA','Conception et décisions du projet : Manuel. Des outils d’IA ont aidé à la programmation, au débogage et aux révisions. Les couvertures et le logo triangulaire Calypso ont été créés avec l’IA puis retouchés ; les couvertures illustrent les jeux. Les aperçus et guides animés sont dessinés par du code dans le navigateur. Les sources et licences des modèles tiers figurent ci-dessous.'],es:['Creación · diseño e IA','Diseño y decisiones del proyecto: Manuel. Se usaron herramientas de IA para apoyar la programación, depuración y revisión. Las portadas y el logotipo triangular de Calypso se crearon con IA y se editaron; las portadas ilustran escenas de juego. Las vistas previas y guías animadas se dibujan mediante código en el navegador. Las fuentes y licencias de modelos externos aparecen abajo.']})[HubI18n.language]||[];
@@ -897,13 +906,17 @@
     window.HubCloudAchievements?.configure({definitions:ACHIEVEMENTS,stats:()=>stats,apply:p=>{for(const k of HubCloudAchievements.keys())delete stats[k];Object.assign(stats,p);saveOriginal(stats);knownAchievements=new Set(ACHIEVEMENTS.filter(a=>(Number(stats[a.req_key])||0)>=a.req_val).map(a=>a.id));if(state==='ACHIEVEMENTS')panelState='';}});
     window.HubActions={get stats(){return stats;},achievementList:()=>ACHIEVEMENTS,saveProgress:()=>save_stats(stats),go,info,openAccount,quit,back,resetInput,openSnake,openBreaker,openArcade,openBonus,openOnline,openCrystalRun,openExpansion,openSalvage,openRoyal,openSchrottflitzer,openGuide:showGameGuide,cycleLanguage,languageLabel,get views(){return {snake:snakeView,breaker:breakerView,arcade:arcadeView,bonus:bonusView,online:onlineView,crystalrun:crystalRunView,expansion:expansionView,salvage:salvageView,royal:royalView,schrottflitzer:schrottflitzerView};}};
     HubNavigation.configure({open:openLinkedGame,openOnline:mode=>openOnline(mode),hub:()=>go('HUB'),leave:disposeLinkedGames,active:runningRound,pause:pauseLinkedGame,confirm:confirmRouteChange});
-    window.HubAdmin?.configure({language:()=>HubI18n.language,profile:()=>window.HubSocial?.identity(),onPolicyChanged:()=>window.HubAdPolicy?.refresh(),onNoticeChanged:()=>window.HubOnlineNotice?.invalidate()});
+    window.HubAdmin?.configure({language:()=>HubI18n.language,profile:()=>window.HubSocial?.identity(),onNoticeChanged:()=>window.HubOnlineNotice?.invalidate()});
     const adminLink=()=>{if(window.location.hash==='#admin'&&['HUB','CREDITS','SETTINGS','PROFILE','FRIENDS','LEGAL'].includes(state))window.HubAdmin?.open();};
     window.addEventListener('hashchange',adminLink);adminLink();
     // Public, reloadable privacy link for the optional Google consent screen.
     // Never interrupt an active round when a fragment changes.
-    const privacyLink=()=>{if(window.location.hash==='#privacy'&&state==='HUB')info('LEGAL','HUB');};
-    window.addEventListener('hashchange',privacyLink);privacyLink();
+    const legalRoute=()=>{
+        const path=(window.location.pathname||'').replace(/\/$/,'')||'/';
+        if(['/impressum','/legal'].includes(path)){window.HubLegalView='impressum';if(state==='HUB'||state==='LEGAL')info('LEGAL','HUB');return;}
+        if(['/datenschutz','/privacy'].includes(path)||window.location.hash==='#privacy'){window.HubLegalView='privacy';if(state==='HUB'||state==='LEGAL')info('LEGAL','HUB');}
+    };
+    window.addEventListener('hashchange',legalRoute);legalRoute();
     // Test-only read-only access to presentation metrics and explicit UI actions.
     window.HubQA={get buttons(){return renderedButtons.map(b=>({label:b.label,x:b.rect.x,y:b.rect.y,w:b.rect.w,h:b.rect.h,font:b.font}));},get state(){return state;},get achievements(){return ACHIEVEMENTS.length;},get secretActive(){return eggTime>=0;},get miniSecret(){return miniElapsed>=0?miniKind:'';}};
 })();

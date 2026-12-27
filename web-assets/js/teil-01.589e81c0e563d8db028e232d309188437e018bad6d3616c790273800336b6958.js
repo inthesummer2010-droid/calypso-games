@@ -35,7 +35,7 @@
   function href(id){
     const target=url();target.hash='';target.search='';
     // Standalone downloads retain their filename; the online server has clean paths.
-    if(target.protocol==='file:'||(!/^\/(?:index\.html|spiele\/[a-z]+\/?|online(?:\/[a-z-]+)?\/?|room\/[A-Za-z0-9]+\/?)?$/.test(target.pathname))){
+    if(target.protocol==='file:'||(!/^\/(?:index\.html|impressum|datenschutz|legal|privacy|spiele\/[a-z]+\/?|online(?:\/[a-z-]+)?\/?|room\/[A-Za-z0-9]+\/?)?$/.test(target.pathname))){
       if(isOnline(id))target.searchParams.set('online',onlineGame(id)||'1');
       else if(valid(id))target.searchParams.set('game',id);
     }else target.pathname=isOnline(id)?'/'+id:valid(id)?'/spiele/'+id:'/';
