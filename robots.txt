@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /impressum
+Allow: /datenschutz
+Allow: /legal
+Allow: /privacy
+Sitemap: https://calypso-games.onrender.com/sitemap.xml

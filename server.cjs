@@ -26,7 +26,7 @@ const token=()=>crypto.randomBytes(24).toString('hex');
 const GAME_TYPES=new Set(['rally','snake','tower','minigolf','salvage','arena-catch','arena-zombie','arena-boss']);
 // Auftrag 2026-007 A: Wer mehr als 128 KB ungesendete Daten staut (z. B. Ping-Flut, liest nicht), wird getrennt.
 const MAX_BUFFERED_BYTES=128*1024;
-const COMPRESSIBLE_MIME=/^(?:text\/(?:html|css|javascript|plain)|application\/json|application\/octet-stream|image\/svg\+xml)(?:;|$)/;
+const COMPRESSIBLE_MIME=/^(?:text\/(?:html|css|javascript|plain|xml)|application\/(?:json|manifest\+json|xml)|application\/octet-stream|image\/svg\+xml)(?:;|$)/;
 const BROTLI_OPTS={params:{[zlib.constants.BROTLI_PARAM_QUALITY]:5,[zlib.constants.BROTLI_PARAM_MODE]:zlib.constants.BROTLI_MODE_TEXT}};
 function pickEncoding(req){
   const raw=String(req.headers['accept-encoding']||'').toLowerCase();if(!raw)return null;
@@ -458,6 +458,8 @@ function createServer(options={}){
       return;
     }
     if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!sendFile(req,res,file,{mime:url.pathname.endsWith('.png')?'image/png':'image/svg+xml',cacheControl:'public, max-age=604800'}))json(res,404,{error:'not_found'});return;}
+    const publicFiles={'/robots.txt':['robots.txt','text/plain; charset=utf-8','public, max-age=3600'],'/sitemap.xml':['sitemap.xml','application/xml; charset=utf-8','public, max-age=3600'],'/manifest.webmanifest':['manifest.webmanifest','application/manifest+json; charset=utf-8','public, max-age=3600'],'/favicon.svg':['favicon.svg','image/svg+xml','public, max-age=604800'],'/favicon.png':['favicon.png','image/png','public, max-age=604800'],'/favicon.ico':['favicon.ico','image/x-icon','public, max-age=604800']};
+    if(Object.hasOwn(publicFiles,url.pathname)){const [name,mime,cacheControl]=publicFiles[url.pathname];if(!sendFile(req,res,path.join(__dirname,name),{mime,cacheControl}))json(res,404,{error:'not_found'});return;}
     if(url.pathname.startsWith('/royal-cards/')){const name=url.pathname.slice(1);if(!/^royal-cards\/(?:CREDITS\.txt|[a-z][a-z0-9-]*\.(?:html|js|css|txt)|assets\/(?:cards|kenney)\/[a-zA-Z0-9_-]+\.(?:svg|png|ogg|txt)|assets\/royale-room\.webp)$/.test(name)){json(res,404,{error:'not_found'});return;}const file=path.join(__dirname,name);const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8'}[path.extname(file)];if(!sendFile(req,res,file,{mime,cacheControl:/\.(html|js|css)$/.test(file)?'no-cache':/\.txt$/.test(file)?'public, max-age=86400':'public, max-age=604800',extraHeaders:file.endsWith('.html')?pageHeaders:undefined}))json(res,404,{error:'not_found'});return;}
     // Withdrawn pending a purchased output license; never serve stale deployed files.
     if(url.pathname.startsWith('/music/')){res.writeHead(410,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:JSON.stringify({error:'music_license_required'}));return;}
