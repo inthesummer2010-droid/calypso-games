@@ -1,0 +1,313 @@
+/* Calypso Arcade — mobile touch, responsive layout, a11y, and runtime polish.
+   Loaded after the hub styles. Does not alter legal copy, ads, or SEO tags. */
+
+:root {
+  --hub-safe-top: env(safe-area-inset-top, 0px);
+  --hub-safe-right: env(safe-area-inset-right, 0px);
+  --hub-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --hub-safe-left: env(safe-area-inset-left, 0px);
+  --hub-touch-pad-h: 0px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html, body {
+  overscroll-behavior: none;
+}
+
+body {
+  padding: 0;
+  min-height: 100dvh;
+  min-height: 100svh;
+}
+
+/* Skip link */
+.hub-skip-link {
+  position: fixed;
+  z-index: 40000;
+  top: max(10px, var(--hub-safe-top));
+  left: max(10px, var(--hub-safe-left));
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f6d583;
+  color: #1a1408;
+  font: 700 0.92rem/1.3 system-ui, sans-serif;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.16s ease;
+}
+.hub-skip-link:focus,
+.hub-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #fff4cf;
+  outline-offset: 3px;
+}
+
+/* Keyboard focus: visible ring on every interactive control */
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--v3-focus, #f6d583);
+  outline-offset: 3px;
+}
+html #deviceScreen :is(button, a, input, select, summary, [tabindex]):focus-visible,
+html body #infoPanel :is(button, a, input, select, summary, [tabindex]):focus-visible,
+#hubTouchPad :is(button):focus-visible {
+  outline: 3px solid var(--v3-focus, #f6d583);
+  outline-offset: 3px;
+}
+
+/* Touch ergonomics */
+button, a, summary, input, select, textarea, [role="button"] {
+  touch-action: manipulation;
+}
+canvas,
+#gameCanvas,
+.arcade-view canvas,
+.snake-game-view canvas,
+.breaker-game-view canvas,
+.crystal-run-canvas,
+.ny-canvas,
+.golf-canvas,
+.neon-salvage-view canvas {
+  touch-action: none;
+}
+html[data-gameplay="on"] body,
+html[data-gameplay="on"] {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+html[data-gameplay="on"] #infoPanel,
+html[data-gameplay="on"] .hub-social,
+html[data-gameplay="on"] .arcade-overlay,
+html[data-gameplay="on"] .crystal-run-overlay {
+  touch-action: pan-y;
+}
+
+/* Safe-area padding for hub chrome and overlays */
+html #deviceScreen.device-screen {
+  padding-top: max(22px, var(--hub-safe-top));
+  padding-right: max(16px, var(--hub-safe-right));
+  padding-bottom: max(28px, var(--hub-safe-bottom));
+  padding-left: max(16px, var(--hub-safe-left));
+  box-sizing: border-box;
+}
+html body #infoPanel {
+  padding-top: max(16px, var(--hub-safe-top));
+  padding-right: max(16px, var(--hub-safe-right));
+  padding-bottom: max(24px, var(--hub-safe-bottom));
+  padding-left: max(16px, var(--hub-safe-left));
+}
+
+/* Phone portrait: 360–430px */
+@media (max-width: 430px) {
+  html #deviceScreen.device-screen {
+    padding-top: max(14px, var(--hub-safe-top));
+    padding-right: max(12px, var(--hub-safe-right));
+    padding-bottom: max(18px, var(--hub-safe-bottom));
+    padding-left: max(12px, var(--hub-safe-left));
+  }
+  html #deviceScreen .device-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html #deviceScreen .device-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  html #deviceScreen .device-actions :is(button, a) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 8px;
+    font-size: 0.8rem;
+  }
+  html #deviceScreen .device-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  html #deviceScreen .hub-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html #deviceScreen .hub-library-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html #deviceScreen .hub-search-wrap {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 360px) {
+  html #deviceScreen .device-head h1 {
+    font-size: 1.28rem;
+  }
+  html #deviceScreen .game-tile-content {
+    padding: 14px;
+  }
+}
+
+/* Tablets 768–1024 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  html #deviceScreen .device-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  html #deviceScreen .device-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  html #deviceScreen .hub-library {
+    padding: 16px;
+  }
+}
+
+/* Existing snake arrows: keep on coarse pointers, hide on desktop mice */
+@media (pointer: fine) {
+  .snake-touch-pair {
+    display: none !important;
+  }
+}
+@media (pointer: coarse) {
+  .snake-touch-pair button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+/* Shared on-screen pad for keyboard-driven games */
+#hubTouchPad {
+  position: fixed;
+  z-index: 12050;
+  left: max(10px, var(--hub-safe-left));
+  right: max(10px, var(--hub-safe-right));
+  bottom: max(10px, var(--hub-safe-bottom));
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+html[data-touch-pad="on"] #hubTouchPad {
+  display: flex;
+}
+#hubTouchPad[hidden] {
+  display: none !important;
+}
+.hub-touch-cluster {
+  pointer-events: auto;
+  display: grid;
+  gap: 8px;
+}
+.hub-touch-dpad {
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+}
+.hub-touch-dpad button,
+.hub-touch-actions button {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 1px solid rgba(180, 230, 220, 0.45);
+  border-radius: 16px;
+  background: rgba(12, 24, 38, 0.82);
+  color: #f4fffb;
+  font: 800 1.15rem/1 system-ui, sans-serif;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hub-touch-dpad button[data-dir="up"] { grid-column: 2; grid-row: 1; }
+.hub-touch-dpad button[data-dir="left"] { grid-column: 1; grid-row: 2; }
+.hub-touch-dpad button[data-dir="down"] { grid-column: 2; grid-row: 3; }
+.hub-touch-dpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
+.hub-touch-actions {
+  grid-template-columns: 72px;
+}
+.hub-touch-actions button {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  min-height: 72px;
+  border-radius: 50%;
+  background: rgba(26, 122, 112, 0.9);
+  border-color: #a5f2e2;
+  color: #f6fffd;
+}
+#hubTouchPad button:active,
+#hubTouchPad button[aria-pressed="true"] {
+  transform: translateY(1px) scale(0.97);
+  background: #1a7a70;
+}
+html[data-touch-pad="on"] .snake-game-view,
+html[data-touch-pad="on"] .breaker-game-view,
+html[data-touch-pad="on"] .arcade-view,
+html[data-touch-pad="on"] .crystal-run-view,
+html[data-touch-pad="on"] .neon-salvage-view {
+  padding-bottom: calc(148px + var(--hub-safe-bottom));
+  box-sizing: border-box;
+}
+
+@media (max-width: 430px) {
+  .hub-touch-dpad {
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+  }
+  .hub-touch-dpad button {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hub-touch-dpad {
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 46px);
+  }
+  .hub-touch-dpad button {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  .hub-touch-actions button {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+  }
+}
+
+/* Reduced motion: keep gameplay loops, drop decorative UI motion */
+@media (prefers-reduced-motion: reduce) {
+  .hub-skip-link,
+  html #deviceScreen .game-tile,
+  html #deviceScreen .device-actions :is(button, a),
+  html #deviceScreen .hub-filters button,
+  #hubTouchPad button,
+  #hubStartup {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  html #deviceScreen .game-tile:hover {
+    transform: none !important;
+  }
+}
+
+html.hub-still .hub-skip-link,
+body.hub-still .hub-skip-link {
+  transition: none !important;
+}
