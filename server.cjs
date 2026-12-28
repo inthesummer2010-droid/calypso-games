@@ -3,6 +3,7 @@ const Unlocks=require('./arcade-unlocks.js');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const {WebSocketServer}=require('ws'),QRCode=require('qrcode'),{Rally}=require('./arcade.js'),{Model:SnakeModel,DEFAULTS:SnakeDefaults}=require('./snake.js'),{TowerDefense}=require('./bonus-games.js'),{Model:MinigolfModel}=require('./minigolf.js');
 const {createSocial}=require('./social-server.cjs');
+const {attachRoomServer}=require('./schrottflitzer-server.cjs');
 const {Model:SalvageModel}=require('./neon-salvage-model.js');
 const SalvageChallenges=require('./neon-salvage-challenges.js');
 const {isIP}=require('node:net');
@@ -425,9 +426,9 @@ function createServer(options={}){
     }
     if(url.pathname.startsWith('/spiele/schrottflitzer/')&&url.pathname!=='/spiele/schrottflitzer/'){
       let name;try{name=decodeURIComponent(url.pathname.slice('/spiele/schrottflitzer/'.length));}catch{json(res,400,{error:'invalid_path'});return;}
-      const mime={js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',svg:'image/svg+xml',json:'application/json; charset=utf-8',webp:'image/webp',png:'image/png',webm:'video/webm',mp4:'video/mp4'};
+      const mime={js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',svg:'image/svg+xml',json:'application/json; charset=utf-8',webp:'image/webp',png:'image/png',webm:'video/webm',mp4:'video/mp4',glb:'model/gltf-binary',txt:'text/plain; charset=utf-8'};
       const ext=path.extname(name).slice(1),base=path.join(__dirname,'spiele','schrottflitzer');
-      if(!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.[a-z0-9]+$/.test(name)||!Object.hasOwn(mime,ext)){json(res,404,{error:'not_found'});return;}
+      if(!/^(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.[a-z0-9]+$/.test(name)||!Object.hasOwn(mime,ext)){json(res,404,{error:'not_found'});return;}
       const file=path.join(base,name);let stat;
       try{if(!fs.realpathSync(file).startsWith(fs.realpathSync(base)+path.sep))throw Error();stat=fs.statSync(file);if(!stat.isFile())throw Error();}catch{json(res,404,{error:'not_found'});return;}
       if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405,{'Allow':'GET, HEAD'});res.end();return;}
@@ -473,14 +474,23 @@ function createServer(options={}){
   function originAllowed(origin){if(allowed.has(origin))return true;if(local){try{const u=new URL(origin);return u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.port===String(server.address().port);}catch{}}return false;}
   const social=createSocial({connectionString:options.databaseUrl??process.env.DATABASE_URL,db:options.socialDb,mailer:options.socialMailer,rooms,originAllowed,clientAddress,monitor,now:options.socialNow||Date.now,...(options.oauthProviders?{oauthProviders:options.oauthProviders}:{})});
   rooms.resolveCosmeticAccess=ws=>social.cosmeticAccess(ws);rooms.rankingsAvailable=()=>social.rankingsAvailable;rooms.saveSalvageRun=run=>social.saveSalvageRun(run);rooms.saveOnlineResult=run=>social.saveOnlineResult(run);
+  const schrottflitzerConnections=new Set();
+  let schrottflitzerOnline=null;
+  const schrottflitzerReady=attachRoomServer({maxRooms:options.schrottflitzerMaxRooms||64,maxConnections:options.schrottflitzerMaxConnections||256}).then(server=>{schrottflitzerOnline=server;return server;});
   function rate(map,key,max,windowMs){const now=Date.now(),old=map.get(key);if(!old||now>=old.end){if(map.size>10000){for(const [k,v]of map)if(now>=v.end)map.delete(k);if(map.size>10000)return false;}map.set(key,{count:1,end:now+windowMs});return true;}return ++old.count<=max;}
   // Expired connection-address counters must not wait for another request or
   // for a large map. A 60-second window is retained for at most one more heartbeat.
   function clearExpiredRates(){const now=Date.now();for(const map of [addresses,roomAttempts])for(const [ip,entry]of map)if(now>=entry.end)map.delete(ip);}
   server.on('upgrade',(req,socket,head)=>{
     let url;try{url=new URL(req.url,'http://internal');}catch{socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');return;}
-    if(url.pathname!=='/play'||!originAllowed(req.headers.origin)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
+    if(!originAllowed(req.headers.origin)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     const ip=clientAddress(req);
+    if(url.pathname==='/schrottflitzer'){
+      if(!schrottflitzerOnline){socket.end('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');return;}
+      if(schrottflitzerConnections.size>=(options.schrottflitzerMaxConnections||256)||[...schrottflitzerConnections].filter(ws=>ws.clientAddress===ip).length>=maxClientsPerAddress||!rate(addresses,'sf:'+ip,120,60000)){socket.end('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');return;}
+      schrottflitzerOnline.handleUpgrade(req,socket,head);return;
+    }
+    if(url.pathname!=='/play'){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     // handleUpgrade is synchronous here (no asynchronous verifyClient). Only its
     // successful callback inserts a socket; failed handshakes retain no allowance.
     if(connections.size>=maxClients||[...connections].filter(ws=>ws.clientAddress===ip).length>=maxClientsPerAddress||!rate(addresses,ip,120,60000)){socket.end('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');return;}
@@ -515,7 +525,14 @@ function createServer(options={}){
   // Render routes traffic to the container network interface. Keep local tests
   // on loopback, but never let a production process bind only to localhost.
   const defaultHost=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');
-  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();monitor.close();}};
+  schrottflitzerReady.then(online=>{
+    online.wss?.on('connection',(ws,req)=>{
+      ws.clientAddress=clientAddress(req);
+      schrottflitzerConnections.add(ws);
+      ws.on('close',()=>schrottflitzerConnections.delete(ws));
+    });
+  }).catch(()=>{});
+  return {server,rooms,wss,social,monitor,schrottflitzerReady,listen:async(port=Number(process.env.PORT)||8080,host=defaultHost)=>{await schrottflitzerReady;return new Promise(resolve=>server.listen(port,host,()=>resolve(server.address())));},close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();for(const ws of schrottflitzerConnections)try{ws.terminate();}catch{}wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();try{await (await schrottflitzerReady).close();}catch{}monitor.close();}};
 }
 if(require.main===module){const app=createServer();app.listen().then(a=>console.log(`Arcade room server listening on port ${a.port}`));for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
 module.exports={Rooms,createServer,SnakeDuel,TowerCoop,MinigolfDuel,SalvageCoop,OriginalArenaRelay,clientAddress};

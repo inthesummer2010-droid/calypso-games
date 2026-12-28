@@ -26,6 +26,31 @@ Alle Lizenzangaben am 04.11.2026 (Bangkok-Zeit) auf der jeweiligen Quellseite ("
 | public/assets/audio/jingle_win.mp3 | Music Jingles: jingles_PIZZI00.ogg | Kenney (www.kenney.nl) | https://kenney.nl/assets/music-jingles | ZIP von https://kenney.nl/assets/music-jingles (Download-Button) | CC0 1.0 – https://creativecommons.org/publicdomain/zero/1.0/ (Lizenztext: public/assets/audio/licenses/Kenney_Music_Jingles_License.txt) | keiner (freiwillig: „Kenney / www.kenney.nl“) | OGG → MP3 (mono, 96 kbit/s) mit ffmpeg, umbenannt |
 | public/assets/audio/jingle_end.mp3 | Music Jingles: jingles_PIZZI01.ogg | Kenney (www.kenney.nl) | https://kenney.nl/assets/music-jingles | ZIP von https://kenney.nl/assets/music-jingles (Download-Button) | CC0 1.0 – https://creativecommons.org/publicdomain/zero/1.0/ (Lizenztext: public/assets/audio/licenses/Kenney_Music_Jingles_License.txt) | keiner (freiwillig: „Kenney / www.kenney.nl“) | OGG → MP3 (mono, 96 kbit/s) mit ffmpeg, umbenannt |
 
+## 3D-Modelle (08.11.2026, lokal, CC0)
+
+26 GLB-Dateien in `public/assets/models/downloads/`. Manifest mit Titel, Autor, Quellseite, Download-URL, Lizenz, lokaler Datei und Änderung: `public/assets/models/manifest.json`. Lizenztext: `public/assets/models/LICENSE_CC0-1.0.txt` (Creative Commons CC0 1.0 Universal).
+
+Die Dateien stammen aus einem geprüften Paket (Poly Pizza, Autoren Quaternius und Kenney). In dieser Umgebung liefert poly.pizza beim erneuten Abruf der HTML-Seiten HTTP 403 (Cloudflare); die GLBs selbst wurden hier erneut geprüft: 26 Dateien, Magic `glTF`, zusammen etwa 5,5 MB. Es wird beim Start kein CDN angefragt. Die Modelle lädt das Spiel von derselben Herkunft (`assets/models/downloads/`).
+
+Sichtbare Verwendung:
+
+| Modell | Im Spiel |
+|---|---|
+| Car, Sports Car, Pickup Truck | Geparkte Autos in drei Schrottplatz-Ecken. Die Box ist die Hitbox. Nicht die Spielerkarosserie, weil das geschlossene Dach den Fahrer durchgedrückt hat. |
+| Rabbit, Fox, Frog | Hase, Fuchs und Frosch sitzen proportional in der offenen Sitzmulde. Katze, Ente, Waschbär und der Bär bleiben prozedural. |
+| Wolf | Nicht als Bär gezeigt. Datei bleibt im Paket. |
+| Sheep, Bed Double | Schaf am einen Teddy-Platz. Bett am anderen, mit sichtbarem massivem Sockel in der bestehenden Box. |
+| Bookcase with Books | Zwei Rand-Buchregale. Collider-Höhe 4,2 m wie das Modell, unten ein sichtbarer Holzsockel. Nicht dezimiert (etwa 11k Dreiecke, nur zweimal). |
+| Shipping Container, Container Red/Green | Deckung auf den Container-Boxen, Türen zu, Maß = Collider. |
+| Tires, Broken Car | Reifenstapel und zwei Eck-Wracks, Maß = Collider. |
+| Wood Planks Block, Metal Block, Workbench, Workbench Grind | Bauklötze, Generatoren, Pressen, Turbinen. |
+| Ramp | Datei liegt lokal bei. Nicht auf die Fahr-Rampen gelegt: in die Keil-Hülle gepresst sah das Modell nicht wie die befahrbare Schräge aus. Die Rampen bleiben die bestehenden, klaren Keile. |
+| Round Rug | Teppich in der Kinderzimmer-Mitte, 4 cm über dem Boden, ohne Collider. |
+| Pipes, Barrel, Exploding Barrel, Wheel | Rohre (`pipes`) an den Werkstattwänden, Fässer und Räder auf den Maschinen. Die einzelne Datei `pipe` wird nicht geladen. |
+| Kran | Weiter prozedural. Kein geprüftes Kranmodell. |
+
+Kollision bleibt ausschließlich `arena.boxes` und `arena.ramps`. Die Modelle ersetzen nur die sichtbare Hülle.
+
 ## Verwendung im Spiel
 
 Alle 21 Dateien werden über `src/audio/AudioManager.ts` und `src/audio/gameAudio.ts` abgespielt (Treffer, Ausschaltung, Waffen, Aufnahme, Menüklicks, Countdown, Start-/Sieg-/Endjingle). Fehlt eine Datei, bleibt das Spiel lautlos an dieser Stelle und läuft weiter (automatisiert geprüft in `tests/embed.spec.ts`).

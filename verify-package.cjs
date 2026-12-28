@@ -46,9 +46,11 @@ function verify(root=__dirname){
   }catch(error){errors.push('Ausgelagerte Web-Skripte unvollständig: '+error.message);}
  }
  if(required.has('spiele')){
-  for(const name of ['schrottflitzer.js','schrottflitzer.css','preview.webm','preview.mp4','ASSETS.md','CREDITS.md','licenses/three.js-LICENSE.txt','licenses/CC0-1.0-Universal.txt','assets/audio/licenses/Kenney_Impact_Sounds_License.txt','assets/audio/licenses/Kenney_Interface_Sounds_License.txt','assets/audio/licenses/Kenney_Music_Jingles_License.txt'])required.add('spiele/schrottflitzer/'+name);
+  for(const name of ['schrottflitzer.js','schrottflitzer.css','preview.webm','preview.mp4','ASSETS.md','CREDITS.md','licenses/three.js-LICENSE.txt','licenses/CC0-1.0-Universal.txt','licenses/CC0-1.0-models.txt','assets/audio/licenses/Kenney_Impact_Sounds_License.txt','assets/audio/licenses/Kenney_Interface_Sounds_License.txt','assets/audio/licenses/Kenney_Music_Jingles_License.txt','assets/models/manifest.json','assets/models/LICENSE_CC0-1.0.txt'])required.add('spiele/schrottflitzer/'+name);
   const audio='spiele/schrottflitzer/assets/audio';required.add(audio);
   try{const files=fs.readdirSync(path.join(root,audio));if(!files.some(n=>/\.(mp3|ogg|wav)$/.test(n)))errors.push('Schrottflitzer-Audio fehlt');for(const n of files)required.add(audio+'/'+n);}catch{errors.push('Schrottflitzer-Audioordner fehlt');}
+  const models='spiele/schrottflitzer/assets/models/downloads';required.add(models);
+  try{const files=fs.readdirSync(path.join(root,models)).filter(n=>n.endsWith('.glb'));if(files.length<26)errors.push('Schrottflitzer-3D-Modelle unvollständig');for(const n of files)required.add(models+'/'+n);}catch{errors.push('Schrottflitzer-Modellordner fehlt');}
  }
  if(required.has('music')){
   required.add('music/manifest.json');required.add('music/CREDITS.txt');

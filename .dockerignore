@@ -3,6 +3,7 @@
 !package.json
 !pnpm-lock.yaml
 !server.cjs
+!schrottflitzer-server.cjs
 !arcade.js
 !snake.js
 !bonus-games.js
