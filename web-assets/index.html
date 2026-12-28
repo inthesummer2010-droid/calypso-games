@@ -941,7 +941,7 @@ window.HubStartup = (() => {
 </script>
 <script src="/web-assets/js/teil-01.26c4cb016315a3be9070bb64bb90931dc0ca052b2b3aa9728fd368ca18d4f22c.js"></script>
 <script src="/web-assets/js/translations.eb7d2fe2514df7d7f7525f341c67835ea1236fcd94a8740883b08a026058481e.js"></script>
-<script src="/web-assets/js/legal.60013c299072e548bb3ebb2ef512399d827cb4d50cea59b059a019181bbbf19d.js"></script>
+<script src="/web-assets/js/legal.67c73242fe3f1e1aea89f09266056fce1243b05f36b9a0ec2acbeaf01c857de8.js"></script>
 <script src="/web-assets/js/soundtrack.e7454a09d304f0152318cdf54bea08b69be38dc6a5cf3d4cfe4655126a37835e.js"></script>
 <script src="/web-assets/js/audio.2652b8f4c3dd54d579577f01ee1e08b58ad598384ed5fac102b3132810a57a57.js"></script>
 <script>
@@ -1262,7 +1262,7 @@ window.HubOnlineConfig = {
 </script>
 <script src="/web-assets/js/online-client.cea77b9601e8b4fc24b35d3b059d03687ff2a9f56ee5dea06698b9bacfbf22a6.js"></script>
 <script src="/web-assets/js/public-rooms.15a35c170748c5c30aea27a4d30a05a333b1848a171c80592b0c9748cf8757ec.js"></script>
-<script src="/web-assets/js/social.4287a7bfcf6bf220b510db1da4c624227cbdd5cca947cba2c8c950f0525fa6d7.js"></script>
+<script src="/web-assets/js/social.580b94b29661ed1bf908d8ede545d22487955c7669317921f9708ae9909a90f8.js"></script>
 <script>
 (function(root){
  'use strict';
@@ -1312,57 +1312,7 @@ window.HubOnlineConfig = {
 
 </script>
 <script src="/web-assets/js/rankings-rules.083ceba2b198d84ef65e94255e6f59467b920884490dffcd7ced3f882b0751ed.js"></script>
-<script>
-/* Server-confirmed advertising preferences. No startup requests or tokens. */
-(function(root,factory){'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.HubAdPolicy=api;})(typeof globalThis!=='undefined'?globalThis:this,function(env){
-  'use strict';
-  // Release-wide pause. Keep the integration, but do not fetch permissions,
-  // display sponsors or contact an ad provider until deliberately re-enabled.
-  const ADVERTISING_ENABLED=false;
-  function createPolicy(host,options={}){
-    const advertisingEnabled=options.advertisingEnabled===undefined?ADVERTISING_ENABLED:options.advertisingEnabled===true;
-    const now=options.now||(()=>Date.now()),listeners=new Set(),freshness=Math.max(1000,Number(options.freshnessMs)||60000),timeout=Math.max(10,Number(options.timeoutMs)||10000);
-    let epoch=0,pending=null,timer=null,state=unknown();
-    function unknown(){return Object.freeze({status:advertisingEnabled?'policy-unavailable':'disabled',allowed:false,adsDisabled:true,exempt:false,until:null,expiresAt:0});}
-    function notify(){for(const fn of listeners){try{fn(state);}catch{}}}
-    function clearExpiry(){if(timer!==null){host.clearTimeout?.(timer);timer=null;}}
-    function update(value){clearExpiry();state=value;notify();if(value.allowed){timer=host.setTimeout?.(()=>{timer=null;state=unknown();notify();},Math.max(1,value.expiresAt-now()));timer?.unref?.();}return state;}
-    function snapshot(){if(state.allowed&&state.expiresAt<=now())update(unknown());return state;}
-    function invalidate(){epoch++;pending=null;return update(unknown());}
-    function normalize(value){
-      if(!value||typeof value!=='object'||typeof value.adsDisabled!=='boolean'||(value.exempt!==undefined&&typeof value.exempt!=='boolean'))return unknown();
-      let until=null;if(value.until!==undefined&&value.until!==null){until=typeof value.until==='number'?value.until:Date.parse(value.until);if(!Number.isFinite(until))return unknown();}
-      // A stale exemption response cannot authorize an ad. Only the server can
-      // confirm that a formerly exempt player should now receive advertising.
-      if(value.exempt===true&&until!==null&&until<=now())return unknown();
-      const status=value.adsDisabled?'disabled':value.exempt?'exempt':'allowed';
-      return Object.freeze({status,allowed:status==='allowed',adsDisabled:value.adsDisabled,exempt:value.exempt===true,until,expiresAt:now()+freshness});
-    }
-    function refresh(){
-      if(!advertisingEnabled)return Promise.resolve(update(unknown()));
-      if(pending)return pending;
-      const generation=epoch,request=options.request||(()=>host.HubSocial?.adPolicy?.());
-      let deadline;const confirmation=Promise.resolve().then(()=>request()).then(normalize,unknown);
-      const bounded=new Promise(resolve=>{deadline=host.setTimeout?.(()=>resolve(unknown()),timeout);confirmation.then(resolve);});
-      const task=bounded.then(value=>{
-        if(generation!==epoch)return unknown();
-        return update(value);
-      }).finally(()=>{host.clearTimeout?.(deadline);if(generation===epoch)pending=null;});
-      pending=task;return task;
-    }
-    // Every real ad request needs a fresh confirmation, even if a previous
-    // screen still has a valid short-lived display preference.
-    function resolve(){return refresh();}
-    function subscribe(fn){if(typeof fn!=='function')return()=>{};listeners.add(fn);return()=>listeners.delete(fn);}
-    const api={resolve,refresh,invalidate,snapshot,subscribe};
-    Object.defineProperty(api,'advertisingEnabled',{value:advertisingEnabled,enumerable:true});
-    return api;
-  }
-  return Object.assign(createPolicy(env),{createPolicy});
-});
-
-</script>
-<script src="/web-assets/js/admin.6e136c4fa262a2d78054912fe91066b2ac424ade51278d72ddbc420a7af2af72.js"></script>
+<script src="/web-assets/js/admin.1cf14ddfde5ae7cfb75f9a47eff8b3777feeb4dfb973c4d887fdfa429c699c05.js"></script>
 <script>
 /* Public operator notices belong to online menus. This module is inert until
    a menu mounts it; it sends neither a profile token nor an admin credential. */
@@ -1470,7 +1420,7 @@ window.HubOnlineConfig = {
 <script src="/web-assets/js/achievements.77ce4df743c745c5b96821a8c55a70e66824e41896f60c3bd62c69da91baff31.js"></script>
 <script src="/web-assets/js/teil-30.ae194a7f1e6f2930efb30aedeffa07558759f71ccb7c8c10561dccd2ac91c392.js"></script>
 <script src="/web-assets/js/teil-31.989b55e744bbf4fdc2d367585f7babc5658b043b61b3a6ee43e358d5b8122a4a.js"></script>
-<script src="/web-assets/js/teil-01.a57941d07142718d753e68ad5bdbc79c416c282f30da0e567fa154ab36f574bf.js"></script>
+<script src="/web-assets/js/teil-01.589e81c0e563d8db028e232d309188437e018bad6d3616c790273800336b6958.js"></script>
 <script src="/web-assets/js/hub-tutorials.01bd5fe73aab2f6ffed8aac1d8cd0eb3f9c15a70c52a024c8f6f5decbbc6019b.js"></script>
 <script src="/web-assets/js/appearance-surfaces.b3faadf49b445fc9c68f7eae2af6fcf94cf3c8aedf3c736f054df4f238e86dbb.js"></script>
 <script>
@@ -1558,125 +1508,7 @@ window.HubOnlineConfig = {
 });
 
 </script>
-<script src="/web-assets/js/enhancements.939fc529ad9633bb58cc49abb6a8cd515adc66c6412eecfa5bbc67c4e632e27a.js"></script>
-<script>
-/* Optional Google H5 rewarded ads. Inert until an approved publisher AND a
- * site consent integration are supplied. No test ads or fake rewards in release. */
-(function(root,factory){'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.HubRewardAds=api;})(typeof globalThis!=='undefined'?globalThis:this,function(root){
-  'use strict';
-  let provider=null,busy=false;
-  const unavailable=status=>({earned:false,status});
-  function configureGoogle(config={}){provider=createGoogleProvider(root,config);return configured();}
-  function configured(){return !!provider?.configured();}
-  async function request(options={}){
-    if(root.HubAdPolicy?.advertisingEnabled!==true)return unavailable('disabled');
-    if(busy)return unavailable('busy');
-    if(!configured())return unavailable('unconfigured');
-    if(options.signal?.aborted)return unavailable('cancelled');
-    busy=true;
-    try{return await provider.request(options);}catch{return unavailable('error');}finally{busy=false;}
-  }
-  function createGoogleProvider(env,config={}){
-    // Publisher IDs are public identifiers, never API keys. The CMP hook must
-    // resolve only after the site's certified CMP has authorized this request.
-    const id=String(config.publisherId||''),origins=Array.isArray(config.allowedOrigins)?config.allowedOrigins:[];
-    let loading=null;
-    const configured=()=>env.HubAdPolicy?.advertisingEnabled===true&&config.enabled===true&&config.h5Approved===true&&/^ca-pub-\d{16}$/.test(id)&&typeof config.requestConsent==='function'&&env.location?.protocol==='https:'&&origins.includes(env.location.origin);
-    function awaitGate(task,signal,status){
-      return new Promise(resolve=>{
-        let done=false,timer;
-        const abort=()=>finish({ok:false,status:'cancelled'});
-        function finish(value){if(done)return;done=true;env.clearTimeout(timer);signal?.removeEventListener('abort',abort);resolve(value);}
-        if(signal?.aborted)return finish({ok:false,status:'cancelled'});
-        signal?.addEventListener('abort',abort,{once:true});
-        timer=env.setTimeout(()=>finish({ok:false,status}),10000);
-        Promise.resolve().then(()=>{
-          if(done||signal?.aborted)return;
-          return task();
-        }).then(value=>finish({ok:true,value}),()=>finish({ok:false,status:'error'}));
-      });
-    }
-    function load(){
-      if(loading)return loading;
-      loading=new Promise((resolve,reject)=>{
-        if(!configured())return reject(new Error('Not configured'));
-        env.adsbygoogle=env.adsbygoogle||[];
-        env.adBreak=env.adBreak||function(o){env.adsbygoogle.push(o);};
-        env.adConfig=env.adConfig||env.adBreak;
-        const script=env.document.createElement('script');script.async=true;script.crossOrigin='anonymous';
-        script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+id;
-        script.setAttribute('data-ad-client',id);script.setAttribute('data-ad-frequency-hint','120s');
-        let settled=false;
-        const timer=env.setTimeout(()=>finish(false),10000);
-        function finish(ok){if(settled)return;settled=true;env.clearTimeout(timer);if(ok)resolve();else{script.remove?.();loading=null;reject(new Error('Ad library unavailable'));}}
-        script.onerror=()=>finish(false);script.onload=()=>finish(true);env.document.head.append(script);
-      });
-      return loading;
-    }
-    async function request(options={}){
-      if(!configured())return unavailable('unconfigured');
-      if(options.signal?.aborted)return unavailable('cancelled');
-      const requestPolicy=typeof config.requestPolicy==='function'?config.requestPolicy:()=>env.HubAdPolicy?.resolve?.();
-      const policy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!policy.ok)return unavailable(policy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const blocked=policyStatus(policy.value);
-      if(blocked)return unavailable(blocked);
-      const consent=await awaitGate(()=>config.requestConsent(),options.signal,'consent-timeout');
-      if(!consent.ok)return unavailable(consent.status);
-      if(consent.value!==true)return unavailable('consent');
-      if(options.signal?.aborted)return unavailable('cancelled');
-      const loadPolicy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!loadPolicy.ok)return unavailable(loadPolicy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const loadBlocked=policyStatus(loadPolicy.value);
-      if(loadBlocked)return unavailable(loadBlocked);
-      const library=await awaitGate(load,options.signal,'unavailable');
-      if(!library.ok)return unavailable(library.status);
-      if(options.signal?.aborted)return unavailable('cancelled');
-      // Consent and SDK loading may take time. Reconfirm immediately before
-      // requesting inventory; an admin change must not leave a stale offer.
-      const offerPolicy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!offerPolicy.ok)return unavailable(offerPolicy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const offerBlocked=policyStatus(offerPolicy.value);
-      if(offerBlocked)return unavailable(offerBlocked);
-      return new Promise(resolve=>{
-        let done=false,viewed=false,showing=false,dismissed=false,offered=false,requested=false;
-        // Only time out while waiting for an ad. Never resume underneath a
-        // visible provider ad, and never turn a timeout into a reward.
-        let timer=env.setTimeout(()=>finish('unavailable'),10000);
-        const clearTimer=()=>{env.clearTimeout(timer);timer=null;};
-        const abort=()=>{if(!showing)finish('cancelled');};
-        function finish(status){if(done)return;done=true;clearTimer();options.signal?.removeEventListener('abort',abort);resolve({earned:viewed&&!dismissed&&!options.signal?.aborted,status:viewed&&!dismissed?'viewed':status});}
-        options.signal?.addEventListener('abort',abort,{once:true});
-        try{env.adBreak({type:'reward',name:'new_york_one_extra_life',
-          beforeReward:showAd=>{
-            if(done||offered||options.signal?.aborted)return;offered=true;clearTimer();
-            // An actual second opt-in button is rendered when inventory exists.
-            // Refusing the prompt never consumes the single continuation.
-            options.onOffer?.(()=>{if(done||requested||options.signal?.aborted)return;requested=true;timer=env.setTimeout(()=>finish('unavailable'),10000);
-              // Revalidate an offer which a player may leave open for minutes.
-              awaitGate(requestPolicy,options.signal,'policy-unavailable').then(check=>{if(done||options.signal?.aborted)return;const reason=check.ok?policyStatus(check.value):check.status==='cancelled'?'cancelled':'policy-unavailable';if(reason)return finish(reason);try{showAd();}catch{finish('error');}});
-            },()=>finish('cancelled'));
-            if(!options.onOffer)finish('cancelled');
-          },
-          beforeAd:()=>{if(done)return;showing=true;clearTimer();options.beforeAd?.();},
-          afterAd:()=>{showing=false;options.afterAd?.();},
-          adViewed:()=>{if(!done)viewed=true;},
-          adDismissed:()=>{dismissed=true;},
-          adBreakDone:info=>finish(dismissed?'dismissed':info?.breakStatus||'unavailable')
-        });}catch{finish('error');}
-      });
-    }
-    return {configured,request};
-  }
-  function policyStatus(value){
-    if(!value||typeof value.adsDisabled!=='boolean'||(value.exempt!==undefined&&typeof value.exempt!=='boolean'))return'policy-unavailable';
-    if(value.adsDisabled)return'disabled';if(value.exempt===true){const until=value.until==null?null:typeof value.until==='number'?value.until:Date.parse(value.until);return until!==null&&(!Number.isFinite(until)||until<=Date.now())?'policy-unavailable':'exempt';}
-    if(value.allowed===false||value.status==='policy-unavailable')return'policy-unavailable';return null;
-  }
-  return {configureGoogle,configured,request,createGoogleProvider};
-});
-
-</script>
+<script src="/web-assets/js/enhancements.c7a8962c1ba727787d59d1920e9e7341ca9f90c3eee7987107d2f808b2f43c57.js"></script>
 <script src="/web-assets/js/ny-rush-world.0a2f26d0ffd5fa7e0a4d0246fcfa7a51b99b45181eb3be188f679a090bbbcbd0.js"></script>
 <script src="/web-assets/js/ny-building-details.7a05c201818f739eac13a3c3dd55e51b5d4af1532f8ef11f21f24493aa83081b.js"></script>
 <script src="/web-assets/js/ny-street-props.3cff70b89358e38f7bd6c0a076ccb1abbd8c6c1e6609cea125df03618ce60a08.js"></script>
@@ -1687,7 +1519,7 @@ window.HubOnlineConfig = {
 <script src="/web-assets/js/ny-times-square.833858b041ab7002a15a94b164ef0c554d77b70fb0651adab8d4778556eb6276.js"></script>
 <script src="/web-assets/js/ny-landmarks.54bacd2e126f166d7f071e2962ee6fc92a73a6caa199bbf238b94d73973044ff.js"></script>
 <script src="/web-assets/js/ny-rush-3d.8197ad2f2218ebf0e026cdfcd6725f197c0e606a3c456e96702ff01276a16649.js"></script>
-<script src="/web-assets/js/ny-rush-view.959f21d6787718f61acbf2f16711ab688325ffc248188c9de7aee8b807b07013.js"></script>
+<script src="/web-assets/js/ny-rush-view.f44087fad5132700a5c282dafbaaf4d087d64abde8fc5c0d5da83ab7266433e2.js"></script>
 <script src="/web-assets/js/minigolf.fff6362a731213c9b64987e3f983d6d51f9e9d4f56538d025e90e4891e3cf34f.js"></script>
 <script src="/web-assets/js/minigolf-art.ab535c94f36eaa3d4e82550a71af039437e9ff7e8ff97b608757ce1e73e6efa0.js"></script>
 <script src="/web-assets/js/minigolf-view.394442a30462e0aa217c4c9df67e5667d52e49f89b47258624ec4b83bcb41fc1.js"></script>

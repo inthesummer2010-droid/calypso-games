@@ -1,4 +1,4 @@
-// Privacy review2November2026: factual draft; operator age corrected to 18 by user; establishment, provider eligibility and user age policy remain open.
+// Legal notice and privacy copy for Calypso Arcade.
 window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{
   "de": [
     {
@@ -6,20 +6,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Alle Spiele bleiben ohne Anmeldung spielbar. Gäste erhalten lokale Rekorde; alte Gastrekorde werden nicht in öffentliche Profilranglisten übernommen. Mit einer bestätigten Anmeldung werden regulär abgeschlossene Solo- und Online-Partien automatisch deinem Profil zugeordnet. Die Datenbank speichert die persönliche Bestleistung je Spiel und Kategorie sowie technische Rundenbelege zur Vermeidung doppelter Einträge. Spielmodi, Aufgaben und Teamwertungen bleiben getrennt. Neon-Salvage-Aufgabenfortschritt wird ebenfalls beim Profil gespeichert.\n\nNeue Profile sind zunächst nicht öffentlich. Mit deiner Auswahl veröffentlichst du Name, Avatar, Bestleistungen und Erfolge. Du kannst dies jederzeit in den Einstellungen ausschalten. Öffentlich angezeigt werden ausschließlich der gewählte Name, Avatar, Bestleistungen und Erfolge mit einer öffentlichen Profilkennung. Passwörter, Sitzungsinformationen und andere private Kontodaten werden nicht öffentlich ausgeliefert. Die Rangliste zeigt die Top 10 und angemeldet zusätzlich deinen eigenen Platz.\n\nUnter Kontoeinstellungen → Profil & Freigaben kannst du „Profil öffentlich sichtbar“ jederzeit ausschalten. Dann sind dein öffentliches Profil und identifizierende Ranglisteneinträge verborgen; Teamresultate mit einem verborgenen Teammitglied werden ebenfalls nicht öffentlich gezeigt. Persönliche Bestleistungen und Fortschritte bleiben für dich erhalten. Erneutes Einschalten macht sie wieder sichtbar. Bereits bestätigte Kontakte bleiben zur normalen Freunde-Funktion verbunden. Kontolöschung entfernt zugehörige Profilbestleistungen, Fortschritt und Rundenbelege aus der aktiven Datenbank. Ohne eingerichtete gemeinsame Datenbank sind öffentliche Ranglisten nicht verfügbar. Frühere anonyme Salvage-Ranglistenwerte werden nicht importiert und nicht mehr öffentlich angezeigt."
     },
     {
-      "heading": "Werbe-Fortsetzung · derzeit deaktiviert",
-      "body": "New York Rush bereitet ein freiwilliges Extra-Leben gegen Werbung vor. In dieser Fassung ist kein Werbeanbieter freigeschaltet; es entstehen keine Werbeanfragen. Vor einer Aktivierung werden ein freigeschaltetes Anbieterkonto, die Einwilligungsverwaltung und aktualisierte Anbieter- und Datenschutzhinweise benötigt. Der gespeicherte Rekord und die Erfolge enden beim ersten Game Over; eine Bonusrunde wird nicht erneut gespeichert."
+      "heading": "Werbung · derzeit nicht aktiv",
+      "body": "In dieser Fassung wird keine Werbung ausgeliefert. Es gibt keine Werbeanfragen und keine Werbefreistellungsverwaltung in der ausgelieferten Oberfläche. Eine spätere kommerzielle Nutzung würde erst nach gesonderter Einrichtung, Einwilligung und aktualisierten Hinweisen erfolgen. Der gespeicherte Rekord und die Erfolge enden beim ersten Game Over."
     },
     {
-      "heading": "Verwaltung von Werbefreistellungen",
-      "body": "Der Betreiber kann Werbung für die gesamte Website pausieren oder einzelne bestehende Spielerprofile freistellen. Für eine persönliche Freistellung werden der Profilcode, ein optionales Ablaufdatum und eine kurze interne Notiz in der vorhandenen Kontodatenbank gespeichert. Diese Angaben sind nur in der passwortgeschützten Verwaltung sichtbar; andere Spieler können keine fremden Freistellungen oder Notizen abrufen. Ein Profilwechsel berücksichtigt die Freistellung des angemeldeten Profils. Beim Löschen des Online-Profils wird dessen Freistellung ebenfalls aus der aktiven Datenbank entfernt.\n\nDie Admin-Anmeldung wird getrennt von normalen Spielerprofilen geprüft. Das Passwort steht nicht in den ausgelieferten Spieldateien; nur sein gesalzener Prüfwert wird in der Serverkonfiguration hinterlegt. Admin-Sitzungen werden ausschließlich im laufenden Browser und Server gehalten, enden nach 30 Minuten oder beim Abmelden und überstehen keinen Serverneustart. Versuchsbegrenzungen für die Admin-Anmeldung bestehen höchstens 30 Minuten; sie werden nicht dauerhaft gespeichert.\n\nDie Freistellung schaltet keinen Werbepartner ein. Solange kein Anbieter eingerichtet ist, bleiben fremde Anzeigen deaktiviert. Ist eine Werbefunktion eingerichtet, wird ihre Freigabe vor einer Anfrage am Server geprüft; ohne erreichbare bestätigte Freigabe wird keine Werbung angefordert."
+      "heading": "Verwaltung ohne Werbefreistellungen",
+      "body": "Die passwortgeschützte Verwaltung dient Profilen, Ranglisten, Online-Hinweisen und der Serverübersicht. Eine Werbefreistellungsverwaltung wird in dieser Fassung nicht ausgeliefert. Die Admin-Anmeldung wird getrennt von normalen Spielerprofilen geprüft. Das Passwort steht nicht in den ausgelieferten Spieldateien; nur sein gesalzener Prüfwert wird in der Serverkonfiguration hinterlegt. Admin-Sitzungen werden ausschließlich im laufenden Browser und Server gehalten, enden nach 30 Minuten oder beim Abmelden und überstehen keinen Serverneustart."
     },
     {
       "heading": "Online-Hinweise und Raumübersicht",
-      "body": "Die passwortgeschützte Verwaltung zeigt Gesamtzahlen der Profile, Freundschaften und Werbefreistellungen sowie bestehende Raumcodes mit Spiel, Status, Belegung, Sichtbarkeit und Ablauf. Diese Übersicht verändert keine Partie und zeigt weder Spielernamen noch Verbindungsadressen oder Zugangsdaten. Der Betreiber kann einen kurzen Online-Hinweis in Deutsch, Englisch, Französisch und Spanisch mit optionalem Ablauf speichern. Texte, Aktivierung, Ablauf und letzter Änderungszeitpunkt bleiben in der vorhandenen Datenbank, bis der Hinweis ersetzt wird. Aktive Texte sind im Freunde-Menü und in Online-Lobbys öffentlich abrufbar; deaktivierte oder abgelaufene Texte werden dort nicht ausgeliefert. Hinweise werden während einer laufenden Partie ausgeblendet. Das Ausblenden durch einen Spieler wird nur im laufenden Browserfenster gemerkt und nicht an den Server übermittelt. Ein freiwilliger CSV-Export der Freistellungen wird als lokale Datei heruntergeladen; er enthält Profilcodes, Namen und interne Notizen und wird nicht an einen weiteren Dienst gesendet."
+      "body": "Die passwortgeschützte Verwaltung zeigt Gesamtzahlen der Profile und Freundschaften sowie bestehende Raumcodes mit Spiel, Status, Belegung, Sichtbarkeit und Ablauf. Diese Übersicht verändert keine Partie und zeigt weder Spielernamen noch Verbindungsadressen oder Zugangsdaten. Der Betreiber kann einen kurzen Online-Hinweis in Deutsch, Englisch, Französisch und Spanisch mit optionalem Ablauf speichern. Texte, Aktivierung, Ablauf und letzter Änderungszeitpunkt bleiben in der vorhandenen Datenbank, bis der Hinweis ersetzt wird. Aktive Texte sind im Freunde-Menü und in Online-Lobbys öffentlich abrufbar; deaktivierte oder abgelaufene Texte werden dort nicht ausgeliefert. Hinweise werden während einer laufenden Partie ausgeblendet. Das Ausblenden durch einen Spieler wird nur im laufenden Browserfenster gemerkt und nicht an den Server übermittelt. "
     },
     {
       "heading": "Impressum · Anbieter und Verantwortlicher",
-      "body": "Manuel Elias Bürkner\nPrivat betriebenes Spieleprojekt\nPfarrberg 17a\n08393 Meerane\nDeutschland\n\nAnschrift für die Kontaktaufnahme. Nach eigener Angabe hält sich der Betreiber in wechselnden Ländern auf. Die Postanschrift ist keine Angabe zum aktuellen Aufenthaltsort. Eine aktive Telefonnummer wird hier nicht angegeben. Die rechtliche Einordnung des Betreiberstandorts und eine gegebenenfalls notwendige Vertretung sind noch zu klären.",
+      "body": "Manuel Elias Bürkner\nPrivat betriebenes Spieleprojekt\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nAnschrift für die Kontaktaufnahme. Eine aktive Telefonnummer wird hier nicht angegeben.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -61,7 +61,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Deine Rechte",
-      "body": "Anfragen zu deinen Daten kannst du an die oben genannte E-Mail-Adresse richten. Nach erforderlicher Identitätsprüfung erhältst du Auskunft und gegebenenfalls eine Kopie oder Berichtigung/Löschung. Für DSGVO-Anfragen gilt grundsätzlich ein Monat; eine gesetzlich zulässige Verlängerung wird begründet mitgeteilt. Beschwerden sind bei einer zuständigen Aufsicht möglich, insbesondere am Aufenthaltsort oder Ort des vermuteten Verstoßes; die deutsche Postadresse allein legt die Zuständigkeit nicht abschließend fest. Für die Verarbeitung in Thailand kommt die dortige PDPC in Betracht.",
+      "body": "Anfragen zu deinen Daten kannst du an die oben genannte E-Mail-Adresse richten. Nach erforderlicher Identitätsprüfung erhältst du Auskunft und gegebenenfalls eine Kopie oder Berichtigung/Löschung. Für DSGVO-Anfragen gilt grundsätzlich ein Monat; eine gesetzlich zulässige Verlängerung wird begründet mitgeteilt. Beschwerden sind bei einer zuständigen Aufsicht möglich, insbesondere am Aufenthaltsort oder Ort des vermuteten Verstoßes. Für die Verarbeitung in Thailand kommt die dortige PDPC in Betracht.",
       "link": "Datenschutzaufsicht Sachsen · Beschwerde einreichen",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -71,13 +71,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "E-Mail-Versand über Brevo · angeforderte Kontonachrichten",
-      "body": "Brevo SAS (Frankreich) stellt angeforderte E-Mail-Bestätigungen und Passwort-Wiederherstellungen zu. Dafür übermittelt der Server Empfängeradresse, Kontoidentifikation, Einmalcode und Nachrichten-/Zustellinformationen. Kein Newsletter und keine Werbung. Als Absender ist Calypso Arcade mit calypso.arcade.noreply@gmail.com eingerichtet; Brevo kann die technische Absenderadresse durch eine eigene Zustelldomain ersetzen. Für künftige Transaktionsnachrichten ist anonymes Öffnungs-/Klicktracking eingeschaltet: Ereignisse werden gezählt, aber nicht einzelnen Kontakten zugeordnet. Das ist keine vollständige Abschaltung des Trackings; umgeschriebene Links und technische Zustellprotokolle können bestehen bleiben. Beim Laden des Logos kann Render kontaktiert werden. Providerprotokolle, Nachrichtenvorschauen und deren Aufbewahrung sind gesondert zu prüfen. Kontolöschung im Spiel entfernt weder automatisch diese Anbieterprotokolle noch bereits zugestellte E-Mails.",
+      "body": "Brevo SAS (Frankreich) stellt angeforderte E-Mail-Bestätigungen und Passwort-Wiederherstellungen zu. Dafür übermittelt der Server Empfängeradresse, Kontoidentifikation, Einmalcode und Nachrichten-/Zustellinformationen. Kein Newsletter und keine Werbung. Als Absender ist Calypso Arcade mit calypso.arcade.noreply@gmail.com eingerichtet; Brevo kann die technische Absenderadresse durch eine eigene Zustelldomain ersetzen. Öffnungs- und Klicktracking ist für diese Transaktionsnachrichten ausgeschaltet. Technische Zustellprotokolle des Anbieters können bestehen bleiben. Beim Laden des Logos kann Render kontaktiert werden. Providerprotokolle, Nachrichtenvorschauen und deren Aufbewahrung sind gesondert zu prüfen. Kontolöschung im Spiel entfernt weder automatisch diese Anbieterprotokolle noch bereits zugestellte E-Mails.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Kinder, internationale Nutzung und offene Betreiberfragen",
-      "body": "Das Angebot benötigt eine geklärte Alters- und Einwilligungsregelung für Konten Minderjähriger. Es besteht noch kein verifiziertes Elternzustimmungsverfahren. Das eigene Alter des Betreibers sagt nichts über das Alter der Spieler aus. Bitte übermittle keine Geburtsdaten oder Ausweisdokumente über Spielnamen. Je nach Land gelten unterschiedliche Regeln, insbesondere DSGVO Art. 8, thailändisches PDPA § 20 und US-COPPA. Die internationale Abrufbarkeit ist keine Zusicherung, dass jede Kontoart überall zulässig ist. Rechteanfragen können unabhängig von der öffentlichen Sichtbarkeit des Profils gestellt werden."
+      "heading": "Kinder und internationale Nutzung",
+      "body": "Gastspiele bleiben ohne Konto und ohne Altersbestätigung möglich. Für ein Konto, Freunde und öffentliche Online-Räume musst du bei der Registrierung bestätigen, dass du mindestens 16 Jahre alt bist oder, falls du jünger bist, die Zustimmung eines Elternteils oder Erziehungsberechtigten hast. Diese Bestätigung wird im Browser und auf dem Server geprüft. Bitte übermittle keine Geburtsdaten oder Ausweisdokumente über Spielnamen. Die Regel deckt insbesondere DSGVO Art. 8, das thailändische PDPA und US-COPPA ab. Rechteanfragen können unabhängig von der öffentlichen Sichtbarkeit des Profils gestellt werden."
     },
     {
       "heading": "Optionale Kontodatenbank bei Neon",
@@ -87,7 +87,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Externe Links und lokale Nutzung",
-      "body": "Die Links in diesen Hinweisen öffnen externe Informationsseiten erst auf deinen Wunsch. Dort gelten die jeweiligen Datenschutzhinweise. Wenn du die HTML-Datei direkt auf deinem Gerät öffnest, entfällt die Auslieferung über Render. Die Angaben zu optionalem Gerätespeicher und einer von dir veranlassten E-Mail bleiben anwendbar.\n\nStand: 9. November 2026."
+      "body": "Die Links in diesen Hinweisen öffnen externe Informationsseiten erst auf deinen Wunsch. Dort gelten die jeweiligen Datenschutzhinweise. Wenn du die HTML-Datei direkt auf deinem Gerät öffnest, entfällt die Auslieferung über Render. Die Angaben zu optionalem Gerätespeicher und einer von dir veranlassten E-Mail bleiben anwendbar.\n\nStand: 27. Dezember 2026."
     },
     {
       "heading": "Deine Kontodatenkopie",
@@ -104,20 +104,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Every game remains playable without signing in. Guests keep local records; previous guest records are not imported into public profile leaderboards. After confirmed sign-in, regularly completed solo and online matches are automatically assigned to your profile. The database stores one personal best per game and category and internal round receipts preventing duplicates. Modes, challenges and team results are separate. Neon Salvage challenge progress is saved with the profile.\n\nNew profiles are not public initially. Opt in to publish your name, avatar, personal bests and achievements. You can turn this off at any time in Settings. Only your chosen name, avatar, personal bests and achievements with a public profile identifier are public. Passwords, sessions and other private account data are never exposed. Boards show the top 10 and, when signed in, your own place.\n\nTurn off Public profile in Account settings → Profile & sharing at any time. Your public profile and identifying leaderboard entries are then hidden, including team results with a hidden teammate. Personal bests and progress remain available to you and become visible again when re-enabled. Existing confirmed contacts retain the normal friends connection. Account deletion removes associated bests, progress and round receipts from the active database. Public boards require the configured shared database. Historical anonymous Salvage scores are neither imported nor displayed publicly."
     },
     {
-      "heading": "Ad continuation · currently disabled",
-      "body": "New York Rush prepares an optional extra life for viewing an ad. No ad provider is activated in this release and no ad requests are made. Activation requires an approved publisher account, consent management and updated operator and privacy information. The saved record and achievements stop at the first game over; a bonus run is not recorded again."
+      "heading": "Advertising · not active",
+      "body": "This release delivers no advertising. No ad requests are made and the delivered interface has no ad-exemption management. Any later commercial use would require separate setup, consent and updated notices. The saved record and achievements stop at the first game over."
     },
     {
-      "heading": "Administration of ad exemptions",
-      "body": "The operator can pause advertising for the whole website or exempt individual existing player profiles. A personal exemption stores the profile code, an optional expiry and a short internal note in the existing account database. These details are visible only in password-protected administration; other players cannot request someone else’s exemption or notes. Switching profiles uses the signed-in profile’s exemption. Deleting an online profile also removes its exemption from the active database.\n\nAdmin sign-in is checked separately from player profiles. The password is absent from the delivered game files; only its salted verification hash is stored in the server configuration. Admin sessions exist only in the running browser and server, expire after 30 minutes or sign-out, and do not survive a server restart. Admin sign-in attempt limits last at most 30 minutes and are not permanently stored.\n\nAn exemption does not activate an advertising partner. Third-party ads remain disabled until a provider is configured. A configured advertising feature checks permission with the server before a request; without a reachable, confirmed permission no ads are requested."
+      "heading": "Administration without ad exemptions",
+      "body": "Password-protected administration covers profiles, rankings, online notices and the server overview. Ad-exemption management is not delivered in this release. Admin sign-in is checked separately from player profiles. The password is absent from the delivered game files; only its salted verification hash is stored in the server configuration. Admin sessions exist only in the running browser and server, expire after 30 minutes or sign-out, and do not survive a server restart."
     },
     {
       "heading": "Online notices and room overview",
-      "body": "Password-protected administration shows aggregate numbers of profiles, friendships and ad exemptions, plus existing room codes with game, status, occupancy, visibility and expiry. This overview does not change a match and shows no player names, connection addresses or credentials. The operator can save a short online notice in German, English, French and Spanish with an optional expiry. Texts, activation, expiry and last update remain in the existing database until replaced. Active texts are publicly available in the Friends menu and online lobbies; inactive or expired texts are not delivered there. Notices are hidden during live play. A player’s dismissal is kept only in the current browser window and is not sent to the server. An optional CSV export of exemptions downloads a local file containing profile codes, names and internal notes; it is not sent to another service."
+      "body": "Password-protected administration shows aggregate numbers of profiles and friendships, plus existing room codes with game, status, occupancy, visibility and expiry. This overview does not change a match and shows no player names, connection addresses or credentials. The operator can save a short online notice in German, English, French and Spanish with an optional expiry. Texts, activation, expiry and last update remain in the existing database until replaced. Active texts are publicly available in the Friends menu and online lobbies; inactive or expired texts are not delivered there. Notices are hidden during live play. A player’s dismissal is kept only in the current browser window and is not sent to the server."
     },
     {
       "heading": "Legal notice · Provider and controller",
-      "body": "Manuel Elias Bürkner\nPrivately operated game project\nPfarrberg 17a\n08393 Meerane\nGermany\n\nPostal contact address. The operator reports staying in different countries. This postal address does not state the current place of stay. No active telephone number is provided here. The legal establishment and any required representative remain to be clarified.",
+      "body": "Manuel Elias Bürkner\nPrivately operated game project\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nPostal contact address. No active telephone number is provided here.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -159,7 +159,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Your rights",
-      "body": "Use the contact email above for access, copies, correction or erasure after proportionate identity verification. GDPR requests are normally answered within one month; lawful extensions will be explained. You may complain to a competent authority, including at your place of residence or the alleged violation. A German postal address alone does not settle jurisdiction; Thailand PDPC may be relevant.",
+      "body": "Use the contact email above for access, copies, correction or erasure after proportionate identity verification. GDPR requests are normally answered within one month; lawful extensions will be explained. You may complain to a competent authority, including at your place of residence or the alleged violation. Thailand PDPC may be relevant.",
       "link": "Saxony data protection authority · Submit a complaint",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -169,13 +169,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Brevo email · requested account messages",
-      "body": "Brevo SAS (France) delivers requested email confirmations and password recovery messages. The server sends the recipient address, account identifier, one-time code and message/delivery information. No newsletter or advertising. The configured sender is Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo may replace the technical sender address with its own delivery domain. Anonymous open/click tracking is enabled for future transactional messages: events are counted without association to individual contacts. This does not fully disable tracking; rewritten links and technical delivery logs may remain. Loading the logo may contact Render. Provider logs, message previews and retention require separate review. Deleting an in-game account does not automatically remove these provider logs or already delivered email.",
+      "body": "Brevo SAS (France) delivers requested email confirmations and password recovery messages. The server sends the recipient address, account identifier, one-time code and message/delivery information. No newsletter or advertising. The configured sender is Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo may replace the technical sender address with its own delivery domain. Open and click tracking is disabled for these transactional messages. Technical delivery logs of the provider may remain. Loading the logo may contact Render. Provider logs, message previews and retention require separate review. Deleting an in-game account does not automatically remove these provider logs or already delivered email.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Children, international use and operator questions",
-      "body": "Account age/consent rules still require a settled policy. No verified parental-consent flow exists. The operator’s age is not the players’ age. Do not send birth dates or identity documents through display names. Rules differ, including GDPR Art.8, Thai PDPA section20 and US COPPA. International availability does not guarantee every account use is lawful everywhere. Data rights do not depend on public profile visibility."
+      "heading": "Children and international use",
+      "body": "Guest play remains available without an account and without an age confirmation. Creating an account, using friends and joining public online rooms requires you to confirm at registration that you are at least 16 years old or, if you are younger, that a parent or guardian has consented. The confirmation is checked in the browser and on the server. Do not send birth dates or identity documents through display names. This rule covers GDPR Art. 8, Thai PDPA and US COPPA. Data rights do not depend on public profile visibility."
     },
     {
       "heading": "Optional Neon account database",
@@ -185,7 +185,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "External links and local use",
-      "body": "The links in this notice open external information pages only when you choose them. Those pages have their own privacy notices. Opening the HTML file directly on your device does not involve Render delivery. The information about optional device storage and email you choose to send still applies.\n\nUpdated: 9 November 2026."
+      "body": "The links in this notice open external information pages only when you choose them. Those pages have their own privacy notices. Opening the HTML file directly on your device does not involve Render delivery. The information about optional device storage and email you choose to send still applies.\n\nUpdated: 27 December 2026."
     },
     {
       "heading": "Your account data copy",
@@ -202,20 +202,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Tous les jeux restent jouables sans connexion. Les invités conservent leurs records locaux ; ils ne sont pas importés dans les classements publics. Après connexion confirmée, les parties solo et en ligne terminées sont automatiquement associées au profil. La base conserve un record personnel par jeu et catégorie ainsi que des justificatifs de partie évitant les doublons. Modes, défis et scores d’équipe sont séparés. La progression des défis Neon Salvage est enregistrée avec le profil.\n\nLes nouveaux profils ne sont pas publics initialement. Activez cette option pour publier nom, avatar, records et succès. Vous pouvez la désactiver dans les paramètres. Seuls le nom choisi, l’avatar, les records et les succès avec un identifiant public sont visibles. Les mots de passe, sessions et données privées ne sont jamais exposés. Le classement montre les 10 premiers et votre place après connexion.\n\nDésactivez Profil public dans Amis → Paramètres à tout moment. Le profil public et ses entrées identifiantes sont alors masqués, y compris les scores d’équipe avec une personne masquée. Vos records et votre progression restent conservés ; réactiver les rend visibles. Les contacts confirmés gardent leur connexion d’amitié habituelle. Supprimer le compte retire ses records, sa progression et ses justificatifs de la base active. Les classements exigent une base partagée configurée. Les anciens scores anonymes Salvage ne sont ni importés ni affichés publiquement."
     },
     {
-      "heading": "Continuation publicitaire · désactivée",
-      "body": "New York Rush prépare une vie supplémentaire facultative en échange d’une publicité. Aucun fournisseur publicitaire n’est activé et aucune requête publicitaire n’est envoyée. L’activation nécessite un compte éditeur approuvé, la gestion du consentement et des informations légales mises à jour. Le record enregistré et les succès s’arrêtent à la première défaite ; la course bonus n’est pas enregistrée à nouveau."
+      "heading": "Publicité · non active",
+      "body": "Cette version ne diffuse aucune publicité. Aucune requête publicitaire n’est envoyée et l’interface livrée ne propose pas de gestion des exemptions. Une utilisation commerciale ultérieure exigerait une configuration, un consentement et des informations mises à jour. Le record enregistré et les succès s’arrêtent à la première défaite."
     },
     {
-      "heading": "Gestion des exemptions publicitaires",
-      "body": "Le responsable peut suspendre la publicité sur tout le site ou exempter certains profils existants. Une exemption personnelle enregistre le code du profil, une expiration facultative et une courte note interne dans la base de données des comptes. Ces informations restent réservées à l’administration protégée par mot de passe ; les autres joueurs ne peuvent consulter les exemptions ni les notes d’autrui. L’exemption suit le profil connecté. Supprimer un profil en ligne supprime aussi son exemption dans la base active.\n\nLa connexion administrateur est contrôlée séparément des profils joueurs. Le mot de passe ne figure pas dans les fichiers du jeu ; seule son empreinte salée est enregistrée dans la configuration du serveur. Les sessions administrateur restent uniquement dans le navigateur et le serveur en cours, expirent après 30 minutes ou à la déconnexion et ne survivent pas au redémarrage du serveur. Les limites de tentatives durent au maximum 30 minutes et ne sont pas enregistrées durablement.\n\nUne exemption n’active aucun partenaire publicitaire. Les annonces tierces restent désactivées tant qu’aucun fournisseur n’est configuré. Une fonction publicitaire configurée vérifie l’autorisation auprès du serveur avant toute demande ; sans autorisation accessible et confirmée, aucune annonce n’est demandée."
+      "heading": "Administration sans exemptions publicitaires",
+      "body": "L’administration protégée par mot de passe concerne les profils, classements, annonces en ligne et la vue du serveur. La gestion des exemptions publicitaires n’est pas livrée dans cette version. La connexion administrateur est contrôlée séparément des profils joueurs. Le mot de passe ne figure pas dans les fichiers du jeu ; seule son empreinte salée est enregistrée dans la configuration du serveur. Les sessions administrateur restent uniquement dans le navigateur et le serveur en cours, expirent après 30 minutes ou à la déconnexion et ne survivent pas au redémarrage du serveur."
     },
     {
       "heading": "Informations en ligne et aperçu des salons",
-      "body": "L’administration protégée par mot de passe montre les nombres de profils, d’amitiés et d’exemptions publicitaires, ainsi que les codes des salons avec jeu, état, occupation, visibilité et expiration. Cet aperçu ne modifie pas les parties et ne montre ni noms de joueurs, ni adresses de connexion, ni identifiants. L’opérateur peut enregistrer un court message en allemand, anglais, français et espagnol, avec une expiration facultative. Les textes, l’activation, l’expiration et la dernière modification restent dans la base existante jusqu’à leur remplacement. Les textes actifs sont publics dans le menu Amis et les salons ; les textes désactivés ou expirés n’y sont pas transmis. Les messages sont masqués pendant une partie. Un masquage par le joueur reste uniquement dans la fenêtre du navigateur et n’est pas envoyé au serveur. L’export CSV facultatif des exemptions télécharge un fichier local contenant codes de profils, noms et notes internes ; il n’est envoyé à aucun autre service."
+      "body": "L’administration protégée par mot de passe montre les nombres de profils et d’amitiés, ainsi que les codes des salons avec jeu, état, occupation, visibilité et expiration. Cet aperçu ne modifie pas les parties et ne montre ni noms de joueurs, ni adresses de connexion, ni identifiants. L’opérateur peut enregistrer un court message en allemand, anglais, français et espagnol, avec une expiration facultative. Les textes, l’activation, l’expiration et la dernière modification restent dans la base existante jusqu’à leur remplacement. Les textes actifs sont publics dans le menu Amis et les salons ; les textes désactivés ou expirés n’y sont pas transmis. Les messages sont masqués pendant une partie. Un masquage par le joueur reste uniquement dans la fenêtre du navigateur et n’est pas envoyé au serveur."
     },
     {
       "heading": "Mentions légales · Éditeur et responsable",
-      "body": "Manuel Elias Bürkner\nProjet de jeux exploité à titre privé\nPfarrberg 17a\n08393 Meerane\nAllemagne\n\nAdresse postale de contact. Le responsable indique séjourner dans différents pays. Cette adresse postale ne désigne pas son lieu de séjour actuel. Aucun téléphone actif n’est indiqué. L’établissement juridique et une éventuelle représentation restent à clarifier.",
+      "body": "Manuel Elias Bürkner\nProjet de jeux exploité à titre privé\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nAdresse postale de contact. Aucun téléphone actif n’est indiqué.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -257,7 +257,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Vos droits",
-      "body": "Demandes d’accès, copie, correction ou suppression par e-mail, après vérification proportionnée. Réponse RGPD normalement sous un mois; prolongation légale expliquée. Réclamation auprès d’une autorité compétente, notamment au lieu de résidence ou de violation; l’adresse allemande ne fixe pas seule la compétence. PDPC thaïlandaise potentiellement compétente.",
+      "body": "Demandes d’accès, copie, correction ou suppression par e-mail, après vérification proportionnée. Réponse RGPD normalement sous un mois; prolongation légale expliquée. Réclamation auprès d’une autorité compétente, notamment au lieu de résidence ou de violation. PDPC thaïlandaise potentiellement compétente.",
       "link": "Autorité de protection des données de Saxe · Réclamation",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -267,13 +267,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Courriels Brevo · messages de compte demandés",
-      "body": "Brevo SAS (France) livre les confirmations et récupérations de mot de passe demandées. Le serveur transmet adresse destinataire, identifiant, code unique et données de message/livraison. Aucun bulletin ni publicité. Expéditeur configuré : Calypso Arcade, calypso.arcade.noreply@gmail.com ; Brevo peut remplacer son adresse technique par son domaine de livraison. Le suivi anonyme des ouvertures/clics est activé pour les futurs messages transactionnels : événements comptés sans association à un contact. Ce n’est pas une désactivation complète ; liens réécrits et journaux techniques peuvent subsister. Le logo peut contacter Render. Journaux, aperçus et conservation du fournisseur restent à examiner séparément. Supprimer le compte du jeu ne supprime pas automatiquement ces journaux ni les messages déjà reçus.",
+      "body": "Brevo SAS (France) livre les confirmations et récupérations de mot de passe demandées. Le serveur transmet adresse destinataire, identifiant, code unique et données de message/livraison. Aucun bulletin ni publicité. Expéditeur configuré : Calypso Arcade, calypso.arcade.noreply@gmail.com ; Brevo peut remplacer son adresse technique par son domaine de livraison. Le suivi des ouvertures et des clics est désactivé pour ces messages transactionnels. Les journaux techniques de livraison du prestataire peuvent subsister. Le logo peut contacter Render. Journaux, aperçus et conservation du fournisseur restent à examiner séparément. Supprimer le compte du jeu ne supprime pas automatiquement ces journaux ni les messages déjà reçus.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Enfants, accès international et questions opérateur",
-      "body": "Politique d’âge et consentement des comptes à clarifier; pas de consentement parental vérifié. L’âge de l’opérateur ne détermine pas celui des joueurs. Ne pas transmettre date de naissance/documents dans les pseudonymes. RGPD8, PDPA thaï20 et COPPA américaine peuvent imposer des règles différentes. Aucune garantie de conformité universelle; droits indépendants du profil public."
+      "heading": "Enfants et accès international",
+      "body": "Le jeu invité reste possible sans compte et sans confirmation d’âge. La création d’un compte, les amis et les salons publics exigent de confirmer à l’inscription que vous avez au moins 16 ans ou, si vous êtes plus jeune, l’accord d’un parent ou tuteur. Cette confirmation est vérifiée dans le navigateur et sur le serveur. Ne transmettez pas de date de naissance ni de documents d’identité dans les pseudonymes. Cette règle couvre notamment l’article 8 du RGPD, le PDPA thaïlandais et la COPPA américaine. Les droits restent indépendants de la visibilité publique du profil."
     },
     {
       "heading": "Base de comptes Neon facultative",
@@ -283,7 +283,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Liens externes et utilisation locale",
-      "body": "Les liens de cette notice ouvrent des pages externes uniquement à votre demande. Ces pages appliquent leurs propres politiques. L’ouverture directe du fichier HTML sur votre appareil n’utilise pas Render pour fournir le jeu. Les informations sur la sauvegarde facultative et les e-mails que vous décidez d’envoyer restent applicables.\n\nMise à jour : 9 novembre 2026."
+      "body": "Les liens de cette notice ouvrent des pages externes uniquement à votre demande. Ces pages appliquent leurs propres politiques. L’ouverture directe du fichier HTML sur votre appareil n’utilise pas Render pour fournir le jeu. Les informations sur la sauvegarde facultative et les e-mails que vous décidez d’envoyer restent applicables.\n\nMise à jour : 27 décembre 2026."
     },
     {
       "heading": "Copie des données du compte",
@@ -300,20 +300,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Todos los juegos siguen disponibles sin iniciar sesión. Los invitados conservan récords locales; no se importan a clasificaciones públicas. Con una sesión confirmada, las partidas individuales y en línea terminadas se asignan automáticamente al perfil. La base guarda el mejor resultado por juego y categoría, además de comprobantes internos para evitar duplicados. Los modos, retos y resultados de equipo están separados. El progreso de los retos Neon Salvage también se guarda con el perfil.\n\nLos perfiles nuevos no son públicos inicialmente. La publicación requiere activar la opción y puede desactivarse en Ajustes. Solo son públicos el nombre elegido, avatar, récords y logros con un identificador público. Contraseñas, sesiones y datos privados no se exponen. Las listas muestran los 10 primeros y, con sesión, tu posición.\n\nDesactiva Perfil público en Amigos → Ajustes en cualquier momento. Se ocultan el perfil y sus entradas identificables, incluidos resultados con un compañero oculto. Los récords y el progreso se conservan; al reactivarlo vuelven a ser visibles. Los contactos confirmados mantienen su conexión habitual. Eliminar la cuenta retira sus récords, progreso y comprobantes de la base activa. Las listas requieren una base compartida configurada. Los antiguos resultados anónimos de Salvage no se importan ni se muestran públicamente."
     },
     {
-      "heading": "Continuación con anuncio · desactivada",
-      "body": "New York Rush prepara una vida extra opcional por ver un anuncio. No hay proveedor publicitario activado ni solicitudes de anuncios en esta versión. La activación requiere una cuenta aprobada, gestión del consentimiento y avisos legales actualizados. El récord guardado y los logros se detienen al perder por primera vez; la carrera extra no se registra otra vez."
+      "heading": "Publicidad · no activa",
+      "body": "Esta versión no muestra publicidad. No se envían solicitudes de anuncios y la interfaz entregada no incluye gestión de exenciones. Un uso comercial posterior exigiría configuración, consentimiento y avisos actualizados. El récord guardado y los logros se detienen al perder por primera vez."
     },
     {
-      "heading": "Administración de exenciones de anuncios",
-      "body": "El responsable puede pausar los anuncios en todo el sitio o eximir perfiles existentes. Una exención personal guarda el código del perfil, una caducidad opcional y una breve nota interna en la base de datos de cuentas. Solo la administración protegida por contraseña puede consultar estos datos; otros jugadores no pueden solicitar exenciones ni notas ajenas. La exención corresponde al perfil conectado. Al borrar un perfil en línea también se elimina su exención de la base activa.\n\nLa sesión de administrador se verifica por separado de los perfiles de jugadores. La contraseña no aparece en los archivos del juego; solo se guarda su valor de verificación con sal en la configuración del servidor. Las sesiones de administrador permanecen únicamente en el navegador y servidor en ejecución, caducan tras 30 minutos o al cerrar sesión y no sobreviven al reinicio del servidor. Los límites de intentos duran como máximo 30 minutos y no se guardan de forma permanente.\n\nUna exención no activa ningún socio publicitario. Los anuncios de terceros siguen desactivados hasta configurar un proveedor. Una función publicitaria configurada consulta el permiso en el servidor antes de solicitar anuncios; sin un permiso accesible y confirmado no se solicita publicidad."
+      "heading": "Administración sin exenciones de anuncios",
+      "body": "La administración protegida por contraseña cubre perfiles, clasificaciones, avisos en línea y el resumen del servidor. La gestión de exenciones de anuncios no se entrega en esta versión. La sesión de administrador se verifica por separado de los perfiles de jugadores. La contraseña no aparece en los archivos del juego; solo se guarda su valor de verificación con sal en la configuración del servidor. Las sesiones de administrador permanecen únicamente en el navegador y servidor en ejecución, caducan tras 30 minutos o al cerrar sesión y no sobreviven al reinicio del servidor."
     },
     {
       "heading": "Avisos en línea y resumen de salas",
-      "body": "La administración protegida por contraseña muestra cantidades de perfiles, amistades y exenciones de anuncios, y códigos de salas con juego, estado, ocupación, visibilidad y caducidad. Este resumen no modifica partidas ni muestra nombres de jugadores, direcciones de conexión o credenciales. El operador puede guardar un aviso breve en alemán, inglés, francés y español con caducidad opcional. Textos, activación, caducidad y última modificación permanecen en la base existente hasta sustituirse. Los textos activos son públicos en Amigos y las salas; los desactivados o caducados no se envían allí. Los avisos se ocultan durante las partidas. Ocultar un aviso se recuerda solo en la ventana actual del navegador y no se envía al servidor. La exportación CSV opcional descarga un archivo local con códigos de perfiles, nombres y notas internas; no se envía a otro servicio."
+      "body": "La administración protegida por contraseña muestra cantidades de perfiles y amistades, y códigos de salas con juego, estado, ocupación, visibilidad y caducidad. Este resumen no modifica partidas ni muestra nombres de jugadores, direcciones de conexión o credenciales. El operador puede guardar un aviso breve en alemán, inglés, francés y español con caducidad opcional. Textos, activación, caducidad y última modificación permanecen en la base existente hasta sustituirse. Los textos activos son públicos en Amigos y las salas; los desactivados o caducados no se envían allí. Los avisos se ocultan durante las partidas. Ocultar un aviso se recuerda solo en la ventana actual del navegador y no se envía al servidor."
     },
     {
       "heading": "Aviso legal · Proveedor y responsable",
-      "body": "Manuel Elias Bürkner\nProyecto de juegos de gestión privada\nPfarrberg 17a\n08393 Meerane\nAlemania\n\nDirección postal de contacto. El responsable indica que permanece en diferentes países. Esta dirección postal no declara su lugar de estancia actual. No se indica teléfono activo. Establecimiento jurídico y representación pendiente de aclarar.",
+      "body": "Manuel Elias Bürkner\nProyecto de juegos de gestión privada\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nDirección postal de contacto. No se indica teléfono activo.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -355,7 +355,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Tus derechos",
-      "body": "Acceso, copia, corrección y borrado por correo tras identificación proporcionada. RGPD:respuesta normalmente en un mes; ampliaciones legales explicadas. Reclamación ante autoridad competente, por residencia o infracción; dirección alemana no fija sola competencia. PDPC tailandesa puede ser pertinente.",
+      "body": "Acceso, copia, corrección y borrado por correo tras identificación proporcionada. RGPD:respuesta normalmente en un mes; ampliaciones legales explicadas. Reclamación ante autoridad competente, por residencia o infracción. PDPC tailandesa puede ser pertinente.",
       "link": "Autoridad de protección de datos de Sajonia · Reclamaciones",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -365,13 +365,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Correo Brevo · mensajes de cuenta solicitados",
-      "body": "Brevo SAS (Francia) entrega confirmaciones y recuperación de contraseña solicitadas. El servidor transmite dirección destinataria, identificador, código único y datos de mensaje/entrega. Sin boletines ni publicidad. Remitente configurado: Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo puede sustituir la dirección técnica por su dominio de entrega. El seguimiento anónimo de aperturas/clics está activado para futuros mensajes transaccionales: cuenta eventos sin asociarlos a contactos. No desactiva todo el seguimiento; pueden permanecer enlaces reescritos y registros técnicos. Cargar el logo puede contactar Render. Registros, vistas previas y conservación requieren revisión separada. Borrar la cuenta del juego no elimina automáticamente estos registros ni los mensajes ya entregados.",
+      "body": "Brevo SAS (Francia) entrega confirmaciones y recuperación de contraseña solicitadas. El servidor transmite dirección destinataria, identificador, código único y datos de mensaje/entrega. Sin boletines ni publicidad. Remitente configurado: Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo puede sustituir la dirección técnica por su dominio de entrega. El seguimiento de aperturas y clics está desactivado para estos mensajes transaccionales. Pueden permanecer registros técnicos de entrega del proveedor. Cargar el logo puede contactar Render. Registros, vistas previas y conservación requieren revisión separada. Borrar la cuenta del juego no elimina automáticamente estos registros ni los mensajes ya entregados.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Menores, acceso internacional y operador",
-      "body": "Pendiente política de edad/consentimiento; no hay consentimiento parental verificado. Edad del operador no determina la de jugadores. No enviar fechas de nacimiento/documentos en alias. RGPD8, PDPA tailandesa20 y COPPA pueden exigir reglas diferentes. Acceso mundial no garantiza toda cuenta legal en todas partes; derechos independientes de visibilidad pública."
+      "heading": "Menores y acceso internacional",
+      "body": "El juego como invitado sigue disponible sin cuenta y sin confirmación de edad. Crear una cuenta, usar amigos y entrar en salas públicas exige confirmar en el registro que tienes al menos 16 años o, si eres menor, el consentimiento de un padre, madre o tutor. Esa confirmación se comprueba en el navegador y en el servidor. No envíes fechas de nacimiento ni documentos de identidad en el alias. Esta regla cubre el artículo 8 del RGPD, la PDPA tailandesa y la COPPA de EE. UU. Los derechos no dependen de la visibilidad pública del perfil."
     },
     {
       "heading": "Base de cuentas Neon opcional",
@@ -381,7 +381,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Enlaces externos y uso local",
-      "body": "Los enlaces de este aviso solo abren páginas externas cuando los eliges. Esas páginas tienen sus propias políticas. Abrir el archivo HTML directamente en tu dispositivo no usa Render para entregar el juego. Siguen siendo aplicables los apartados sobre almacenamiento opcional y correos que decidas enviar.\n\nActualizado: 9 de noviembre de 2026."
+      "body": "Los enlaces de este aviso solo abren páginas externas cuando los eliges. Esas páginas tienen sus propias políticas. Abrir el archivo HTML directamente en tu dispositivo no usa Render para entregar el juego. Siguen siendo aplicables los apartados sobre almacenamiento opcional y correos que decidas enviar.\n\nActualizado: 27 de diciembre de 2026."
     },
     {
       "heading": "Copia de los datos de tu cuenta",
@@ -435,19 +435,19 @@ for(const [language,body]of Object.entries({
 window.HubLegalMeta = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{
   "de": {
     "title": "IMPRESSUM & DATENSCHUTZ",
-    "updated": "Stand: 9. November 2026"
+    "updated": "Stand: 27. Dezember 2026"
   },
   "en": {
     "title": "LEGAL NOTICE & PRIVACY",
-    "updated": "Updated: 9 November 2026"
+    "updated": "Updated: 27 December 2026"
   },
   "fr": {
     "title": "MENTIONS LÉGALES & CONFIDENTIALITÉ",
-    "updated": "Mise à jour : 9 novembre 2026"
+    "updated": "Mise à jour : 27 décembre 2026"
   },
   "es": {
     "title": "AVISO LEGAL Y PRIVACIDAD",
-    "updated": "Actualizado: 9 de noviembre de 2026"
+    "updated": "Actualizado: 27 de diciembre de 2026"
   }
 });
 window.HubLegalSources = [

@@ -3434,7 +3434,7 @@ requestAnimationFrame(gameLoop);
 
 </script>
 <script>
-// Privacy review2November2026: factual draft; operator age corrected to 18 by user; establishment, provider eligibility and user age policy remain open.
+// Legal notice and privacy copy for Calypso Arcade.
 window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{
   "de": [
     {
@@ -3442,20 +3442,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Alle Spiele bleiben ohne Anmeldung spielbar. Gäste erhalten lokale Rekorde; alte Gastrekorde werden nicht in öffentliche Profilranglisten übernommen. Mit einer bestätigten Anmeldung werden regulär abgeschlossene Solo- und Online-Partien automatisch deinem Profil zugeordnet. Die Datenbank speichert die persönliche Bestleistung je Spiel und Kategorie sowie technische Rundenbelege zur Vermeidung doppelter Einträge. Spielmodi, Aufgaben und Teamwertungen bleiben getrennt. Neon-Salvage-Aufgabenfortschritt wird ebenfalls beim Profil gespeichert.\n\nNeue Profile sind zunächst nicht öffentlich. Mit deiner Auswahl veröffentlichst du Name, Avatar, Bestleistungen und Erfolge. Du kannst dies jederzeit in den Einstellungen ausschalten. Öffentlich angezeigt werden ausschließlich der gewählte Name, Avatar, Bestleistungen und Erfolge mit einer öffentlichen Profilkennung. Passwörter, Sitzungsinformationen und andere private Kontodaten werden nicht öffentlich ausgeliefert. Die Rangliste zeigt die Top 10 und angemeldet zusätzlich deinen eigenen Platz.\n\nUnter Kontoeinstellungen → Profil & Freigaben kannst du „Profil öffentlich sichtbar“ jederzeit ausschalten. Dann sind dein öffentliches Profil und identifizierende Ranglisteneinträge verborgen; Teamresultate mit einem verborgenen Teammitglied werden ebenfalls nicht öffentlich gezeigt. Persönliche Bestleistungen und Fortschritte bleiben für dich erhalten. Erneutes Einschalten macht sie wieder sichtbar. Bereits bestätigte Kontakte bleiben zur normalen Freunde-Funktion verbunden. Kontolöschung entfernt zugehörige Profilbestleistungen, Fortschritt und Rundenbelege aus der aktiven Datenbank. Ohne eingerichtete gemeinsame Datenbank sind öffentliche Ranglisten nicht verfügbar. Frühere anonyme Salvage-Ranglistenwerte werden nicht importiert und nicht mehr öffentlich angezeigt."
     },
     {
-      "heading": "Werbe-Fortsetzung · derzeit deaktiviert",
-      "body": "New York Rush bereitet ein freiwilliges Extra-Leben gegen Werbung vor. In dieser Fassung ist kein Werbeanbieter freigeschaltet; es entstehen keine Werbeanfragen. Vor einer Aktivierung werden ein freigeschaltetes Anbieterkonto, die Einwilligungsverwaltung und aktualisierte Anbieter- und Datenschutzhinweise benötigt. Der gespeicherte Rekord und die Erfolge enden beim ersten Game Over; eine Bonusrunde wird nicht erneut gespeichert."
+      "heading": "Werbung · derzeit nicht aktiv",
+      "body": "In dieser Fassung wird keine Werbung ausgeliefert. Es gibt keine Werbeanfragen und keine Werbefreistellungsverwaltung in der ausgelieferten Oberfläche. Eine spätere kommerzielle Nutzung würde erst nach gesonderter Einrichtung, Einwilligung und aktualisierten Hinweisen erfolgen. Der gespeicherte Rekord und die Erfolge enden beim ersten Game Over."
     },
     {
-      "heading": "Verwaltung von Werbefreistellungen",
-      "body": "Der Betreiber kann Werbung für die gesamte Website pausieren oder einzelne bestehende Spielerprofile freistellen. Für eine persönliche Freistellung werden der Profilcode, ein optionales Ablaufdatum und eine kurze interne Notiz in der vorhandenen Kontodatenbank gespeichert. Diese Angaben sind nur in der passwortgeschützten Verwaltung sichtbar; andere Spieler können keine fremden Freistellungen oder Notizen abrufen. Ein Profilwechsel berücksichtigt die Freistellung des angemeldeten Profils. Beim Löschen des Online-Profils wird dessen Freistellung ebenfalls aus der aktiven Datenbank entfernt.\n\nDie Admin-Anmeldung wird getrennt von normalen Spielerprofilen geprüft. Das Passwort steht nicht in den ausgelieferten Spieldateien; nur sein gesalzener Prüfwert wird in der Serverkonfiguration hinterlegt. Admin-Sitzungen werden ausschließlich im laufenden Browser und Server gehalten, enden nach 30 Minuten oder beim Abmelden und überstehen keinen Serverneustart. Versuchsbegrenzungen für die Admin-Anmeldung bestehen höchstens 30 Minuten; sie werden nicht dauerhaft gespeichert.\n\nDie Freistellung schaltet keinen Werbepartner ein. Solange kein Anbieter eingerichtet ist, bleiben fremde Anzeigen deaktiviert. Ist eine Werbefunktion eingerichtet, wird ihre Freigabe vor einer Anfrage am Server geprüft; ohne erreichbare bestätigte Freigabe wird keine Werbung angefordert."
+      "heading": "Verwaltung ohne Werbefreistellungen",
+      "body": "Die passwortgeschützte Verwaltung dient Profilen, Ranglisten, Online-Hinweisen und der Serverübersicht. Eine Werbefreistellungsverwaltung wird in dieser Fassung nicht ausgeliefert. Die Admin-Anmeldung wird getrennt von normalen Spielerprofilen geprüft. Das Passwort steht nicht in den ausgelieferten Spieldateien; nur sein gesalzener Prüfwert wird in der Serverkonfiguration hinterlegt. Admin-Sitzungen werden ausschließlich im laufenden Browser und Server gehalten, enden nach 30 Minuten oder beim Abmelden und überstehen keinen Serverneustart."
     },
     {
       "heading": "Online-Hinweise und Raumübersicht",
-      "body": "Die passwortgeschützte Verwaltung zeigt Gesamtzahlen der Profile, Freundschaften und Werbefreistellungen sowie bestehende Raumcodes mit Spiel, Status, Belegung, Sichtbarkeit und Ablauf. Diese Übersicht verändert keine Partie und zeigt weder Spielernamen noch Verbindungsadressen oder Zugangsdaten. Der Betreiber kann einen kurzen Online-Hinweis in Deutsch, Englisch, Französisch und Spanisch mit optionalem Ablauf speichern. Texte, Aktivierung, Ablauf und letzter Änderungszeitpunkt bleiben in der vorhandenen Datenbank, bis der Hinweis ersetzt wird. Aktive Texte sind im Freunde-Menü und in Online-Lobbys öffentlich abrufbar; deaktivierte oder abgelaufene Texte werden dort nicht ausgeliefert. Hinweise werden während einer laufenden Partie ausgeblendet. Das Ausblenden durch einen Spieler wird nur im laufenden Browserfenster gemerkt und nicht an den Server übermittelt. Ein freiwilliger CSV-Export der Freistellungen wird als lokale Datei heruntergeladen; er enthält Profilcodes, Namen und interne Notizen und wird nicht an einen weiteren Dienst gesendet."
+      "body": "Die passwortgeschützte Verwaltung zeigt Gesamtzahlen der Profile und Freundschaften sowie bestehende Raumcodes mit Spiel, Status, Belegung, Sichtbarkeit und Ablauf. Diese Übersicht verändert keine Partie und zeigt weder Spielernamen noch Verbindungsadressen oder Zugangsdaten. Der Betreiber kann einen kurzen Online-Hinweis in Deutsch, Englisch, Französisch und Spanisch mit optionalem Ablauf speichern. Texte, Aktivierung, Ablauf und letzter Änderungszeitpunkt bleiben in der vorhandenen Datenbank, bis der Hinweis ersetzt wird. Aktive Texte sind im Freunde-Menü und in Online-Lobbys öffentlich abrufbar; deaktivierte oder abgelaufene Texte werden dort nicht ausgeliefert. Hinweise werden während einer laufenden Partie ausgeblendet. Das Ausblenden durch einen Spieler wird nur im laufenden Browserfenster gemerkt und nicht an den Server übermittelt. "
     },
     {
       "heading": "Impressum · Anbieter und Verantwortlicher",
-      "body": "Manuel Elias Bürkner\nPrivat betriebenes Spieleprojekt\nPfarrberg 17a\n08393 Meerane\nDeutschland\n\nAnschrift für die Kontaktaufnahme. Nach eigener Angabe hält sich der Betreiber in wechselnden Ländern auf. Die Postanschrift ist keine Angabe zum aktuellen Aufenthaltsort. Eine aktive Telefonnummer wird hier nicht angegeben. Die rechtliche Einordnung des Betreiberstandorts und eine gegebenenfalls notwendige Vertretung sind noch zu klären.",
+      "body": "Manuel Elias Bürkner\nPrivat betriebenes Spieleprojekt\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nAnschrift für die Kontaktaufnahme. Eine aktive Telefonnummer wird hier nicht angegeben.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -3497,7 +3497,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Deine Rechte",
-      "body": "Anfragen zu deinen Daten kannst du an die oben genannte E-Mail-Adresse richten. Nach erforderlicher Identitätsprüfung erhältst du Auskunft und gegebenenfalls eine Kopie oder Berichtigung/Löschung. Für DSGVO-Anfragen gilt grundsätzlich ein Monat; eine gesetzlich zulässige Verlängerung wird begründet mitgeteilt. Beschwerden sind bei einer zuständigen Aufsicht möglich, insbesondere am Aufenthaltsort oder Ort des vermuteten Verstoßes; die deutsche Postadresse allein legt die Zuständigkeit nicht abschließend fest. Für die Verarbeitung in Thailand kommt die dortige PDPC in Betracht.",
+      "body": "Anfragen zu deinen Daten kannst du an die oben genannte E-Mail-Adresse richten. Nach erforderlicher Identitätsprüfung erhältst du Auskunft und gegebenenfalls eine Kopie oder Berichtigung/Löschung. Für DSGVO-Anfragen gilt grundsätzlich ein Monat; eine gesetzlich zulässige Verlängerung wird begründet mitgeteilt. Beschwerden sind bei einer zuständigen Aufsicht möglich, insbesondere am Aufenthaltsort oder Ort des vermuteten Verstoßes. Für die Verarbeitung in Thailand kommt die dortige PDPC in Betracht.",
       "link": "Datenschutzaufsicht Sachsen · Beschwerde einreichen",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -3507,13 +3507,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "E-Mail-Versand über Brevo · angeforderte Kontonachrichten",
-      "body": "Brevo SAS (Frankreich) stellt angeforderte E-Mail-Bestätigungen und Passwort-Wiederherstellungen zu. Dafür übermittelt der Server Empfängeradresse, Kontoidentifikation, Einmalcode und Nachrichten-/Zustellinformationen. Kein Newsletter und keine Werbung. Als Absender ist Calypso Arcade mit calypso.arcade.noreply@gmail.com eingerichtet; Brevo kann die technische Absenderadresse durch eine eigene Zustelldomain ersetzen. Für künftige Transaktionsnachrichten ist anonymes Öffnungs-/Klicktracking eingeschaltet: Ereignisse werden gezählt, aber nicht einzelnen Kontakten zugeordnet. Das ist keine vollständige Abschaltung des Trackings; umgeschriebene Links und technische Zustellprotokolle können bestehen bleiben. Beim Laden des Logos kann Render kontaktiert werden. Providerprotokolle, Nachrichtenvorschauen und deren Aufbewahrung sind gesondert zu prüfen. Kontolöschung im Spiel entfernt weder automatisch diese Anbieterprotokolle noch bereits zugestellte E-Mails.",
+      "body": "Brevo SAS (Frankreich) stellt angeforderte E-Mail-Bestätigungen und Passwort-Wiederherstellungen zu. Dafür übermittelt der Server Empfängeradresse, Kontoidentifikation, Einmalcode und Nachrichten-/Zustellinformationen. Kein Newsletter und keine Werbung. Als Absender ist Calypso Arcade mit calypso.arcade.noreply@gmail.com eingerichtet; Brevo kann die technische Absenderadresse durch eine eigene Zustelldomain ersetzen. Öffnungs- und Klicktracking ist für diese Transaktionsnachrichten ausgeschaltet. Technische Zustellprotokolle des Anbieters können bestehen bleiben. Beim Laden des Logos kann Render kontaktiert werden. Providerprotokolle, Nachrichtenvorschauen und deren Aufbewahrung sind gesondert zu prüfen. Kontolöschung im Spiel entfernt weder automatisch diese Anbieterprotokolle noch bereits zugestellte E-Mails.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Kinder, internationale Nutzung und offene Betreiberfragen",
-      "body": "Das Angebot benötigt eine geklärte Alters- und Einwilligungsregelung für Konten Minderjähriger. Es besteht noch kein verifiziertes Elternzustimmungsverfahren. Das eigene Alter des Betreibers sagt nichts über das Alter der Spieler aus. Bitte übermittle keine Geburtsdaten oder Ausweisdokumente über Spielnamen. Je nach Land gelten unterschiedliche Regeln, insbesondere DSGVO Art. 8, thailändisches PDPA § 20 und US-COPPA. Die internationale Abrufbarkeit ist keine Zusicherung, dass jede Kontoart überall zulässig ist. Rechteanfragen können unabhängig von der öffentlichen Sichtbarkeit des Profils gestellt werden."
+      "heading": "Kinder und internationale Nutzung",
+      "body": "Gastspiele bleiben ohne Konto und ohne Altersbestätigung möglich. Für ein Konto, Freunde und öffentliche Online-Räume musst du bei der Registrierung bestätigen, dass du mindestens 16 Jahre alt bist oder, falls du jünger bist, die Zustimmung eines Elternteils oder Erziehungsberechtigten hast. Diese Bestätigung wird im Browser und auf dem Server geprüft. Bitte übermittle keine Geburtsdaten oder Ausweisdokumente über Spielnamen. Die Regel deckt insbesondere DSGVO Art. 8, das thailändische PDPA und US-COPPA ab. Rechteanfragen können unabhängig von der öffentlichen Sichtbarkeit des Profils gestellt werden."
     },
     {
       "heading": "Optionale Kontodatenbank bei Neon",
@@ -3523,7 +3523,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Externe Links und lokale Nutzung",
-      "body": "Die Links in diesen Hinweisen öffnen externe Informationsseiten erst auf deinen Wunsch. Dort gelten die jeweiligen Datenschutzhinweise. Wenn du die HTML-Datei direkt auf deinem Gerät öffnest, entfällt die Auslieferung über Render. Die Angaben zu optionalem Gerätespeicher und einer von dir veranlassten E-Mail bleiben anwendbar.\n\nStand: 9. November 2026."
+      "body": "Die Links in diesen Hinweisen öffnen externe Informationsseiten erst auf deinen Wunsch. Dort gelten die jeweiligen Datenschutzhinweise. Wenn du die HTML-Datei direkt auf deinem Gerät öffnest, entfällt die Auslieferung über Render. Die Angaben zu optionalem Gerätespeicher und einer von dir veranlassten E-Mail bleiben anwendbar.\n\nStand: 27. Dezember 2026."
     },
     {
       "heading": "Deine Kontodatenkopie",
@@ -3540,20 +3540,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Every game remains playable without signing in. Guests keep local records; previous guest records are not imported into public profile leaderboards. After confirmed sign-in, regularly completed solo and online matches are automatically assigned to your profile. The database stores one personal best per game and category and internal round receipts preventing duplicates. Modes, challenges and team results are separate. Neon Salvage challenge progress is saved with the profile.\n\nNew profiles are not public initially. Opt in to publish your name, avatar, personal bests and achievements. You can turn this off at any time in Settings. Only your chosen name, avatar, personal bests and achievements with a public profile identifier are public. Passwords, sessions and other private account data are never exposed. Boards show the top 10 and, when signed in, your own place.\n\nTurn off Public profile in Account settings → Profile & sharing at any time. Your public profile and identifying leaderboard entries are then hidden, including team results with a hidden teammate. Personal bests and progress remain available to you and become visible again when re-enabled. Existing confirmed contacts retain the normal friends connection. Account deletion removes associated bests, progress and round receipts from the active database. Public boards require the configured shared database. Historical anonymous Salvage scores are neither imported nor displayed publicly."
     },
     {
-      "heading": "Ad continuation · currently disabled",
-      "body": "New York Rush prepares an optional extra life for viewing an ad. No ad provider is activated in this release and no ad requests are made. Activation requires an approved publisher account, consent management and updated operator and privacy information. The saved record and achievements stop at the first game over; a bonus run is not recorded again."
+      "heading": "Advertising · not active",
+      "body": "This release delivers no advertising. No ad requests are made and the delivered interface has no ad-exemption management. Any later commercial use would require separate setup, consent and updated notices. The saved record and achievements stop at the first game over."
     },
     {
-      "heading": "Administration of ad exemptions",
-      "body": "The operator can pause advertising for the whole website or exempt individual existing player profiles. A personal exemption stores the profile code, an optional expiry and a short internal note in the existing account database. These details are visible only in password-protected administration; other players cannot request someone else’s exemption or notes. Switching profiles uses the signed-in profile’s exemption. Deleting an online profile also removes its exemption from the active database.\n\nAdmin sign-in is checked separately from player profiles. The password is absent from the delivered game files; only its salted verification hash is stored in the server configuration. Admin sessions exist only in the running browser and server, expire after 30 minutes or sign-out, and do not survive a server restart. Admin sign-in attempt limits last at most 30 minutes and are not permanently stored.\n\nAn exemption does not activate an advertising partner. Third-party ads remain disabled until a provider is configured. A configured advertising feature checks permission with the server before a request; without a reachable, confirmed permission no ads are requested."
+      "heading": "Administration without ad exemptions",
+      "body": "Password-protected administration covers profiles, rankings, online notices and the server overview. Ad-exemption management is not delivered in this release. Admin sign-in is checked separately from player profiles. The password is absent from the delivered game files; only its salted verification hash is stored in the server configuration. Admin sessions exist only in the running browser and server, expire after 30 minutes or sign-out, and do not survive a server restart."
     },
     {
       "heading": "Online notices and room overview",
-      "body": "Password-protected administration shows aggregate numbers of profiles, friendships and ad exemptions, plus existing room codes with game, status, occupancy, visibility and expiry. This overview does not change a match and shows no player names, connection addresses or credentials. The operator can save a short online notice in German, English, French and Spanish with an optional expiry. Texts, activation, expiry and last update remain in the existing database until replaced. Active texts are publicly available in the Friends menu and online lobbies; inactive or expired texts are not delivered there. Notices are hidden during live play. A player’s dismissal is kept only in the current browser window and is not sent to the server. An optional CSV export of exemptions downloads a local file containing profile codes, names and internal notes; it is not sent to another service."
+      "body": "Password-protected administration shows aggregate numbers of profiles and friendships, plus existing room codes with game, status, occupancy, visibility and expiry. This overview does not change a match and shows no player names, connection addresses or credentials. The operator can save a short online notice in German, English, French and Spanish with an optional expiry. Texts, activation, expiry and last update remain in the existing database until replaced. Active texts are publicly available in the Friends menu and online lobbies; inactive or expired texts are not delivered there. Notices are hidden during live play. A player’s dismissal is kept only in the current browser window and is not sent to the server."
     },
     {
       "heading": "Legal notice · Provider and controller",
-      "body": "Manuel Elias Bürkner\nPrivately operated game project\nPfarrberg 17a\n08393 Meerane\nGermany\n\nPostal contact address. The operator reports staying in different countries. This postal address does not state the current place of stay. No active telephone number is provided here. The legal establishment and any required representative remain to be clarified.",
+      "body": "Manuel Elias Bürkner\nPrivately operated game project\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nPostal contact address. No active telephone number is provided here.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -3595,7 +3595,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Your rights",
-      "body": "Use the contact email above for access, copies, correction or erasure after proportionate identity verification. GDPR requests are normally answered within one month; lawful extensions will be explained. You may complain to a competent authority, including at your place of residence or the alleged violation. A German postal address alone does not settle jurisdiction; Thailand PDPC may be relevant.",
+      "body": "Use the contact email above for access, copies, correction or erasure after proportionate identity verification. GDPR requests are normally answered within one month; lawful extensions will be explained. You may complain to a competent authority, including at your place of residence or the alleged violation. Thailand PDPC may be relevant.",
       "link": "Saxony data protection authority · Submit a complaint",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -3605,13 +3605,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Brevo email · requested account messages",
-      "body": "Brevo SAS (France) delivers requested email confirmations and password recovery messages. The server sends the recipient address, account identifier, one-time code and message/delivery information. No newsletter or advertising. The configured sender is Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo may replace the technical sender address with its own delivery domain. Anonymous open/click tracking is enabled for future transactional messages: events are counted without association to individual contacts. This does not fully disable tracking; rewritten links and technical delivery logs may remain. Loading the logo may contact Render. Provider logs, message previews and retention require separate review. Deleting an in-game account does not automatically remove these provider logs or already delivered email.",
+      "body": "Brevo SAS (France) delivers requested email confirmations and password recovery messages. The server sends the recipient address, account identifier, one-time code and message/delivery information. No newsletter or advertising. The configured sender is Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo may replace the technical sender address with its own delivery domain. Open and click tracking is disabled for these transactional messages. Technical delivery logs of the provider may remain. Loading the logo may contact Render. Provider logs, message previews and retention require separate review. Deleting an in-game account does not automatically remove these provider logs or already delivered email.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Children, international use and operator questions",
-      "body": "Account age/consent rules still require a settled policy. No verified parental-consent flow exists. The operator’s age is not the players’ age. Do not send birth dates or identity documents through display names. Rules differ, including GDPR Art.8, Thai PDPA section20 and US COPPA. International availability does not guarantee every account use is lawful everywhere. Data rights do not depend on public profile visibility."
+      "heading": "Children and international use",
+      "body": "Guest play remains available without an account and without an age confirmation. Creating an account, using friends and joining public online rooms requires you to confirm at registration that you are at least 16 years old or, if you are younger, that a parent or guardian has consented. The confirmation is checked in the browser and on the server. Do not send birth dates or identity documents through display names. This rule covers GDPR Art. 8, Thai PDPA and US COPPA. Data rights do not depend on public profile visibility."
     },
     {
       "heading": "Optional Neon account database",
@@ -3621,7 +3621,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "External links and local use",
-      "body": "The links in this notice open external information pages only when you choose them. Those pages have their own privacy notices. Opening the HTML file directly on your device does not involve Render delivery. The information about optional device storage and email you choose to send still applies.\n\nUpdated: 9 November 2026."
+      "body": "The links in this notice open external information pages only when you choose them. Those pages have their own privacy notices. Opening the HTML file directly on your device does not involve Render delivery. The information about optional device storage and email you choose to send still applies.\n\nUpdated: 27 December 2026."
     },
     {
       "heading": "Your account data copy",
@@ -3638,20 +3638,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Tous les jeux restent jouables sans connexion. Les invités conservent leurs records locaux ; ils ne sont pas importés dans les classements publics. Après connexion confirmée, les parties solo et en ligne terminées sont automatiquement associées au profil. La base conserve un record personnel par jeu et catégorie ainsi que des justificatifs de partie évitant les doublons. Modes, défis et scores d’équipe sont séparés. La progression des défis Neon Salvage est enregistrée avec le profil.\n\nLes nouveaux profils ne sont pas publics initialement. Activez cette option pour publier nom, avatar, records et succès. Vous pouvez la désactiver dans les paramètres. Seuls le nom choisi, l’avatar, les records et les succès avec un identifiant public sont visibles. Les mots de passe, sessions et données privées ne sont jamais exposés. Le classement montre les 10 premiers et votre place après connexion.\n\nDésactivez Profil public dans Amis → Paramètres à tout moment. Le profil public et ses entrées identifiantes sont alors masqués, y compris les scores d’équipe avec une personne masquée. Vos records et votre progression restent conservés ; réactiver les rend visibles. Les contacts confirmés gardent leur connexion d’amitié habituelle. Supprimer le compte retire ses records, sa progression et ses justificatifs de la base active. Les classements exigent une base partagée configurée. Les anciens scores anonymes Salvage ne sont ni importés ni affichés publiquement."
     },
     {
-      "heading": "Continuation publicitaire · désactivée",
-      "body": "New York Rush prépare une vie supplémentaire facultative en échange d’une publicité. Aucun fournisseur publicitaire n’est activé et aucune requête publicitaire n’est envoyée. L’activation nécessite un compte éditeur approuvé, la gestion du consentement et des informations légales mises à jour. Le record enregistré et les succès s’arrêtent à la première défaite ; la course bonus n’est pas enregistrée à nouveau."
+      "heading": "Publicité · non active",
+      "body": "Cette version ne diffuse aucune publicité. Aucune requête publicitaire n’est envoyée et l’interface livrée ne propose pas de gestion des exemptions. Une utilisation commerciale ultérieure exigerait une configuration, un consentement et des informations mises à jour. Le record enregistré et les succès s’arrêtent à la première défaite."
     },
     {
-      "heading": "Gestion des exemptions publicitaires",
-      "body": "Le responsable peut suspendre la publicité sur tout le site ou exempter certains profils existants. Une exemption personnelle enregistre le code du profil, une expiration facultative et une courte note interne dans la base de données des comptes. Ces informations restent réservées à l’administration protégée par mot de passe ; les autres joueurs ne peuvent consulter les exemptions ni les notes d’autrui. L’exemption suit le profil connecté. Supprimer un profil en ligne supprime aussi son exemption dans la base active.\n\nLa connexion administrateur est contrôlée séparément des profils joueurs. Le mot de passe ne figure pas dans les fichiers du jeu ; seule son empreinte salée est enregistrée dans la configuration du serveur. Les sessions administrateur restent uniquement dans le navigateur et le serveur en cours, expirent après 30 minutes ou à la déconnexion et ne survivent pas au redémarrage du serveur. Les limites de tentatives durent au maximum 30 minutes et ne sont pas enregistrées durablement.\n\nUne exemption n’active aucun partenaire publicitaire. Les annonces tierces restent désactivées tant qu’aucun fournisseur n’est configuré. Une fonction publicitaire configurée vérifie l’autorisation auprès du serveur avant toute demande ; sans autorisation accessible et confirmée, aucune annonce n’est demandée."
+      "heading": "Administration sans exemptions publicitaires",
+      "body": "L’administration protégée par mot de passe concerne les profils, classements, annonces en ligne et la vue du serveur. La gestion des exemptions publicitaires n’est pas livrée dans cette version. La connexion administrateur est contrôlée séparément des profils joueurs. Le mot de passe ne figure pas dans les fichiers du jeu ; seule son empreinte salée est enregistrée dans la configuration du serveur. Les sessions administrateur restent uniquement dans le navigateur et le serveur en cours, expirent après 30 minutes ou à la déconnexion et ne survivent pas au redémarrage du serveur."
     },
     {
       "heading": "Informations en ligne et aperçu des salons",
-      "body": "L’administration protégée par mot de passe montre les nombres de profils, d’amitiés et d’exemptions publicitaires, ainsi que les codes des salons avec jeu, état, occupation, visibilité et expiration. Cet aperçu ne modifie pas les parties et ne montre ni noms de joueurs, ni adresses de connexion, ni identifiants. L’opérateur peut enregistrer un court message en allemand, anglais, français et espagnol, avec une expiration facultative. Les textes, l’activation, l’expiration et la dernière modification restent dans la base existante jusqu’à leur remplacement. Les textes actifs sont publics dans le menu Amis et les salons ; les textes désactivés ou expirés n’y sont pas transmis. Les messages sont masqués pendant une partie. Un masquage par le joueur reste uniquement dans la fenêtre du navigateur et n’est pas envoyé au serveur. L’export CSV facultatif des exemptions télécharge un fichier local contenant codes de profils, noms et notes internes ; il n’est envoyé à aucun autre service."
+      "body": "L’administration protégée par mot de passe montre les nombres de profils et d’amitiés, ainsi que les codes des salons avec jeu, état, occupation, visibilité et expiration. Cet aperçu ne modifie pas les parties et ne montre ni noms de joueurs, ni adresses de connexion, ni identifiants. L’opérateur peut enregistrer un court message en allemand, anglais, français et espagnol, avec une expiration facultative. Les textes, l’activation, l’expiration et la dernière modification restent dans la base existante jusqu’à leur remplacement. Les textes actifs sont publics dans le menu Amis et les salons ; les textes désactivés ou expirés n’y sont pas transmis. Les messages sont masqués pendant une partie. Un masquage par le joueur reste uniquement dans la fenêtre du navigateur et n’est pas envoyé au serveur."
     },
     {
       "heading": "Mentions légales · Éditeur et responsable",
-      "body": "Manuel Elias Bürkner\nProjet de jeux exploité à titre privé\nPfarrberg 17a\n08393 Meerane\nAllemagne\n\nAdresse postale de contact. Le responsable indique séjourner dans différents pays. Cette adresse postale ne désigne pas son lieu de séjour actuel. Aucun téléphone actif n’est indiqué. L’établissement juridique et une éventuelle représentation restent à clarifier.",
+      "body": "Manuel Elias Bürkner\nProjet de jeux exploité à titre privé\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nAdresse postale de contact. Aucun téléphone actif n’est indiqué.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -3693,7 +3693,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Vos droits",
-      "body": "Demandes d’accès, copie, correction ou suppression par e-mail, après vérification proportionnée. Réponse RGPD normalement sous un mois; prolongation légale expliquée. Réclamation auprès d’une autorité compétente, notamment au lieu de résidence ou de violation; l’adresse allemande ne fixe pas seule la compétence. PDPC thaïlandaise potentiellement compétente.",
+      "body": "Demandes d’accès, copie, correction ou suppression par e-mail, après vérification proportionnée. Réponse RGPD normalement sous un mois; prolongation légale expliquée. Réclamation auprès d’une autorité compétente, notamment au lieu de résidence ou de violation. PDPC thaïlandaise potentiellement compétente.",
       "link": "Autorité de protection des données de Saxe · Réclamation",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -3703,13 +3703,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Courriels Brevo · messages de compte demandés",
-      "body": "Brevo SAS (France) livre les confirmations et récupérations de mot de passe demandées. Le serveur transmet adresse destinataire, identifiant, code unique et données de message/livraison. Aucun bulletin ni publicité. Expéditeur configuré : Calypso Arcade, calypso.arcade.noreply@gmail.com ; Brevo peut remplacer son adresse technique par son domaine de livraison. Le suivi anonyme des ouvertures/clics est activé pour les futurs messages transactionnels : événements comptés sans association à un contact. Ce n’est pas une désactivation complète ; liens réécrits et journaux techniques peuvent subsister. Le logo peut contacter Render. Journaux, aperçus et conservation du fournisseur restent à examiner séparément. Supprimer le compte du jeu ne supprime pas automatiquement ces journaux ni les messages déjà reçus.",
+      "body": "Brevo SAS (France) livre les confirmations et récupérations de mot de passe demandées. Le serveur transmet adresse destinataire, identifiant, code unique et données de message/livraison. Aucun bulletin ni publicité. Expéditeur configuré : Calypso Arcade, calypso.arcade.noreply@gmail.com ; Brevo peut remplacer son adresse technique par son domaine de livraison. Le suivi des ouvertures et des clics est désactivé pour ces messages transactionnels. Les journaux techniques de livraison du prestataire peuvent subsister. Le logo peut contacter Render. Journaux, aperçus et conservation du fournisseur restent à examiner séparément. Supprimer le compte du jeu ne supprime pas automatiquement ces journaux ni les messages déjà reçus.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Enfants, accès international et questions opérateur",
-      "body": "Politique d’âge et consentement des comptes à clarifier; pas de consentement parental vérifié. L’âge de l’opérateur ne détermine pas celui des joueurs. Ne pas transmettre date de naissance/documents dans les pseudonymes. RGPD8, PDPA thaï20 et COPPA américaine peuvent imposer des règles différentes. Aucune garantie de conformité universelle; droits indépendants du profil public."
+      "heading": "Enfants et accès international",
+      "body": "Le jeu invité reste possible sans compte et sans confirmation d’âge. La création d’un compte, les amis et les salons publics exigent de confirmer à l’inscription que vous avez au moins 16 ans ou, si vous êtes plus jeune, l’accord d’un parent ou tuteur. Cette confirmation est vérifiée dans le navigateur et sur le serveur. Ne transmettez pas de date de naissance ni de documents d’identité dans les pseudonymes. Cette règle couvre notamment l’article 8 du RGPD, le PDPA thaïlandais et la COPPA américaine. Les droits restent indépendants de la visibilité publique du profil."
     },
     {
       "heading": "Base de comptes Neon facultative",
@@ -3719,7 +3719,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Liens externes et utilisation locale",
-      "body": "Les liens de cette notice ouvrent des pages externes uniquement à votre demande. Ces pages appliquent leurs propres politiques. L’ouverture directe du fichier HTML sur votre appareil n’utilise pas Render pour fournir le jeu. Les informations sur la sauvegarde facultative et les e-mails que vous décidez d’envoyer restent applicables.\n\nMise à jour : 9 novembre 2026."
+      "body": "Les liens de cette notice ouvrent des pages externes uniquement à votre demande. Ces pages appliquent leurs propres politiques. L’ouverture directe du fichier HTML sur votre appareil n’utilise pas Render pour fournir le jeu. Les informations sur la sauvegarde facultative et les e-mails que vous décidez d’envoyer restent applicables.\n\nMise à jour : 27 décembre 2026."
     },
     {
       "heading": "Copie des données du compte",
@@ -3736,20 +3736,20 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
       "body": "Todos los juegos siguen disponibles sin iniciar sesión. Los invitados conservan récords locales; no se importan a clasificaciones públicas. Con una sesión confirmada, las partidas individuales y en línea terminadas se asignan automáticamente al perfil. La base guarda el mejor resultado por juego y categoría, además de comprobantes internos para evitar duplicados. Los modos, retos y resultados de equipo están separados. El progreso de los retos Neon Salvage también se guarda con el perfil.\n\nLos perfiles nuevos no son públicos inicialmente. La publicación requiere activar la opción y puede desactivarse en Ajustes. Solo son públicos el nombre elegido, avatar, récords y logros con un identificador público. Contraseñas, sesiones y datos privados no se exponen. Las listas muestran los 10 primeros y, con sesión, tu posición.\n\nDesactiva Perfil público en Amigos → Ajustes en cualquier momento. Se ocultan el perfil y sus entradas identificables, incluidos resultados con un compañero oculto. Los récords y el progreso se conservan; al reactivarlo vuelven a ser visibles. Los contactos confirmados mantienen su conexión habitual. Eliminar la cuenta retira sus récords, progreso y comprobantes de la base activa. Las listas requieren una base compartida configurada. Los antiguos resultados anónimos de Salvage no se importan ni se muestran públicamente."
     },
     {
-      "heading": "Continuación con anuncio · desactivada",
-      "body": "New York Rush prepara una vida extra opcional por ver un anuncio. No hay proveedor publicitario activado ni solicitudes de anuncios en esta versión. La activación requiere una cuenta aprobada, gestión del consentimiento y avisos legales actualizados. El récord guardado y los logros se detienen al perder por primera vez; la carrera extra no se registra otra vez."
+      "heading": "Publicidad · no activa",
+      "body": "Esta versión no muestra publicidad. No se envían solicitudes de anuncios y la interfaz entregada no incluye gestión de exenciones. Un uso comercial posterior exigiría configuración, consentimiento y avisos actualizados. El récord guardado y los logros se detienen al perder por primera vez."
     },
     {
-      "heading": "Administración de exenciones de anuncios",
-      "body": "El responsable puede pausar los anuncios en todo el sitio o eximir perfiles existentes. Una exención personal guarda el código del perfil, una caducidad opcional y una breve nota interna en la base de datos de cuentas. Solo la administración protegida por contraseña puede consultar estos datos; otros jugadores no pueden solicitar exenciones ni notas ajenas. La exención corresponde al perfil conectado. Al borrar un perfil en línea también se elimina su exención de la base activa.\n\nLa sesión de administrador se verifica por separado de los perfiles de jugadores. La contraseña no aparece en los archivos del juego; solo se guarda su valor de verificación con sal en la configuración del servidor. Las sesiones de administrador permanecen únicamente en el navegador y servidor en ejecución, caducan tras 30 minutos o al cerrar sesión y no sobreviven al reinicio del servidor. Los límites de intentos duran como máximo 30 minutos y no se guardan de forma permanente.\n\nUna exención no activa ningún socio publicitario. Los anuncios de terceros siguen desactivados hasta configurar un proveedor. Una función publicitaria configurada consulta el permiso en el servidor antes de solicitar anuncios; sin un permiso accesible y confirmado no se solicita publicidad."
+      "heading": "Administración sin exenciones de anuncios",
+      "body": "La administración protegida por contraseña cubre perfiles, clasificaciones, avisos en línea y el resumen del servidor. La gestión de exenciones de anuncios no se entrega en esta versión. La sesión de administrador se verifica por separado de los perfiles de jugadores. La contraseña no aparece en los archivos del juego; solo se guarda su valor de verificación con sal en la configuración del servidor. Las sesiones de administrador permanecen únicamente en el navegador y servidor en ejecución, caducan tras 30 minutos o al cerrar sesión y no sobreviven al reinicio del servidor."
     },
     {
       "heading": "Avisos en línea y resumen de salas",
-      "body": "La administración protegida por contraseña muestra cantidades de perfiles, amistades y exenciones de anuncios, y códigos de salas con juego, estado, ocupación, visibilidad y caducidad. Este resumen no modifica partidas ni muestra nombres de jugadores, direcciones de conexión o credenciales. El operador puede guardar un aviso breve en alemán, inglés, francés y español con caducidad opcional. Textos, activación, caducidad y última modificación permanecen en la base existente hasta sustituirse. Los textos activos son públicos en Amigos y las salas; los desactivados o caducados no se envían allí. Los avisos se ocultan durante las partidas. Ocultar un aviso se recuerda solo en la ventana actual del navegador y no se envía al servidor. La exportación CSV opcional descarga un archivo local con códigos de perfiles, nombres y notas internas; no se envía a otro servicio."
+      "body": "La administración protegida por contraseña muestra cantidades de perfiles y amistades, y códigos de salas con juego, estado, ocupación, visibilidad y caducidad. Este resumen no modifica partidas ni muestra nombres de jugadores, direcciones de conexión o credenciales. El operador puede guardar un aviso breve en alemán, inglés, francés y español con caducidad opcional. Textos, activación, caducidad y última modificación permanecen en la base existente hasta sustituirse. Los textos activos son públicos en Amigos y las salas; los desactivados o caducados no se envían allí. Los avisos se ocultan durante las partidas. Ocultar un aviso se recuerda solo en la ventana actual del navegador y no se envía al servidor."
     },
     {
       "heading": "Aviso legal · Proveedor y responsable",
-      "body": "Manuel Elias Bürkner\nProyecto de juegos de gestión privada\nPfarrberg 17a\n08393 Meerane\nAlemania\n\nDirección postal de contacto. El responsable indica que permanece en diferentes países. Esta dirección postal no declara su lugar de estancia actual. No se indica teléfono activo. Establecimiento jurídico y representación pendiente de aclarar.",
+      "body": "Manuel Elias Bürkner\nProyecto de juegos de gestión privada\n85/103 Soi Hua Don 8\nUnit Number: 85/103 Floor7\nBaan View Viman Condo, 7th Floor, Nong Kae, Hua Hin\nPrachuap Khiri Khan 77110\nThailand\n\nDirección postal de contacto. No se indica teléfono activo.",
       "link": "inthesummer2010@gmail.com",
       "href": "mailto:inthesummer2010@gmail.com"
     },
@@ -3791,7 +3791,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Tus derechos",
-      "body": "Acceso, copia, corrección y borrado por correo tras identificación proporcionada. RGPD:respuesta normalmente en un mes; ampliaciones legales explicadas. Reclamación ante autoridad competente, por residencia o infracción; dirección alemana no fija sola competencia. PDPC tailandesa puede ser pertinente.",
+      "body": "Acceso, copia, corrección y borrado por correo tras identificación proporcionada. RGPD:respuesta normalmente en un mes; ampliaciones legales explicadas. Reclamación ante autoridad competente, por residencia o infracción. PDPC tailandesa puede ser pertinente.",
       "link": "Autoridad de protección de datos de Sajonia · Reclamaciones",
       "href": "https://www.datenschutz.sachsen.de/beschwerde-einreichen.html"
     },
@@ -3801,13 +3801,13 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Correo Brevo · mensajes de cuenta solicitados",
-      "body": "Brevo SAS (Francia) entrega confirmaciones y recuperación de contraseña solicitadas. El servidor transmite dirección destinataria, identificador, código único y datos de mensaje/entrega. Sin boletines ni publicidad. Remitente configurado: Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo puede sustituir la dirección técnica por su dominio de entrega. El seguimiento anónimo de aperturas/clics está activado para futuros mensajes transaccionales: cuenta eventos sin asociarlos a contactos. No desactiva todo el seguimiento; pueden permanecer enlaces reescritos y registros técnicos. Cargar el logo puede contactar Render. Registros, vistas previas y conservación requieren revisión separada. Borrar la cuenta del juego no elimina automáticamente estos registros ni los mensajes ya entregados.",
+      "body": "Brevo SAS (Francia) entrega confirmaciones y recuperación de contraseña solicitadas. El servidor transmite dirección destinataria, identificador, código único y datos de mensaje/entrega. Sin boletines ni publicidad. Remitente configurado: Calypso Arcade, calypso.arcade.noreply@gmail.com; Brevo puede sustituir la dirección técnica por su dominio de entrega. El seguimiento de aperturas y clics está desactivado para estos mensajes transaccionales. Pueden permanecer registros técnicos de entrega del proveedor. Cargar el logo puede contactar Render. Registros, vistas previas y conservación requieren revisión separada. Borrar la cuenta del juego no elimina automáticamente estos registros ni los mensajes ya entregados.",
       "link": "Brevo · DPA / Terms",
       "href": "https://www.brevo.com/legal/termsofuse/#appendix-3-data-processing-agreement-dpa"
     },
     {
-      "heading": "Menores, acceso internacional y operador",
-      "body": "Pendiente política de edad/consentimiento; no hay consentimiento parental verificado. Edad del operador no determina la de jugadores. No enviar fechas de nacimiento/documentos en alias. RGPD8, PDPA tailandesa20 y COPPA pueden exigir reglas diferentes. Acceso mundial no garantiza toda cuenta legal en todas partes; derechos independientes de visibilidad pública."
+      "heading": "Menores y acceso internacional",
+      "body": "El juego como invitado sigue disponible sin cuenta y sin confirmación de edad. Crear una cuenta, usar amigos y entrar en salas públicas exige confirmar en el registro que tienes al menos 16 años o, si eres menor, el consentimiento de un padre, madre o tutor. Esa confirmación se comprueba en el navegador y en el servidor. No envíes fechas de nacimiento ni documentos de identidad en el alias. Esta regla cubre el artículo 8 del RGPD, la PDPA tailandesa y la COPPA de EE. UU. Los derechos no dependen de la visibilidad pública del perfil."
     },
     {
       "heading": "Base de cuentas Neon opcional",
@@ -3817,7 +3817,7 @@ window.HubLegal = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy
     },
     {
       "heading": "Enlaces externos y uso local",
-      "body": "Los enlaces de este aviso solo abren páginas externas cuando los eliges. Esas páginas tienen sus propias políticas. Abrir el archivo HTML directamente en tu dispositivo no usa Render para entregar el juego. Siguen siendo aplicables los apartados sobre almacenamiento opcional y correos que decidas enviar.\n\nActualizado: 9 de noviembre de 2026."
+      "body": "Los enlaces de este aviso solo abren páginas externas cuando los eliges. Esas páginas tienen sus propias políticas. Abrir el archivo HTML directamente en tu dispositivo no usa Render para entregar el juego. Siguen siendo aplicables los apartados sobre almacenamiento opcional y correos que decidas enviar.\n\nActualizado: 27 de diciembre de 2026."
     },
     {
       "heading": "Copia de los datos de tu cuenta",
@@ -3871,19 +3871,19 @@ for(const [language,body]of Object.entries({
 window.HubLegalMeta = ((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{
   "de": {
     "title": "IMPRESSUM & DATENSCHUTZ",
-    "updated": "Stand: 9. November 2026"
+    "updated": "Stand: 27. Dezember 2026"
   },
   "en": {
     "title": "LEGAL NOTICE & PRIVACY",
-    "updated": "Updated: 9 November 2026"
+    "updated": "Updated: 27 December 2026"
   },
   "fr": {
     "title": "MENTIONS LÉGALES & CONFIDENTIALITÉ",
-    "updated": "Mise à jour : 9 novembre 2026"
+    "updated": "Mise à jour : 27 décembre 2026"
   },
   "es": {
     "title": "AVISO LEGAL Y PRIVACIDAD",
-    "updated": "Actualizado: 9 de noviembre de 2026"
+    "updated": "Actualizado: 27 de diciembre de 2026"
   }
 });
 window.HubLegalSources = [
@@ -7816,6 +7816,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
   for(const lang of Object.keys(COPY))Object.assign(COPY[lang],emailWords[lang]);
   for(const [lang,text]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Merkt Anmeldung und speichert lokale Spielfortschritte auf diesem Gerät. Auf fremden Geräten abwählen. Kein geräteübergreifender Cloud-Spielstand.',en:'Remembers sign-in and saves local game progress on this device. Uncheck on shared devices. Not a cross-device cloud save.',fr:'Mémorise la connexion et la progression locale sur cet appareil. Décocher sur un appareil partagé. Pas de sauvegarde cloud multiappareil.',es:'Recuerda la sesión y guarda progreso local en este dispositivo. Desmarca en dispositivos compartidos. No es una copia en la nube.'})))COPY[lang].rememberNote=text;
   for(const [lang,words]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Konto erstellen & auf diesem Gerät speichern','Anmelden & auf diesem Gerät merken'],en:['Create account & save on this device','Sign in & remember on this device'],fr:['Créer le compte et mémoriser ici','Se connecter et mémoriser ici'],es:['Crear cuenta y guardar aquí','Entrar y recordar aquí']})))Object.assign(COPY[lang],{createRemember:words[0],signInRemember:words[1]});
+  for(const [lang,words]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Ich bin mindestens 16 Jahre alt oder habe die Zustimmung eines Elternteils oder Erziehungsberechtigten.','Bitte bestätige das Alter oder die elterliche Zustimmung, bevor ein Konto angelegt wird.'],en:['I am at least 16 years old, or I have parental or guardian consent.','Please confirm age or parental consent before an account is created.'],fr:['J’ai au moins 16 ans ou l’accord d’un parent ou tuteur.','Confirme l’âge ou l’accord parental avant de créer un compte.'],es:['Tengo al menos 16 años o el consentimiento de un padre, madre o tutor.','Confirma la edad o el consentimiento parental antes de crear una cuenta.']})))Object.assign(COPY[lang],{ageConfirm:words[0],age_required:words[1]});
   const sessionWords=((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{"de": {"accountSettings": "Kontoeinstellungen", "accountCodeHint": "12 Zeichen, zum Beispiel ABCD-EFGH-JKLM. Leerzeichen, Bindestriche und Groß-/Kleinschreibung sind egal. Alte lange Codes bleiben gültig.", "verificationCode": "Bestätigungscode", "session_limit": "Zu viele gespeicherte Anmeldungen. Beende andere Anmeldungen auf einem bereits angemeldeten Gerät oder nutze die Passwort-Wiederherstellung.", "played_elsewhere": "Du spielst mit diesem Konto jetzt in einem anderen Browser. Hier wurdest du abgemeldet.", "sessionPolicy": "Mehrere Tabs dieses Browsers bleiben angemeldet. Erst beim Spielen in einem anderen Browser wird die dort noch aktive Konto-Spielsitzung abgemeldet. Keine zusätzliche Abmeldung nach einer Stunde Pause. Andere Browserprofile zählen technisch als anderer Browser.", "sessionTitle": "Anmeldungen absichern", "sessionHint": "Dein Name oder Freundescode allein reicht nicht zum Anmelden. Auf gemeinsam genutzten Geräten nicht angemeldet bleiben. Hier kannst du mit deinem Passwort alle anderen Anmeldungen beenden; diese bleibt erhalten. Wer dein Passwort kennt, kann sich erneut anmelden — ändere es dann ebenfalls.", "logoutOthers": "Andere Anmeldungen beenden", "sessionsRevoked": "Andere Anmeldungen wurden beendet. Diese Anmeldung bleibt erhalten."}, "en": {"accountSettings": "Account settings", "accountCodeHint": "12 characters, for example ABCD-EFGH-JKLM. Spaces, hyphens and letter case do not matter. Existing long codes still work.", "verificationCode": "Verification code", "session_limit": "Too many saved sessions. End other sessions on a signed-in device, or use password recovery.", "played_elsewhere": "This account is now playing in another browser. You have been signed out here.", "sessionPolicy": "Multiple tabs in this browser stay signed in. Playing in another browser signs out the previously active account play session. There is no extra one-hour idle logout. Another browser profile counts as another browser.", "sessionTitle": "Protect your sign-in", "sessionHint": "Your name or friend code alone cannot sign in. Do not stay signed in on shared devices. Confirm your password here to end all other sessions and keep this one. Anyone who knows your password can sign in again — change it too.", "logoutOthers": "Sign out other sessions", "sessionsRevoked": "Other sessions have been signed out. This session stays signed in."}, "fr": {"accountSettings": "Paramètres du compte", "accountCodeHint": "12 caractères, par exemple ABCD-EFGH-JKLM. Espaces, tirets et casse sont ignorés. Les anciens codes longs restent valides.", "verificationCode": "Code de confirmation", "session_limit": "Trop de connexions enregistrées. Ferme les autres sessions sur un appareil connecté ou récupère ton mot de passe.", "played_elsewhere": "Ce compte joue maintenant dans un autre navigateur. Cette session a été déconnectée.", "sessionPolicy": "Plusieurs onglets de ce navigateur restent connectés. Jouer dans un autre navigateur déconnecte la session de jeu encore active. Aucune déconnexion après une heure de pause. Un autre profil de navigateur compte comme un autre navigateur.", "sessionTitle": "Sécuriser la connexion", "sessionHint": "Le nom ou code ami seul ne suffit pas pour se connecter. Ne reste pas connecté sur un appareil partagé. Confirme ton mot de passe pour fermer les autres sessions et conserver celle-ci. Si quelqu’un connaît ton mot de passe, change-le aussi.", "logoutOthers": "Fermer les autres sessions", "sessionsRevoked": "Les autres sessions sont fermées. Celle-ci reste connectée."}, "es": {"accountSettings": "Ajustes de cuenta", "accountCodeHint": "12 caracteres, por ejemplo ABCD-EFGH-JKLM. No importan espacios, guiones ni mayúsculas. Los códigos largos anteriores siguen válidos.", "verificationCode": "Código de confirmación", "session_limit": "Demasiadas sesiones guardadas. Cierra otras sesiones en un dispositivo conectado o recupera tu contraseña.", "played_elsewhere": "Esta cuenta está jugando en otro navegador. Aquí se ha cerrado la sesión.", "sessionPolicy": "Varias pestañas de este navegador siguen conectadas. Jugar en otro navegador cierra la sesión de juego que seguía activa. No hay cierre extra tras una hora de pausa. Otro perfil del navegador cuenta como otro navegador.", "sessionTitle": "Proteger el acceso", "sessionHint": "El nombre o código de amigo solo no permite entrar. No recuerdes la sesión en dispositivos compartidos. Confirma tu contraseña para cerrar las demás sesiones y mantener esta. Quien conozca tu contraseña puede volver a entrar: cámbiala también.", "logoutOthers": "Cerrar las demás sesiones", "sessionsRevoked": "Las demás sesiones se cerraron. Esta sesión sigue abierta."}});
   for(const lang of Object.keys(COPY))Object.assign(COPY[lang],sessionWords[lang]||sessionWords.en);
   let config={stats:()=>({}),achievements:()=>[],translate:s=>s},client=null,publishTimer=null,publishPending=false,publishSignature='',publishFlight=null,picker=null,publishVisibilityInstalled=false;
@@ -7961,9 +7962,9 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
     }
     renderFeedback(){this.doc.getElementById(this.feedbackId)?.remove();const text=this.busy?this.t('saving'):this.error?this.errorText():this.notice;if(!text)return null;const note=this.el('p',text,undefined,'social-notice'+(this.error&&!this.busy?' error':''));note.id=this.feedbackId;note.setAttribute('role',this.error&&!this.busy?'alert':'status');const anchor=[...this.host.querySelectorAll('[data-social-focus]'),...this.googleSlot.querySelectorAll('[data-social-focus]')].find(n=>n.dataset.socialFocus===this.messageAnchor);if(anchor){const placement=anchor.closest('label')||anchor;placement.insertAdjacentElement('afterend',note);anchor.setAttribute('aria-describedby',note.id);anchor.closest('form')?.setAttribute('aria-describedby',note.id);}else this.host.prepend(note);return note;}
     auth(){const card=this.card(this.t(this.googleEnrollment?.choice==='new'||this.authMode==='register'&&!this.googleEnrollment?'register':this.authMode==='recover'?'recover':'login'),this.host,this.t('intro'));this.el('p',this.t('optional'),card);this.el('p',this.t('privacyIntro')+' '+this.t('publicIntro'),card);const tabs=this.el('div',undefined,card,'social-auth-switch');for(const mode of ['register','login','recover']){const b=this.button(this.t(mode),()=>{this.clearGoogleWidget();this.googleEnrollment=null;this.authMode=mode;this.drafts.password='';this.error='';this.draw();},tabs,'auth-'+mode);b.setAttribute('aria-pressed',String(this.authMode===mode));}
-      if(this.authMode==='recover'){this.recoveryForm(card);return;}this.providerPage(card);
+      if(this.authMode==='recover'){this.recoveryForm(card);return;}if(this.authMode!=='register'){const ageOption=this.check('age-confirm',this.t('ageConfirm'),card,false);ageOption.required=true;}this.providerPage(card);
       if(this.googleEnrollment){this.googleOnboardingForm(card);return;}
-      const form=this.el('form',undefined,card,'social-form');const register=this.authMode==='register';const identity=this.field(register?'nickname':'login-code',this.t(register?'displayName':'username'),form,{required:true,maxLength:register?16:18,autoComplete:register?'nickname':'username',spellcheck:false,autoCapitalize:'none'});const loginName=register?this.field('username',this.t('username'),form,{required:true,minLength:3,maxLength:16,pattern:'[a-zA-Z0-9][a-zA-Z0-9._-]{2,15}',hint:this.t('usernameHint'),autoComplete:'username',autoCapitalize:'none',spellcheck:false}):null;const legacy=register?null:this.check('legacy-login',this.t('legacyLogin'),form,false,this.t('legacyHint'));const password=this.field('password',this.t('password'),form,{type:'password',required:true,minLength:10,maxLength:128,autoComplete:register?'new-password':'current-password',hint:this.t('passwordHint')});if(register)this.avatarPicker(form,this.avatar);const publicOption=register?this.check('register-public',this.t('publicProfile'),form,false,this.t('publicHint')):null;const remember=this.check('remember',this.t('remember'),form,true,this.t('rememberNote'));const submit=this.button(this.t(remember.checked?(register?'createRemember':'signInRemember'):(register?'create':'signIn')),()=>{},form,'auth-submit','primary');remember.addEventListener('change',()=>{submit.textContent=this.t(remember.checked?(register?'createRemember':'signInRemember'):(register?'create':'signIn'));});submit.type='submit';form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const payload=register?{name:identity.value.trim(),username:loginName.value.trim(),password:password.value,avatar:this.drafts.avatar??this.avatar,publicProfile:publicOption.checked}:{[legacy.checked?'legacyName':'identifier']:identity.value.trim(),password:password.value};this.run(async()=>{const session=await this.client.request(register?'/register':'/login','POST',payload,false);const stored=this.client.saveSession(session,remember.checked);const progressStored=remember.checked?config.rememberDevice?.():true;this.drafts.password='';this.drafts.deletePassword='';this.drafts.currentPassword='';this.drafts.newPassword='';await this.client.refresh();bindOnline(this.options.inviteClient||onlineClient());return stored&&progressStored!==false;},stored=>stored?this.t(this.client.data?.me.username?'codeSave':'claimHint'):this.t('storageFail'));});}
+      const form=this.el('form',undefined,card,'social-form');const register=this.authMode==='register';const identity=this.field(register?'nickname':'login-code',this.t(register?'displayName':'username'),form,{required:true,maxLength:register?16:18,autoComplete:register?'nickname':'username',spellcheck:false,autoCapitalize:'none'});const loginName=register?this.field('username',this.t('username'),form,{required:true,minLength:3,maxLength:16,pattern:'[a-zA-Z0-9][a-zA-Z0-9._-]{2,15}',hint:this.t('usernameHint'),autoComplete:'username',autoCapitalize:'none',spellcheck:false}):null;const legacy=register?null:this.check('legacy-login',this.t('legacyLogin'),form,false,this.t('legacyHint'));const password=this.field('password',this.t('password'),form,{type:'password',required:true,minLength:10,maxLength:128,autoComplete:register?'new-password':'current-password',hint:this.t('passwordHint')});if(register)this.avatarPicker(form,this.avatar);const publicOption=register?this.check('register-public',this.t('publicProfile'),form,false,this.t('publicHint')):null;const ageOption=register?this.check('age-confirm',this.t('ageConfirm'),form,false):null;if(ageOption)ageOption.required=true;const remember=this.check('remember',this.t('remember'),form,true,this.t('rememberNote'));const submit=this.button(this.t(remember.checked?(register?'createRemember':'signInRemember'):(register?'create':'signIn')),()=>{},form,'auth-submit','primary');remember.addEventListener('change',()=>{submit.textContent=this.t(remember.checked?(register?'createRemember':'signInRemember'):(register?'create':'signIn'));});submit.type='submit';form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;if(register&&!ageOption.checked){ageOption.reportValidity();return;}const payload=register?{name:identity.value.trim(),username:loginName.value.trim(),password:password.value,avatar:this.drafts.avatar??this.avatar,publicProfile:publicOption.checked,ageConfirmed:true}:{[legacy.checked?'legacyName':'identifier']:identity.value.trim(),password:password.value};this.run(async()=>{const session=await this.client.request(register?'/register':'/login','POST',payload,false);const stored=this.client.saveSession(session,remember.checked);const progressStored=remember.checked?config.rememberDevice?.():true;this.drafts.password='';this.drafts.deletePassword='';this.drafts.currentPassword='';this.drafts.newPassword='';await this.client.refresh();bindOnline(this.options.inviteClient||onlineClient());return stored&&progressStored!==false;},stored=>stored?this.t(this.client.data?.me.username?'codeSave':'claimHint'):this.t('storageFail'));});}
     recoveryForm(parent){this.el('p',this.client.emailEnabled?this.t('forgotHint'):this.t('recoverHint'),parent);if(this.client.emailEnabled){const request=this.el('form',undefined,parent,'social-form'),email=this.field('forgot-email',this.t('emailAddress'),request,{required:true,type:'email',maxLength:254,autoComplete:'email'}),identifier=this.field('forgot-identifier',this.t('loginIdentity'),request,{required:true,maxLength:18,autoComplete:'username'}),send=this.button(this.t('forgot'),()=>{},request,'forgot-submit');send.type='submit';request.addEventListener('submit',e=>{e.preventDefault();if(request.reportValidity())this.run(()=>this.client.request('/forgot','POST',{identifier:identifier.value.trim(),email:email.value.trim()},false),this.t('forgotSent'));});}const form=this.el('form',undefined,parent,'social-form'),token=this.field('recovery-token',this.t('recoveryToken'),form,{hint:this.t('accountCodeHint'),required:true,maxLength:80,minLength:12,autoComplete:'one-time-code',autoCapitalize:'characters',spellcheck:false}),pass=this.field('recovery-password',this.t('newPassword'),form,{required:true,type:'password',minLength:10,maxLength:128,autoComplete:'new-password'}),repeat=this.field('recovery-repeat',this.t('repeatPassword'),form,{required:true,type:'password',minLength:10,maxLength:128,autoComplete:'new-password'});const submit=this.button(this.t('recover'),()=>{},form,'recover-submit','primary');submit.type='submit';repeat.addEventListener('input',()=>repeat.setCustomValidity(''));form.addEventListener('submit',e=>{e.preventDefault();if(pass.value!==repeat.value){repeat.setCustomValidity(this.t('mismatch'));repeat.reportValidity();return;}if(!form.reportValidity())return;this.run(async()=>{await this.client.request('/recover','POST',{token:token.value.trim(),password:pass.value},false);for(const key of ['recovery-token','recovery-password','recovery-repeat'])this.drafts[key]='';this.authMode='login';},this.t('recovered'));});}
     emailPage(){const card=this.card(this.t('emailTitle'),this.host,this.t('emailHint'));if(!this.emailData){this.el('p',this.t('loading'),card);if(!this.emailLoading){const identity=this.client.session?.token;this.emailLoading=true;this.client.request('/email').then(data=>{if(this.client.session?.token===identity)this.emailData=data;},()=>{if(this.client.session?.token===identity)this.emailData={enabled:false};}).finally(()=>{if(this.client.session?.token!==identity)return;this.emailLoading=false;if(!this.closed)this.draw();});}return;}
       const data=this.emailData;if(data.address)this.el('p',this.t('emailVerified')+': '+data.address,card);if(this.client.data.me.hasPassword===false){this.el('p',this.t('googleSensitiveHint'),card);return;}if(!data.enabled){this.el('p',this.t('emailUnavailable'),card);return;}if(data.pending)this.el('p',this.t('emailPending')+': '+data.pending,card);
@@ -8030,7 +8031,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
       for(const id of ['microsoft','discord']){
         const linked=this.providerData?.linked?.[id]===true;if(!enabled[id]&&!linked)continue;
         const name=id==='microsoft'?'Microsoft':'Discord',card=this.card(name,box);
-        if(!logged){this.button(this.t('providerSignIn')+' '+name,()=>this.startProvider(id,'login'),card,'oauth-'+id,'primary');continue;}
+        if(!logged){this.button(this.t('providerSignIn')+' '+name,()=>{if(this.drafts['age-confirm']!==true){this.error='age_required';this.draw();return;}this.startProvider(id,'login');},card,'oauth-'+id,'primary');continue;}
         if(linked)this.el('p',name+' · '+this.t('providerLinked'),card);
         const noPassword=this.client.data?.me?.hasPassword===false;
         if(noPassword&&!linked){this.el('p',this.t('googleSensitiveHint'),card);continue;}
@@ -8052,7 +8053,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
             await new Promise(resolve=>root.setTimeout(resolve,1500));if(this.closed||this.client.generation!==generation||(this.client.session?.token||'')!==identity)throw Error('cancelled');
             const status=await this.client.request('/oauth/poll','POST',{flowId:flow.flowId},false);if(status.status==='ready'){ready=true;break;}if(status.status==='failed')throw Error('oauth_invalid');
           }
-          if(!ready)throw Error('oauth_invalid');const result=await this.client.request('/oauth/finish','POST',{flowId:flow.flowId,...(mode==='password'?{newPassword:secret}:{})},mode!=='login');
+          if(!ready)throw Error('oauth_invalid');const result=await this.client.request('/oauth/finish','POST',{flowId:flow.flowId,...(mode==='password'?{newPassword:secret}:{}),...(mode==='login'?{ageConfirmed:this.drafts['age-confirm']===true}:{})},mode!=='login');
           if(mode==='link'){this.providerData=await this.client.request('/oauth/state');}else await this.acceptGoogleSession(result,remember);
         }finally{popup.close();if(this.oauthPopup===popup)this.oauthPopup=null;}
       },mode==='password'?this.t('passwordChanged'):mode==='link'?this.t('saved'):this.t('providerSignedIn'));
@@ -8088,7 +8089,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
         google.initialize({client_id:challenge.clientId,nonce:widget.nonce,auto_select:false,context:widget.mode!=='login'?'use':'signin',ux_mode:'popup',callback:response=>this.completeGoogleWidget(widget,response)});
         // The official iframe stays attached here across all account redraws.
         google.renderButton(widget.mount,{type:'standard',theme:'outline',size:'large',text:widget.mode!=='login'?'continue_with':'signin_with',shape:'rectangular',width:240,locale:this.language(),click_listener:()=>{if(!widget.cancelled){widget.status.hidden=false;widget.status.textContent=this.t('googleWaiting');}}});
-        widget.status.hidden=true;widget.mount.inert=this.busy||!!widget.password&&!widget.password.validity.valid;
+        widget.status.hidden=true;widget.mount.inert=this.busy||!!widget.password&&!widget.password.validity.valid||widget.mode==='login'&&this.drafts['age-confirm']!==true;
         widget.expiryTimer=root.setTimeout(()=>{if(this.googleWidget===widget&&!widget.processing){widget.mount.inert=true;widget.status.hidden=false;widget.status.textContent=this.t('google_invalid');widget.retry.hidden=false;}},590000);
       }catch(error){if(widget.cancelled||this.closed||this.googleWidget!==widget)return;widget.status.hidden=false;widget.status.textContent=this.t(error.message in words(this.language())?error.message:'google_unavailable');widget.status.setAttribute('role','alert');widget.retry.hidden=false;}
     }
@@ -8099,10 +8100,11 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
       if(widget.processing)return;
       if(this.busy){widget.status.hidden=false;widget.status.textContent=this.t('googleRetryAfterAction');widget.retry.hidden=false;return;}
       if(widget.password&&!widget.password.reportValidity())return;
+      if(widget.mode==='login'&&this.drafts['age-confirm']!==true){this.error='age_required';this.draw();return;}
       const password=widget.password?.value,remember=this.drafts.remember??true;if(widget.password)widget.password.value='';this.drafts['google-password']='';this.drafts['google-new-password']='';
       widget.processing=true;widget.mount.inert=true;widget.status.hidden=false;widget.status.textContent=this.t('googleCompleting');this.actionKey=this.messageAnchor='google-native';
       this.run(async()=>{
-        const result=await this.client.request('/google/complete','POST',{nonce:widget.nonce,credential:response.credential,...(password?{[widget.mode==='password'?'newPassword':'password']:password}:{})},widget.mode!=='login');
+        const result=await this.client.request('/google/complete','POST',{nonce:widget.nonce,credential:response.credential,...(password?{[widget.mode==='password'?'newPassword':'password']:password}:{}),...(widget.mode==='login'?{ageConfirmed:this.drafts['age-confirm']===true}:{})},widget.mode!=='login');
         if(widget.mode==='link'){this.googleData={linked:true};return 'linked';}
         if(result.registrationRequired===true){this.googleEnrollment={registrationToken:result.registrationToken,remember};return 'registration';}
         await this.acceptGoogleSession(result,remember);return 'signed-in';
@@ -8122,9 +8124,9 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
     googleRegistrationForm(parent){
       const enrollment=this.googleEnrollment;this.el('h3',this.t('googleCreateTitle'),parent);this.el('p',this.t('googleCreateHint'),parent);
       const form=this.el('form',undefined,parent,'social-form'),name=this.field('google-name',this.t('displayName'),form,{required:true,maxLength:16,autoComplete:'nickname'}),username=this.field('google-username',this.t('username'),form,{required:true,minLength:3,maxLength:16,pattern:'[a-zA-Z0-9][a-zA-Z0-9._-]{2,15}',hint:this.t('usernameHint'),autoComplete:'username',autoCapitalize:'none',spellcheck:false}),password=this.field('google-backup-password',this.t('googleAccountPassword'),form,{type:'password',required:true,minLength:10,maxLength:128,autoComplete:'new-password',hint:this.t('googleAccountPasswordHint')});
-      const publicProfile=this.check('google-public',this.t('publicProfile'),form,false,this.t('publicHint'));this.check('remember',this.t('remember'),form,enrollment.remember,this.t('rememberNote'));
+      const publicProfile=this.check('google-public',this.t('publicProfile'),form,false,this.t('publicHint'));const ageOption=this.check('age-confirm',this.t('ageConfirm'),form,false);ageOption.required=true;this.check('remember',this.t('remember'),form,enrollment.remember,this.t('rememberNote'));
       const submit=this.button(this.t('googleCreate'),()=>{},form,'google-create','primary');submit.type='submit';
-      form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const payload={registrationToken:enrollment.registrationToken,name:name.value.trim(),username:username.value.trim(),password:password.value,avatar:0,publicProfile:publicProfile.checked};password.value='';this.drafts['google-backup-password']='';const remember=this.drafts.remember??enrollment.remember;this.run(async()=>{const session=await this.client.request('/google/register','POST',payload,false);this.googleEnrollment=null;await this.acceptGoogleSession(session,remember);},this.t('googleSignedIn'));});
+      form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;if(!ageOption.checked){ageOption.reportValidity();return;}const payload={registrationToken:enrollment.registrationToken,name:name.value.trim(),username:username.value.trim(),password:password.value,avatar:0,publicProfile:publicProfile.checked,ageConfirmed:true};password.value='';this.drafts['google-backup-password']='';const remember=this.drafts.remember??enrollment.remember;this.run(async()=>{const session=await this.client.request('/google/register','POST',payload,false);this.googleEnrollment=null;await this.acceptGoogleSession(session,remember);},this.t('googleSignedIn'));});
       this.button(this.t('googleUseExisting'),()=>{this.googleEnrollment.choice='existing';this.draw();},parent,'google-existing');
     }
     exportPage(){const box=this.card(this.t('exportTitle'),this.host,this.t('exportHint')),form=this.el('form',undefined,box,'social-form'),password=this.field('exportPassword',this.t('currentPassword'),form,{type:'password',required:true,minLength:10,maxLength:128,autoComplete:'current-password'}),submit=this.button(this.t('exportAction'),()=>{},form,'export-submit');submit.type='submit';form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const owner=this.client.data.me.code,session=this.client.session.token;this.run(async()=>{let data;try{data=await this.client.request('/me/export','POST',{password:password.value});}finally{password.value='';this.drafts.exportPassword='';}if(this.client.data?.me?.code!==owner||this.client.session?.token!==session)throw Error('unauthorized');const url=root.URL.createObjectURL(new root.Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=this.el('a');link.href=url;link.download='calypso-account-'+owner+'.json';link.click();root.setTimeout(()=>root.URL.revokeObjectURL(url),1000);},this.t('exportDone'));});}
@@ -8288,56 +8290,6 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
 
 </script>
 <script>
-/* Server-confirmed advertising preferences. No startup requests or tokens. */
-(function(root,factory){'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.HubAdPolicy=api;})(typeof globalThis!=='undefined'?globalThis:this,function(env){
-  'use strict';
-  // Release-wide pause. Keep the integration, but do not fetch permissions,
-  // display sponsors or contact an ad provider until deliberately re-enabled.
-  const ADVERTISING_ENABLED=false;
-  function createPolicy(host,options={}){
-    const advertisingEnabled=options.advertisingEnabled===undefined?ADVERTISING_ENABLED:options.advertisingEnabled===true;
-    const now=options.now||(()=>Date.now()),listeners=new Set(),freshness=Math.max(1000,Number(options.freshnessMs)||60000),timeout=Math.max(10,Number(options.timeoutMs)||10000);
-    let epoch=0,pending=null,timer=null,state=unknown();
-    function unknown(){return Object.freeze({status:advertisingEnabled?'policy-unavailable':'disabled',allowed:false,adsDisabled:true,exempt:false,until:null,expiresAt:0});}
-    function notify(){for(const fn of listeners){try{fn(state);}catch{}}}
-    function clearExpiry(){if(timer!==null){host.clearTimeout?.(timer);timer=null;}}
-    function update(value){clearExpiry();state=value;notify();if(value.allowed){timer=host.setTimeout?.(()=>{timer=null;state=unknown();notify();},Math.max(1,value.expiresAt-now()));timer?.unref?.();}return state;}
-    function snapshot(){if(state.allowed&&state.expiresAt<=now())update(unknown());return state;}
-    function invalidate(){epoch++;pending=null;return update(unknown());}
-    function normalize(value){
-      if(!value||typeof value!=='object'||typeof value.adsDisabled!=='boolean'||(value.exempt!==undefined&&typeof value.exempt!=='boolean'))return unknown();
-      let until=null;if(value.until!==undefined&&value.until!==null){until=typeof value.until==='number'?value.until:Date.parse(value.until);if(!Number.isFinite(until))return unknown();}
-      // A stale exemption response cannot authorize an ad. Only the server can
-      // confirm that a formerly exempt player should now receive advertising.
-      if(value.exempt===true&&until!==null&&until<=now())return unknown();
-      const status=value.adsDisabled?'disabled':value.exempt?'exempt':'allowed';
-      return Object.freeze({status,allowed:status==='allowed',adsDisabled:value.adsDisabled,exempt:value.exempt===true,until,expiresAt:now()+freshness});
-    }
-    function refresh(){
-      if(!advertisingEnabled)return Promise.resolve(update(unknown()));
-      if(pending)return pending;
-      const generation=epoch,request=options.request||(()=>host.HubSocial?.adPolicy?.());
-      let deadline;const confirmation=Promise.resolve().then(()=>request()).then(normalize,unknown);
-      const bounded=new Promise(resolve=>{deadline=host.setTimeout?.(()=>resolve(unknown()),timeout);confirmation.then(resolve);});
-      const task=bounded.then(value=>{
-        if(generation!==epoch)return unknown();
-        return update(value);
-      }).finally(()=>{host.clearTimeout?.(deadline);if(generation===epoch)pending=null;});
-      pending=task;return task;
-    }
-    // Every real ad request needs a fresh confirmation, even if a previous
-    // screen still has a valid short-lived display preference.
-    function resolve(){return refresh();}
-    function subscribe(fn){if(typeof fn!=='function')return()=>{};listeners.add(fn);return()=>listeners.delete(fn);}
-    const api={resolve,refresh,invalidate,snapshot,subscribe};
-    Object.defineProperty(api,'advertisingEnabled',{value:advertisingEnabled,enumerable:true});
-    return api;
-  }
-  return Object.assign(createPolicy(env),{createPolicy});
-});
-
-</script>
-<script>
 /* Optional operator controls. Loading this module does not open a connection.
    Access is verified by the server; no operator password or session is persisted. */
 (function(root){
@@ -8366,7 +8318,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
     es:{playersTitle:'Gestionar jugador',playersHint:'Acción por código. Se conservan la cuenta, amistades y partidas locales.',loadPlayer:'Comprobar perfil',confirmPlayer:'Repite el código para confirmar',action:'Acción',unlockAll:'Desbloquear aspectos y misiones Salvage',restoreUnlocks:'Retirar desbloqueo admin',resetProgress:'Restablecer progreso y récords del servidor',resetRankings:'Eliminar resultados',blockRankings:'Bloquear clasificación y eliminar resultados',allowRankings:'Permitir clasificaciones',applyPlayer:'Confirmar cambio',playerScope:'Aspectos Rally, Salvage y Cloud, y 30 misiones Salvage. No concede estrellas, victorias ni logros. Restablecer elimina récords del servidor, misiones y estadísticas compartidas, y cierra todas las sesiones. Conserva partidas locales. También retira récords de equipos con este perfil.',accessGranted:'Desbloqueo admin activo',accessNormal:'Desbloqueos normales',rankingBlocked:'Clasificación bloqueada',rankingAllowed:'Clasificación permitida',auditTitle:'Acciones recientes',noAudit:'Sin acciones',conflict:'Perfil modificado. Compruébalo de nuevo.'}
   });
   for(const lang of Object.keys(COPY))Object.assign(COPY[lang],PLAYER_COPY[lang]);
-  for(const [lang,intro]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Verwalte Profile, Ranglisten, Online-Hinweise und bestehende Werbefreistellungen.',en:'Manage profiles, rankings, online notices and existing ad exemptions.',fr:'Gère les profils, classements, annonces en ligne et exemptions publicitaires.',es:'Gestiona perfiles, clasificaciones, avisos en línea y exenciones de anuncios.'})))COPY[lang].intro=intro;
+  for(const [lang,intro]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Verwalte Profile, Ranglisten und Online-Hinweise.',en:'Manage profiles, rankings and online notices.',fr:'Gère les profils, classements et annonces en ligne.',es:'Gestiona perfiles, clasificaciones y avisos en línea.'})))COPY[lang].intro=intro;
   for(const [lang,copy]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Wiederherstellungscode erstellen','Gilt einmalig für 30 Minuten. Erst nach Prüfung der Kontoinhaberschaft privat weitergeben. Das alte Passwort ist nicht lesbar.','Einmalcode (nur jetzt sichtbar)','Wiederherstellungscode ausgestellt'],en:['Create recovery code','Valid once for 30 minutes. Share privately only after verifying ownership. The old password cannot be read.','One-use code (visible now only)','Recovery code issued'],fr:['Créer un code de récupération','Valable une fois pendant 30 minutes. Transmettre en privé après vérification du titulaire. Ancien mot de passe illisible.','Code unique (visible seulement maintenant)','Code de récupération créé'],es:['Crear código de recuperación','Válido una vez durante 30 minutos. Comparte en privado tras verificar al titular. La contraseña antigua es ilegible.','Código único (visible solo ahora)','Código de recuperación creado']})))Object.assign(COPY[lang],{issueRecovery:copy[0],recoveryHint:copy[1],recoveryCode:copy[2],recoveryIssued:copy[3]});
   for(const [lang,label]of Object.entries(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Profilcode, Anzeigename oder Anmeldename',en:'Profile code, display name or login name',fr:'Code, nom affiché ou identifiant',es:'Código, nombre visible o de acceso'})))COPY[lang].playerIdentity=label;
   const ACTION_HINTS={
@@ -8459,11 +8411,11 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
       try{await this.refresh();}catch(error){await this.logout();throw error;}
       this.loadExtras();
     }
-    async refresh(){const state=await this.fetch('/admin/state');if(typeof state.adsDisabled!=='boolean'||!Array.isArray(state.exemptions))throw Error('unavailable');this.state={adsDisabled:state.adsDisabled,exemptions:state.exemptions.filter(e=>CODE.test(e?.code)&&typeof e.name==='string'&&(e.until===null||Number.isFinite(Number(e.until)))).slice(0,1000).map(e=>({code:e.code,name:e.name.slice(0,80),until:e.until===null?null:Number(e.until),note:typeof e.note==='string'?e.note.slice(0,120):'',active:e.active===true}))};}
+    async refresh(){this.state={adsDisabled:true,exemptions:[]};}
     loadExtras(){return Promise.allSettled([this.loadOverview(),this.loadNotice()]);}
     async loadOverview(){
       if(this.closed||!this.#token)return;this.overviewLoading=true;this.overviewError='';
-      try{const data=await this.fetch('/admin/overview'),keys=['profiles','friendships','activeExemptions','expiredExemptions'];if(!data.counts||keys.some(key=>!Number.isSafeInteger(data.counts[key])||data.counts[key]<0)||!Array.isArray(data.rooms))throw Error('unavailable');const counts={};for(const key of keys)counts[key]=data.counts[key];this.overview={counts,rooms:data.rooms.filter(r=>ROOM.test(r?.code)&&typeof r.game==='string'&&['lobby','countdown','playing','paused','over'].includes(r.phase)&&Number.isInteger(r.players)&&r.players>=0&&r.players<=4&&Number.isInteger(r.capacity)&&r.capacity>=2&&r.capacity<=4&&Number.isFinite(Number(r.expiresAt))).slice(0,100).map(r=>({code:r.code,game:r.game.slice(0,30),phase:r.phase,players:r.players,capacity:r.capacity,expiresAt:Number(r.expiresAt),visibility:r.visibility==='public'?'public':'private'}))};}
+      try{const data=await this.fetch('/admin/overview'),keys=['profiles','friendships'];if(!data.counts||keys.some(key=>!Number.isSafeInteger(data.counts[key])||data.counts[key]<0)||!Array.isArray(data.rooms))throw Error('unavailable');const counts={};for(const key of keys)counts[key]=data.counts[key];this.overview={counts,rooms:data.rooms.filter(r=>ROOM.test(r?.code)&&typeof r.game==='string'&&['lobby','countdown','playing','paused','over'].includes(r.phase)&&Number.isInteger(r.players)&&r.players>=0&&r.players<=4&&Number.isInteger(r.capacity)&&r.capacity>=2&&r.capacity<=4&&Number.isFinite(Number(r.expiresAt))).slice(0,100).map(r=>({code:r.code,game:r.game.slice(0,30),phase:r.phase,players:r.players,capacity:r.capacity,expiresAt:Number(r.expiresAt),visibility:r.visibility==='public'?'public':'private'}))};}
       catch(error){if(error.message==='cancelled'||this.closed)return;this.overview=null;this.overviewError='additionalUnavailable';}
       finally{this.overviewLoading=false;if(!this.closed)this.draw();}
     }
@@ -8548,15 +8500,7 @@ es:{username:'Nombre de acceso',usernameHint:'Único · 3–16 caracteres: a–z
       }
       const session=element(this.doc,'div',undefined,this.body,'hub-admin-session');element(this.doc,'span',this.t('session')+' '+new Date(this.until).toLocaleTimeString(this.language(),{hour:'2-digit',minute:'2-digit'}),session);this.button('logout',()=>{this.run(async()=>{await this.logout();this.feedback(this.t('signedOut'));},this.t('signedOut'),'password');},session,'logout');
       this.drawOverview();this.drawMonitoring();this.drawPlayer();
-      const globallyPaused=root.HubAdPolicy?.advertisingEnabled===false;
-      const policy=this.card('policy',globallyPaused?null:'partner');if(globallyPaused)element(this.doc,'p',RELEASE_PAUSED[this.language()]||RELEASE_PAUSED.en,policy,'hub-admin-hint');element(this.doc,'p',this.t(globallyPaused||this.state.adsDisabled?'paused':'allowed'),policy,'hub-admin-state');const policyActions=element(this.doc,'div',undefined,policy,'hub-admin-actions');
-      const toggle=this.button(globallyPaused?'paused':this.state.adsDisabled?'resume':'pause',()=>{if(globallyPaused)return;this.run(async()=>{await this.fetch('/admin/policy','PATCH',{adsDisabled:!this.state.adsDisabled});await this.refresh();this.changed();},this.t('saved'),'policy-toggle');},policyActions,'policy-toggle','primary');toggle.disabled=globallyPaused||this.busy;
-      const card=this.card('profile'),form=element(this.doc,'form',undefined,card,'hub-admin-form');if(this.editing){element(this.doc,'small',this.t('editing')+' · '+this.editing,form,'hub-admin-hint');this.button('newExemption',()=>{this.formDraft={code:'',until:'',note:''};this.editing='';this.draw();this.focus('code');},form,'new-exemption');}const code=this.field(form,'code','code','codeHint',{type:'text',required:true,maxLength:8,minLength:8,autoComplete:'off',spellcheck:false,pattern:'[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}',className:'hub-admin-code-input'});code.addEventListener('input',()=>{code.value=code.value.toUpperCase();this.formDraft.code=code.value;code.setCustomValidity('');});
-      const own=this.button('own',()=>{const value=this.ownCode();if(value){code.value=value;this.formDraft.code=value;code.setCustomValidity('');code.focus();}else{this.feedback(this.t('ownMissing'),true);this.draw();}},form,'own');own.disabled=this.busy||!this.ownCode();if(!this.ownCode())element(this.doc,'small',this.t('ownMissing'),form,'hub-admin-hint');
-      const until=this.field(form,'until','until','untilHint',{type:'datetime-local'});const note=this.field(form,'note','note','noteHint',{multiline:true,maxLength:120});const save=this.button(this.busy?'busy':'save',()=>{},form,'save','primary');save.type='submit';
-      const presets=element(this.doc,'fieldset',undefined,form),legend=element(this.doc,'legend',this.t('duration'),presets);legend.className='hub-admin-hint';const presetActions=element(this.doc,'div',undefined,presets,'hub-admin-actions');for(const days of [7,30,90]){const preset=this.button('days',()=>{until.value=localDate(Date.now()+days*86400000);this.formDraft.until=until.value;until.setCustomValidity('');},presetActions,'preset-'+days);preset.textContent=days+' '+this.t('days');}this.button('permanent',()=>{until.value='';this.formDraft.until='';until.setCustomValidity('');},presetActions,'preset-permanent');form.insertBefore(presets,note.parentElement);
-      form.addEventListener('submit',e=>{e.preventDefault();if(this.busy)return;const value=code.value.trim().toUpperCase();if(!CODE.test(value)){code.setCustomValidity(this.t('invalidCode'));code.reportValidity();return;}code.setCustomValidity('');const expiry=until.value?new Date(until.value).getTime():null;if(expiry!==null&&(!Number.isFinite(expiry)||expiry<=Date.now()||expiry>Date.now()+MAX_EXEMPTION_MS)){until.setCustomValidity(this.t('invalidDate'));until.reportValidity();return;}until.setCustomValidity('');if(!form.reportValidity())return;this.run(async()=>{await this.fetch('/admin/exemptions','PUT',{code:value,until:expiry,note:note.value.trim()});this.formDraft={code:'',until:'',note:''};this.editing='';await this.refresh();this.changed();},this.t('saved'),'code');});until.addEventListener('input',()=>until.setCustomValidity(''));
-      this.drawExemptions();this.drawNotice();
+      this.drawNotice();
       }finally{this.body.scrollTop=scroll;if(focusId){const next=this.box.querySelector(`[data-admin="${focusId}"]`);if(next&&!next.disabled){next.focus({preventScroll:true});if(selection&&typeof next.setSelectionRange==='function')try{next.setSelectionRange(...selection);}catch{}}}}
     }
     poll(){
@@ -14532,7 +14476,7 @@ const ArenaArtwork=window.ArenaArtwork=(()=>{
   function href(id){
     const target=url();target.hash='';target.search='';
     // Standalone downloads retain their filename; the online server has clean paths.
-    if(target.protocol==='file:'||(!/^\/(?:index\.html|spiele\/[a-z]+\/?|online(?:\/[a-z-]+)?\/?|room\/[A-Za-z0-9]+\/?)?$/.test(target.pathname))){
+    if(target.protocol==='file:'||(!/^\/(?:index\.html|impressum|datenschutz|legal|privacy|spiele\/[a-z]+\/?|online(?:\/[a-z-]+)?\/?|room\/[A-Za-z0-9]+\/?)?$/.test(target.pathname))){
       if(isOnline(id))target.searchParams.set('online',onlineGame(id)||'1');
       else if(valid(id))target.searchParams.set('game',id);
     }else target.pathname=isOnline(id)?'/'+id:valid(id)?'/spiele/'+id:'/';
@@ -16279,13 +16223,22 @@ const ArenaArtwork=window.ArenaArtwork=(()=>{
             heading.addEventListener('click',()=>{const now=performance.now();taps=now-lastTap>1800?1:taps+1;lastTap=now;if(taps===5){taps=0;window.HubAdmin?.open();}});
         }
         if(state==='LEGAL'){
+            const legalPath=(location.pathname||'').replace(/\/$/,'')||'/';
+            const legalView=window.HubLegalView||({ '/impressum':'impressum','/legal':'impressum','/datenschutz':'privacy','/privacy':'privacy' }[legalPath]||'all');
+            const impressumHeading=/^(Impressum|Legal notice|Mentions légales|Aviso legal)\b/;
             const legalMeta=window.HubLegalMeta?.[HubI18n.language]||window.HubLegalMeta?.en;if(legalMeta?.updated)element('p',legalMeta.updated,inner,'notice');
+            const heading=inner.querySelector('h1');
+            if(heading)heading.textContent=legalView==='impressum'?(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Impressum',en:'Legal notice',fr:'Mentions légales',es:'Aviso legal'}))[HubI18n.language]:legalView==='privacy'?(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Datenschutz',en:'Privacy',fr:'Confidentialité',es:'Privacidad'}))[HubI18n.language]:tr('Datenschutz & Impressum');
             for(const item of (window.HubLegal?.[HubI18n.language]||window.HubLegal?.de||[])){
+                if(legalView==='impressum'&&!impressumHeading.test(item.heading))continue;
+                if(legalView==='privacy'&&impressumHeading.test(item.heading))continue;
                 const s=section(inner,item.heading,item.body);if(item.notice)s.classList.add('notice');
                 if(item.href){const a=element('a',item.link||item.href,s);a.href=item.href;a.target=item.href.startsWith('mailto:')?'_self':'_blank';a.rel='noopener noreferrer';}
             }
+            if(legalView!=='impressum'){
             const sources=section(inner,(((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Quellen',en:'Sources',fr:'Sources',es:'Fuentes'}))[HubI18n.language]);
             for(const item of (window.HubLegalSources||[])){const p=element('p',undefined,sources);const a=element('a',item.label,p);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';}
+            }
             htmlButton(tr('Einstellungen'),()=>info('SETTINGS','LEGAL'),inner);
         }else if(state==='CREDITS'){
             const creation=((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:['Entstehung · Gestaltung & KI','Gestaltung und Projektentscheidungen: Manuel. Bei Programmierung, Fehlersuche und Überarbeitung wurden KI-Werkzeuge als Unterstützung verwendet. Die Spiel-Cover und das Calypso-Dreieckslogo wurden mit KI erstellt und nachbearbeitet; die Cover zeigen illustrative Spielszenen. Hover-Vorschauen und animierte Anleitungen werden durch Programmcode im Browser dargestellt. Quellen und Lizenzen fremder Modelle stehen unten.'],en:['Creation · design & AI','Design and project decisions: Manuel. AI tools assisted with programming, debugging and revisions. The game covers and the Calypso triangle logo were created with AI and edited; the covers depict illustrative game scenes. Hover previews and animated guides are rendered by code in the browser. Sources and licenses for third-party models are listed below.'],fr:['Création · graphisme et IA','Conception et décisions du projet : Manuel. Des outils d’IA ont aidé à la programmation, au débogage et aux révisions. Les couvertures et le logo triangulaire Calypso ont été créés avec l’IA puis retouchés ; les couvertures illustrent les jeux. Les aperçus et guides animés sont dessinés par du code dans le navigateur. Les sources et licences des modèles tiers figurent ci-dessous.'],es:['Creación · diseño e IA','Diseño y decisiones del proyecto: Manuel. Se usaron herramientas de IA para apoyar la programación, depuración y revisión. Las portadas y el logotipo triangular de Calypso se crearon con IA y se editaron; las portadas ilustran escenas de juego. Las vistas previas y guías animadas se dibujan mediante código en el navegador. Las fuentes y licencias de modelos externos aparecen abajo.']})[HubI18n.language]||[];
@@ -16546,137 +16499,23 @@ const ArenaArtwork=window.ArenaArtwork=(()=>{
     window.HubCloudAchievements?.configure({definitions:ACHIEVEMENTS,stats:()=>stats,apply:p=>{for(const k of HubCloudAchievements.keys())delete stats[k];Object.assign(stats,p);saveOriginal(stats);knownAchievements=new Set(ACHIEVEMENTS.filter(a=>(Number(stats[a.req_key])||0)>=a.req_val).map(a=>a.id));if(state==='ACHIEVEMENTS')panelState='';}});
     window.HubActions={get stats(){return stats;},achievementList:()=>ACHIEVEMENTS,saveProgress:()=>save_stats(stats),go,info,openAccount,quit,back,resetInput,openSnake,openBreaker,openArcade,openBonus,openOnline,openCrystalRun,openExpansion,openSalvage,openRoyal,openSchrottflitzer,openGuide:showGameGuide,cycleLanguage,languageLabel,get views(){return {snake:snakeView,breaker:breakerView,arcade:arcadeView,bonus:bonusView,online:onlineView,crystalrun:crystalRunView,expansion:expansionView,salvage:salvageView,royal:royalView,schrottflitzer:schrottflitzerView};}};
     HubNavigation.configure({open:openLinkedGame,openOnline:mode=>openOnline(mode),hub:()=>go('HUB'),leave:disposeLinkedGames,active:runningRound,pause:pauseLinkedGame,confirm:confirmRouteChange});
-    window.HubAdmin?.configure({language:()=>HubI18n.language,profile:()=>window.HubSocial?.identity(),onPolicyChanged:()=>window.HubAdPolicy?.refresh(),onNoticeChanged:()=>window.HubOnlineNotice?.invalidate()});
+    window.HubAdmin?.configure({language:()=>HubI18n.language,profile:()=>window.HubSocial?.identity(),onNoticeChanged:()=>window.HubOnlineNotice?.invalidate()});
     const adminLink=()=>{if(window.location.hash==='#admin'&&['HUB','CREDITS','SETTINGS','PROFILE','FRIENDS','LEGAL'].includes(state))window.HubAdmin?.open();};
     window.addEventListener('hashchange',adminLink);adminLink();
     // Public, reloadable privacy link for the optional Google consent screen.
     // Never interrupt an active round when a fragment changes.
-    const privacyLink=()=>{if(window.location.hash==='#privacy'&&state==='HUB')info('LEGAL','HUB');};
-    window.addEventListener('hashchange',privacyLink);privacyLink();
+    const legalRoute=()=>{
+        const path=(window.location.pathname||'').replace(/\/$/,'')||'/';
+        if(['/impressum','/legal'].includes(path)){window.HubLegalView='impressum';if(state==='HUB'||state==='LEGAL')info('LEGAL','HUB');return;}
+        if(['/datenschutz','/privacy'].includes(path)||window.location.hash==='#privacy'){window.HubLegalView='privacy';if(state==='HUB'||state==='LEGAL')info('LEGAL','HUB');}
+    };
+    window.addEventListener('hashchange',legalRoute);legalRoute();
     // Test-only read-only access to presentation metrics and explicit UI actions.
     window.HubQA={get buttons(){return renderedButtons.map(b=>({label:b.label,x:b.rect.x,y:b.rect.y,w:b.rect.w,h:b.rect.h,font:b.font}));},get state(){return state;},get achievements(){return ACHIEVEMENTS.length;},get secretActive(){return eggTime>=0;},get miniSecret(){return miniElapsed>=0?miniKind:'';}};
 })();
 
 
 
-
-</script>
-<script>
-/* Optional Google H5 rewarded ads. Inert until an approved publisher AND a
- * site consent integration are supplied. No test ads or fake rewards in release. */
-(function(root,factory){'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.HubRewardAds=api;})(typeof globalThis!=='undefined'?globalThis:this,function(root){
-  'use strict';
-  let provider=null,busy=false;
-  const unavailable=status=>({earned:false,status});
-  function configureGoogle(config={}){provider=createGoogleProvider(root,config);return configured();}
-  function configured(){return !!provider?.configured();}
-  async function request(options={}){
-    if(root.HubAdPolicy?.advertisingEnabled!==true)return unavailable('disabled');
-    if(busy)return unavailable('busy');
-    if(!configured())return unavailable('unconfigured');
-    if(options.signal?.aborted)return unavailable('cancelled');
-    busy=true;
-    try{return await provider.request(options);}catch{return unavailable('error');}finally{busy=false;}
-  }
-  function createGoogleProvider(env,config={}){
-    // Publisher IDs are public identifiers, never API keys. The CMP hook must
-    // resolve only after the site's certified CMP has authorized this request.
-    const id=String(config.publisherId||''),origins=Array.isArray(config.allowedOrigins)?config.allowedOrigins:[];
-    let loading=null;
-    const configured=()=>env.HubAdPolicy?.advertisingEnabled===true&&config.enabled===true&&config.h5Approved===true&&/^ca-pub-\d{16}$/.test(id)&&typeof config.requestConsent==='function'&&env.location?.protocol==='https:'&&origins.includes(env.location.origin);
-    function awaitGate(task,signal,status){
-      return new Promise(resolve=>{
-        let done=false,timer;
-        const abort=()=>finish({ok:false,status:'cancelled'});
-        function finish(value){if(done)return;done=true;env.clearTimeout(timer);signal?.removeEventListener('abort',abort);resolve(value);}
-        if(signal?.aborted)return finish({ok:false,status:'cancelled'});
-        signal?.addEventListener('abort',abort,{once:true});
-        timer=env.setTimeout(()=>finish({ok:false,status}),10000);
-        Promise.resolve().then(()=>{
-          if(done||signal?.aborted)return;
-          return task();
-        }).then(value=>finish({ok:true,value}),()=>finish({ok:false,status:'error'}));
-      });
-    }
-    function load(){
-      if(loading)return loading;
-      loading=new Promise((resolve,reject)=>{
-        if(!configured())return reject(new Error('Not configured'));
-        env.adsbygoogle=env.adsbygoogle||[];
-        env.adBreak=env.adBreak||function(o){env.adsbygoogle.push(o);};
-        env.adConfig=env.adConfig||env.adBreak;
-        const script=env.document.createElement('script');script.async=true;script.crossOrigin='anonymous';
-        script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+id;
-        script.setAttribute('data-ad-client',id);script.setAttribute('data-ad-frequency-hint','120s');
-        let settled=false;
-        const timer=env.setTimeout(()=>finish(false),10000);
-        function finish(ok){if(settled)return;settled=true;env.clearTimeout(timer);if(ok)resolve();else{script.remove?.();loading=null;reject(new Error('Ad library unavailable'));}}
-        script.onerror=()=>finish(false);script.onload=()=>finish(true);env.document.head.append(script);
-      });
-      return loading;
-    }
-    async function request(options={}){
-      if(!configured())return unavailable('unconfigured');
-      if(options.signal?.aborted)return unavailable('cancelled');
-      const requestPolicy=typeof config.requestPolicy==='function'?config.requestPolicy:()=>env.HubAdPolicy?.resolve?.();
-      const policy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!policy.ok)return unavailable(policy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const blocked=policyStatus(policy.value);
-      if(blocked)return unavailable(blocked);
-      const consent=await awaitGate(()=>config.requestConsent(),options.signal,'consent-timeout');
-      if(!consent.ok)return unavailable(consent.status);
-      if(consent.value!==true)return unavailable('consent');
-      if(options.signal?.aborted)return unavailable('cancelled');
-      const loadPolicy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!loadPolicy.ok)return unavailable(loadPolicy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const loadBlocked=policyStatus(loadPolicy.value);
-      if(loadBlocked)return unavailable(loadBlocked);
-      const library=await awaitGate(load,options.signal,'unavailable');
-      if(!library.ok)return unavailable(library.status);
-      if(options.signal?.aborted)return unavailable('cancelled');
-      // Consent and SDK loading may take time. Reconfirm immediately before
-      // requesting inventory; an admin change must not leave a stale offer.
-      const offerPolicy=await awaitGate(requestPolicy,options.signal,'policy-unavailable');
-      if(!offerPolicy.ok)return unavailable(offerPolicy.status==='cancelled'?'cancelled':'policy-unavailable');
-      const offerBlocked=policyStatus(offerPolicy.value);
-      if(offerBlocked)return unavailable(offerBlocked);
-      return new Promise(resolve=>{
-        let done=false,viewed=false,showing=false,dismissed=false,offered=false,requested=false;
-        // Only time out while waiting for an ad. Never resume underneath a
-        // visible provider ad, and never turn a timeout into a reward.
-        let timer=env.setTimeout(()=>finish('unavailable'),10000);
-        const clearTimer=()=>{env.clearTimeout(timer);timer=null;};
-        const abort=()=>{if(!showing)finish('cancelled');};
-        function finish(status){if(done)return;done=true;clearTimer();options.signal?.removeEventListener('abort',abort);resolve({earned:viewed&&!dismissed&&!options.signal?.aborted,status:viewed&&!dismissed?'viewed':status});}
-        options.signal?.addEventListener('abort',abort,{once:true});
-        try{env.adBreak({type:'reward',name:'new_york_one_extra_life',
-          beforeReward:showAd=>{
-            if(done||offered||options.signal?.aborted)return;offered=true;clearTimer();
-            // An actual second opt-in button is rendered when inventory exists.
-            // Refusing the prompt never consumes the single continuation.
-            options.onOffer?.(()=>{if(done||requested||options.signal?.aborted)return;requested=true;timer=env.setTimeout(()=>finish('unavailable'),10000);
-              // Revalidate an offer which a player may leave open for minutes.
-              awaitGate(requestPolicy,options.signal,'policy-unavailable').then(check=>{if(done||options.signal?.aborted)return;const reason=check.ok?policyStatus(check.value):check.status==='cancelled'?'cancelled':'policy-unavailable';if(reason)return finish(reason);try{showAd();}catch{finish('error');}});
-            },()=>finish('cancelled'));
-            if(!options.onOffer)finish('cancelled');
-          },
-          beforeAd:()=>{if(done)return;showing=true;clearTimer();options.beforeAd?.();},
-          afterAd:()=>{showing=false;options.afterAd?.();},
-          adViewed:()=>{if(!done)viewed=true;},
-          adDismissed:()=>{dismissed=true;},
-          adBreakDone:info=>finish(dismissed?'dismissed':info?.breakStatus||'unavailable')
-        });}catch{finish('error');}
-      });
-    }
-    return {configured,request};
-  }
-  function policyStatus(value){
-    if(!value||typeof value.adsDisabled!=='boolean'||(value.exempt!==undefined&&typeof value.exempt!=='boolean'))return'policy-unavailable';
-    if(value.adsDisabled)return'disabled';if(value.exempt===true){const until=value.until==null?null:typeof value.until==='number'?value.until:Date.parse(value.until);return until!==null&&(!Number.isFinite(until)||until<=Date.now())?'policy-unavailable':'exempt';}
-    if(value.allowed===false||value.status==='policy-unavailable')return'policy-unavailable';return null;
-  }
-  return {configureGoogle,configured,request,createGoogleProvider};
-});
 
 </script>
 <script>
@@ -21370,7 +21209,7 @@ const ArenaArtwork=window.ArenaArtwork=(()=>{
       }else if(phase==='over'){
         this.el('h1','NEW YORK',panel);this.el('p',this.t('over'),panel);const result=this.model.results;const grid=this.el('div',null,panel,'ny-result-grid');for(const [key,value] of [['score',result.score],['distance',result.distance+' m'],['stars',result.stars],['turns',result.turns],['stations',result.subwayVisits]]){const div=this.el('div',null,grid);this.el('small',this.t(key),div);this.el('strong',String(value||0),div);}
         if(this.model.rewardUsed){this.el('p',this.t('practice'),panel);this.el('p',this.t('bonusDistance')+': '+Math.max(0,Math.floor(this.model.distance)-result.distance)+' m',panel);}
-        else if(this.model.lives===0){const reward=this.el('div',null,panel,'ny-reward');this.el('p',this.t('rewardRule'),reward);if(this.rewardBusy){this.el('p',this.t(this.adShowing?'rewardWatching':this.rewardOffer?'rewardReady':'rewardLoading'),reward);if(this.rewardOffer&&!this.adShowing){const b=this.button(this.t('reward'),()=>{const offer=this.rewardOffer;this.rewardOffer=null;this.renderUi();offer();},reward,'ny-primary');b.setAttribute('data-ny-action','watch');}if(!this.adShowing)this.button(this.t('rewardCancel'),()=>this.cancelReward(),reward).setAttribute('data-ny-action','cancel-reward');}else if(this.rewards?.configured?.()){this.button(this.t('reward'),()=>this.requestReward(),reward).setAttribute('data-ny-action','reward');}else this.el('p',this.t('rewardUnavailable'),reward);if(this.rewardNotice)this.el('p',this.t(this.rewardNotice),reward).setAttribute('role','status');}
+        else if(this.model.lives===0){}
       }else{this.el('h1',this.t('pause'),panel);this.el('p',this.t('paused'),panel);if(this.model.rewardUsed)this.el('p',this.t('practice'),panel);}
       const start=this.button(this.t(phase==='paused'?'resume':phase==='over'?'again':'start'),()=>phase==='paused'?this.togglePause():this.start(),panel,'ny-primary ny-start');start.setAttribute('data-ny-action','start');start.disabled=this.rewardBusy;
       if(phase==='menu'&&typeof this.options.onGuide==='function'){const guide=this.button((((v)=>globalThis.HubI18n?.extendCopies?.(v)||v)(/* locale-copy */{de:'Anleitung ansehen',en:'View guide',fr:'Voir le guide',es:'Ver la guía'}))[this.lang]||'View guide',()=>this.options.onGuide(),panel,'ny-help hub-menu-guide');guide.setAttribute('data-ny-action','guide');guide.dataset.hubGuideGame='newyork';}else{const help=this.button(this.t(this.help?'closeHelp':'help'),()=>{this.help=!this.help;this.renderUi();},panel,'ny-help');help.setAttribute('data-ny-action','help');help.setAttribute('aria-expanded',String(this.help));}

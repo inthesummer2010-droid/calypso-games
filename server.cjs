@@ -463,7 +463,7 @@ function createServer(options={}){
     if(url.pathname.startsWith('/music/')){res.writeHead(410,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:JSON.stringify({error:'music_license_required'}));return;}
     if(url.pathname==='/health'){sendJson(req,res,200,{ok:true,protocol:1});return;}
     if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
-    if(url.pathname==='/'||url.pathname==='/index.html'||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal|schrottflitzer)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
+    if(url.pathname==='/'||url.pathname==='/index.html'||/^\/(?:impressum|datenschutz|legal|privacy)\/?$/.test(url.pathname)||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal|schrottflitzer)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
       // Explicit allowlist: neither source, configuration secrets nor user paths are served.
       const file=path.join(__dirname,'web-assets','index.html');
       if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin',...pageHeaders}}))json(res,503,{error:'Build index.html first.'});
