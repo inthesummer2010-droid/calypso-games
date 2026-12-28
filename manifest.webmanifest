@@ -1,0 +1,30 @@
+{
+  "name": "Calypso Arcade",
+  "short_name": "Calypso Arcade",
+  "description": "Play free browser games at Calypso Arcade, including arcade, puzzle, racing, golf, and card games. Open the hub in your browser and start playing.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101b29",
+  "theme_color": "#101b29",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon"
+    }
+  ]
+}
