@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Node 22 package, legal, server, and smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.25.0 --activate
+          pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: |
+          npx --yes playwright@1.49.1 install --with-deps chromium
+          chrome="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux*/chrome' | head -n 1)"
+          test -n "$chrome"
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+
+      - name: Verify package
+        run: node verify-package.cjs
+
+      - name: Legal compliance
+        run: node --test legal-compliance.test.cjs
+
+      - name: Server 007
+        run: node server-007.test.cjs
+
+      - name: E2E and regression smoke tests
+        run: node --test tests/e2e-smoke.test.cjs
