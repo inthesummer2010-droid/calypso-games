@@ -1,0 +1,11 @@
+{
+  "name": "Neon Sniper Range",
+  "short_name": "Sniper Range",
+  "description": "First-person holographic neon target-shooting range with magnified optical scope, wind drift, bullet drop, pop-up cyber-targets, moving drones, 20 precision stages, 60s rapid-fire trial, and 5 unlockable optics.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050714",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}

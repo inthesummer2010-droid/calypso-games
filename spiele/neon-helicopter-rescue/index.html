@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Helicopter Rescue | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="top-hud">
+      <div class="hud-group">
+        <div class="hud-pill"><span class="lbl">MISSION</span><span id="hud-mission" class="val">1 / 12</span></div>
+        <div class="hud-pill green"><span class="lbl">RESCUED</span><span id="hud-rescued" class="val">0 / 3</span></div>
+        <div class="hud-pill"><span class="lbl">ONBOARD</span><span id="hud-onboard" class="val">0 / 2</span></div>
+        <div class="hud-pill"><span class="lbl">SCORE</span><span id="hud-score" class="val">0</span></div>
+      </div>
+
+      <div class="hull-wrap">
+        <span class="lbl">HULL</span>
+        <div class="hull-track"><div id="hull-fill" class="hull-fill" style="width: 100%"></div></div>
+        <span id="hud-hull" class="hull-val">100%</span>
+      </div>
+
+      <div class="hud-group right">
+        <div class="hud-pill gold"><span class="lbl">CREDITS</span><span id="hud-credits" class="val">0</span></div>
+        <button id="btn-mute" class="icon-btn">SFX ON</button>
+        <button id="btn-pause" class="icon-btn">PAUSE</button>
+      </div>
+    </header>
+
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1120" height="620"></canvas>
+
+      <!-- Main Menu -->
+      <div id="menu-overlay" class="overlay">
+        <div class="panel menu-panel">
+          <div class="brand-tag">CALYPSO ARCADE</div>
+          <h1 class="neon-title">NEON HELICOPTER<br /><span>RESCUE</span></h1>
+          <p class="subtitle">Airlift stranded survivors from burning cyber-skyscrapers, return them to the Helipad, dodge storm lightning, and blast rogue drones with Pulse Flares.</p>
+
+          <div class="mode-row">
+            <button id="btn-play-mission" class="primary-btn">START RESCUE MISSIONS</button>
+            <button id="btn-play-endless" class="secondary-btn">ENDLESS STORM</button>
+          </div>
+
+          <div class="menu-subrow">
+            <button id="btn-open-upgrades" class="ghost-btn">HANGAR UPGRADES</button>
+            <button id="btn-open-missions" class="ghost-btn">MISSION SELECT (12)</button>
+          </div>
+
+          <div class="best-strip">
+            <span>CLEARED: <strong id="menu-cleared">0 / 12</strong></span>
+            <span>BEST SCORE: <strong id="menu-best-score">0</strong></span>
+            <span>CREDITS: <strong id="menu-credits">0</strong></span>
+          </div>
+
+          <div class="controls-hint">
+            <span><strong>Fly:</strong> WASD / Arrows &bull; <strong>Winch:</strong> E / Space &bull; <strong>Pulse Flares:</strong> J / Click</span>
+            <span><strong>P / Esc:</strong> Pause &bull; <strong>M:</strong> Mute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upgrades Hangar -->
+      <div id="upgrades-overlay" class="overlay hidden">
+        <div class="panel modal-panel">
+          <div class="modal-head">
+            <h2>HELICOPTER HANGAR</h2>
+            <span class="credit-badge">CREDITS: <strong id="hangar-credits">0</strong></span>
+          </div>
+          <div id="upgrades-grid" class="upgrades-grid"></div>
+          <div class="modal-actions">
+            <button id="btn-close-upgrades" class="primary-btn">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Select -->
+      <div id="missions-overlay" class="overlay hidden">
+        <div class="panel modal-panel">
+          <div class="modal-head">
+            <h2>SELECT RESCUE MISSION</h2>
+            <span class="credit-badge">12 CYBER-CITY SECTORS</span>
+          </div>
+          <div id="missions-grid" class="missions-grid"></div>
+          <div class="modal-actions">
+            <button id="btn-close-missions" class="primary-btn">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Complete / Game Over -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="panel result-panel">
+          <div id="res-badge" class="res-badge">MISSION COMPLETE!</div>
+          <h2 id="res-title">SECTOR CLEARED</h2>
+          <p id="res-details" class="result-details"></p>
+          <div class="modal-actions">
+            <button id="btn-res-hangar" class="ghost-btn">UPGRADES</button>
+            <button id="btn-res-retry" class="secondary-btn">REPLAY</button>
+            <button id="btn-res-next" class="primary-btn">NEXT MISSION</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel pause-panel">
+          <h2>PAUSED</h2>
+          <div class="pause-actions">
+            <button id="btn-resume" class="primary-btn">RESUME</button>
+            <button id="btn-restart" class="secondary-btn">RESTART MISSION</button>
+            <button id="btn-pause-hangar" class="ghost-btn">HANGAR UPGRADES</button>
+            <button id="btn-quit" class="ghost-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <!-- Touch Controls Bar -->
+    <footer id="touch-bar">
+      <div class="dpad">
+        <button id="t-left" class="t-btn">&larr;</button>
+        <button id="t-up" class="t-btn">&uarr;</button>
+        <button id="t-down" class="t-btn">&darr;</button>
+        <button id="t-right" class="t-btn">&rarr;</button>
+      </div>
+      <div class="status-pill">
+        <span>WINCH: <strong id="hud-winch">STOWED</strong></span>
+        <span>&bull;</span>
+        <span>RADAR: <strong id="hud-radar">ACTIVE</strong></span>
+      </div>
+      <div class="action-btns">
+        <button id="t-winch" class="t-btn winch-btn">WINCH (E)</button>
+        <button id="t-flare" class="t-btn flare-btn">FLARE (J)</button>
+      </div>
+    </footer>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

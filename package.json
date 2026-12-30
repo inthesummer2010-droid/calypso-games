@@ -12,7 +12,10 @@
     "build:web": "python3 build-web-split.py",
     "start": "node server.cjs",
     "test:online": "node online-server.test.cjs",
-    "test:007": "node server-007.test.cjs"
+    "test:007": "node server-007.test.cjs",
+    "test:legal": "node legal-compliance.test.cjs",
+    "test:portal": "node portal.test.cjs",
+    "test": "node legal-compliance.test.cjs && node server-007.test.cjs && node portal.test.cjs"
   },
   "dependencies": {
     "pg": "8.23.1",

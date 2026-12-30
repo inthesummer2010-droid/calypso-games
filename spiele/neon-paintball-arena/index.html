@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Paintball Arena | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="team-score cyan">
+          <span class="team-tag">CYAN SQUAD</span>
+          <span id="scoreCyan" class="score-val">0</span>
+        </div>
+        <div class="match-center">
+          <div id="modeBadge" class="mode-badge">TEAM ELIMINATION</div>
+          <div id="timerDisplay" class="timer-val">02:00</div>
+          <div id="turfBarWrap" class="turf-bar-wrap hidden">
+            <div id="turfCyanFill" class="turf-cyan" style="width:50%"></div>
+            <div id="turfMagFill" class="turf-mag" style="width:50%"></div>
+          </div>
+        </div>
+        <div class="team-score magenta">
+          <span id="scoreMagenta" class="score-val">0</span>
+          <span class="team-tag">MAGENTA CREW</span>
+        </div>
+      </div>
+
+      <div class="hud-controls-top">
+        <button id="btnMute" class="icon-btn" title="Mute (M)">SFX ON</button>
+        <button id="btnPause" class="icon-btn" title="Pause (P)">PAUSE</button>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="stat-pill">
+          <span class="stat-label">ARMOR</span>
+          <div class="bar-track"><div id="hpFill" class="bar-fill hp" style="width:100%"></div></div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">HOPPER <span id="ammoText">24 / 24</span></span>
+          <div class="bar-track"><div id="ammoFill" class="bar-fill ammo" style="width:100%"></div></div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">DASH</span>
+          <div class="bar-track"><div id="dashFill" class="bar-fill dash" style="width:100%"></div></div>
+        </div>
+        <div class="stat-pill compact">
+          <span class="stat-label">ELIMS</span>
+          <span id="elimsVal" class="stat-num">0</span>
+        </div>
+        <div class="stat-pill compact">
+          <span class="stat-label">CREDITS</span>
+          <span id="creditsHudVal" class="stat-num gold">0</span>
+        </div>
+      </div>
+
+      <div id="killFeed" class="kill-feed"></div>
+    </div>
+
+    <!-- Mobile Touch Twin-Stick Controls -->
+    <div id="touchControls" class="hidden">
+      <div id="stickLeft" class="joystick left">
+        <div class="joy-base"><div id="knobLeft" class="joy-knob"></div></div>
+      </div>
+      <div id="stickRight" class="joystick right">
+        <div class="joy-base"><div id="knobRight" class="joy-knob"></div></div>
+      </div>
+      <div class="touch-actions">
+        <button id="touchDash" class="touch-btn cyan">DASH</button>
+        <button id="touchReload" class="touch-btn gold">RELOAD</button>
+      </div>
+    </div>
+
+    <!-- Main Menu Overlay -->
+    <div id="menuOverlay" class="overlay">
+      <div class="panel menu-panel">
+        <div class="brand-tag">CALYPSO ARCADE</div>
+        <h1 class="game-title">NEON PAINTBALL ARENA</h1>
+        <p class="subtitle">4v4 Tactical Speedball with Persistent Neon Paint Splatters</p>
+
+        <div class="profile-strip">
+          <span>CREDITS: <strong id="menuCredits" class="gold">0</strong></span>
+          <span>WINS: <strong id="menuWins">0</strong></span>
+          <span>BEST ELIMS: <strong id="menuBestElims">0</strong></span>
+        </div>
+
+        <div class="selector-group">
+          <label>GAME MODE</label>
+          <div id="modeButtons" class="pill-row">
+            <button class="pill-btn active" data-mode="elimination">Team Elimination</button>
+            <button class="pill-btn" data-mode="ctf">Capture the Flag</button>
+            <button class="pill-btn" data-mode="turf">Turf Paint</button>
+          </div>
+        </div>
+
+        <div class="selector-group">
+          <label>ARENA</label>
+          <div id="arenaButtons" class="pill-row wrap"></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnStartMatch" class="primary-btn">DEPLOY TO ARENA</button>
+          <button id="btnOpenUpgrades" class="secondary-btn">MARKER UPGRADES</button>
+        </div>
+
+        <div class="controls-hint">
+          <span><strong>Move:</strong> WASD / Arrows</span>
+          <span><strong>Aim &amp; Fire:</strong> Mouse / Space</span>
+          <span><strong>Dash Slide:</strong> Shift</span>
+          <span><strong>Reload:</strong> R</span>
+          <span><strong>Pause:</strong> P / Esc</span>
+          <span><strong>Mute:</strong> M</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upgrades Overlay -->
+    <div id="upgradesOverlay" class="overlay hidden">
+      <div class="panel upgrades-panel">
+        <div class="panel-header">
+          <h2>MARKER UPGRADE BAY</h2>
+          <div class="credits-badge">CREDITS: <strong id="upgradeCredits" class="gold">0</strong></div>
+        </div>
+        <div id="upgradeList" class="upgrade-grid"></div>
+        <div class="menu-actions">
+          <button id="btnCloseUpgrades" class="primary-btn">BACK TO LOBBY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="panel compact-panel">
+        <h2>MATCH PAUSED</h2>
+        <div class="menu-actions vertical">
+          <button id="btnResume" class="primary-btn">RESUME MATCH</button>
+          <button id="btnRestart" class="secondary-btn">RESTART ARENA</button>
+          <button id="btnQuitMenu" class="secondary-btn">RETURN TO LOBBY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Match End Overlay -->
+    <div id="endOverlay" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div id="endBanner" class="end-banner">VICTORY</div>
+        <p id="endSummary" class="subtitle"></p>
+        <div id="endStats" class="end-stats"></div>
+        <div class="menu-actions">
+          <button id="btnPlayAgain" class="primary-btn">PLAY AGAIN</button>
+          <button id="btnEndUpgrades" class="secondary-btn">UPGRADES</button>
+          <button id="btnEndLobby" class="secondary-btn">LOBBY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

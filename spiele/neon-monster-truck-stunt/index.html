@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Monster Truck Stunt | Calypso Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309041c'/%3E%3Ccircle cx='20' cy='44' r='11' fill='%230a0818' stroke='%2300f5ff' stroke-width='4'/%3E%3Ccircle cx='44' cy='44' r='11' fill='%230a0818' stroke='%2300f5ff' stroke-width='4'/%3E%3Cpath d='M10 32 L18 18 L42 18 L54 28 L54 36 L10 36 Z' fill='%23ff2aa8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-group">
+          <div class="hud-pill"><span class="lbl">SCORE</span><span id="hudScore" class="val cyan">0</span></div>
+          <div class="hud-pill"><span class="lbl">COMBO</span><span id="hudCombo" class="val magenta">x1</span></div>
+          <div class="hud-pill"><span class="lbl">DIST</span><span id="hudDist" class="val">0m</span></div>
+          <div class="hud-pill"><span class="lbl">TIME</span><span id="hudTime" class="val">00.0s</span></div>
+        </div>
+        <div class="hud-group right">
+          <div class="hud-pill mode-pill"><span id="hudModeLabel">COURSE 1</span></div>
+          <button id="btnMute" class="icon-btn" title="Mute (M)">SFX</button>
+          <button id="btnRestartHud" class="icon-btn" title="Restart (R)">R</button>
+          <button id="btnPause" class="icon-btn" title="Pause (P)">II</button>
+        </div>
+      </div>
+
+      <div class="hud-bars">
+        <div class="bar-wrap">
+          <span class="bar-lbl">NITRO</span>
+          <div class="bar-track"><div id="nitroFill" class="bar-fill nitro"></div></div>
+        </div>
+        <div class="bar-wrap" id="progressWrap">
+          <span class="bar-lbl">GOAL</span>
+          <div class="bar-track"><div id="progressFill" class="bar-fill goal"></div></div>
+        </div>
+      </div>
+
+      <div id="stuntBanner" class="stunt-banner"></div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touchControls">
+        <div class="touch-left">
+          <button class="touch-btn" id="touchLeft">BRAKE / FLIP L</button>
+          <button class="touch-btn" id="touchRight">GAS / FLIP R</button>
+        </div>
+        <div class="touch-right">
+          <button class="touch-btn nitro-btn" id="touchNitro">NITRO</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu Overlay -->
+    <div id="menuOverlay" class="overlay">
+      <div class="panel menu-panel">
+        <div class="brand-tag">CALYPSO ARCADE</div>
+        <h1 class="game-title">NEON MONSTER<br/><span>TRUCK STUNT</span></h1>
+        <p class="subtitle">Spring-damper 2D physics, mega ramps, glowing loop-the-loops &amp; cyber-car crushes.</p>
+
+        <div class="menu-stats">
+          <div class="stat-box"><span class="lbl">STARS</span><span id="menuStars" class="val gold">0 / 60</span></div>
+          <div class="stat-box"><span class="lbl">CREDITS</span><span id="menuCredits" class="val cyan">0</span></div>
+          <div class="stat-box"><span class="lbl">ENDLESS BEST</span><span id="menuEndless" class="val magenta">0m</span></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnPlayQuick" class="btn primary lg">QUICK STUNT RUN</button>
+          <div class="btn-row">
+            <button id="btnCourses" class="btn secondary">20 STUNT COURSES</button>
+            <button id="btnEndless" class="btn secondary">ENDLESS HILL CLIMB</button>
+          </div>
+          <div class="btn-row">
+            <button id="btnDaily" class="btn accent">DAILY SEED <span id="dailyDateTag"></span></button>
+            <button id="btnGarage" class="btn secondary">TRUCK GARAGE (6)</button>
+          </div>
+        </div>
+
+        <div class="controls-hint">
+          <span><b>D / Right</b> Gas &amp; Frontflip</span>
+          <span><b>A / Left</b> Brake &amp; Backflip</span>
+          <span><b>Space / Shift</b> Nitro</span>
+          <span><b>R</b> Restart</span>
+          <span><b>M</b> Mute</span>
+          <span><b>P</b> Pause</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses Overlay -->
+    <div id="coursesOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>20 NEON STUNT COURSES</h2>
+          <button class="btn ghost sm" id="btnCloseCourses">BACK</button>
+        </div>
+        <div id="courseGrid" class="course-grid"></div>
+      </div>
+    </div>
+
+    <!-- Garage Overlay -->
+    <div id="garageOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>MONSTER TRUCK GARAGE</h2>
+          <div class="garage-meta">
+            <span class="val cyan" id="garageCredits">0 CR</span>
+            <button class="btn ghost sm" id="btnCloseGarage">BACK</button>
+          </div>
+        </div>
+        <div id="truckGrid" class="truck-grid"></div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="panel modal-panel">
+        <h2>PAUSED</h2>
+        <div class="modal-actions">
+          <button id="btnResume" class="btn primary">RESUME</button>
+          <button id="btnPauseRestart" class="btn secondary">RESTART (R)</button>
+          <button id="btnPauseMenu" class="btn ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Overlay -->
+    <div id="resultOverlay" class="overlay hidden">
+      <div class="panel modal-panel">
+        <div id="resultTag" class="brand-tag">COURSE COMPLETE</div>
+        <h2 id="resultTitle">FINISH!</h2>
+        <div id="resultStars" class="stars-row"></div>
+        <div class="result-grid">
+          <div class="res-item"><span>SCORE</span><strong id="resScore">0</strong></div>
+          <div class="res-item"><span>TIME</span><strong id="resTime">0.0s</strong></div>
+          <div class="res-item"><span>DISTANCE</span><strong id="resDist">0m</strong></div>
+          <div class="res-item"><span>FLIPS</span><strong id="resFlips">0</strong></div>
+          <div class="res-item"><span>CARS CRUSHED</span><strong id="resCrushed">0</strong></div>
+          <div class="res-item"><span>CREDITS EARNED</span><strong id="resCredits" class="cyan">+0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btnNextCourse" class="btn primary">NEXT COURSE</button>
+          <button id="btnResultRestart" class="btn secondary">RETRY</button>
+          <button id="btnResultMenu" class="btn ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="courses.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

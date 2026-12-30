@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Neon Rhythm Drums | Calypso Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060a18'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top Gameplay HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="label">SCORE</span>
+          <span id="hudScore" class="val cyan">0</span>
+        </div>
+        <div class="hud-pill">
+          <span class="label">COMBO</span>
+          <span id="hudCombo" class="val magenta">0</span>
+        </div>
+        <div class="hud-pill">
+          <span class="label">MULTIPLIER</span>
+          <span id="hudMult" class="val gold">1x</span>
+        </div>
+        <div class="hud-pill">
+          <span class="label">ACCURACY</span>
+          <span id="hudAcc" class="val">100.0%</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="track-info">
+          <span id="hudTrackTitle" class="track-name">ROOFTOP BREAKBEAT</span>
+          <span id="hudTrackMeta" class="track-meta">132 BPM &middot; NORMAL</span>
+        </div>
+        <div class="progress-wrap">
+          <div id="hudProgress" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-group right">
+        <div id="feverBadge" class="fever-badge">FEVER 4X</div>
+        <button id="btnMute" class="icon-btn" title="Mute (M)">SFX ON</button>
+        <button id="btnPause" class="icon-btn" title="Pause (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <!-- Interactive Touch / Click Drum Pads (always usable on desktop & mobile) -->
+    <div id="drumPads" class="drum-pads hidden">
+      <button class="pad-btn lane-0" data-lane="0"><span class="pad-key">D</span><span class="pad-sub">KICK</span></button>
+      <button class="pad-btn lane-1" data-lane="1"><span class="pad-key">F</span><span class="pad-sub">SNARE</span></button>
+      <button class="pad-btn lane-2" data-lane="2"><span class="pad-key">J</span><span class="pad-sub">TOM</span></button>
+      <button class="pad-btn lane-3" data-lane="3"><span class="pad-key">K</span><span class="pad-sub">CRASH</span></button>
+    </div>
+
+    <!-- Title & Song Select Overlay -->
+    <section id="titleScreen" class="overlay">
+      <div class="panel hero-panel">
+        <div class="header-row">
+          <div>
+            <div class="brand-tag">CALYPSO ARCADE ORIGINAL</div>
+            <h1 class="game-title">NEON RHYTHM DRUMS</h1>
+          </div>
+          <div class="diff-selector" role="group" aria-label="Difficulty">
+            <button class="diff-btn" data-diff="easy">EASY</button>
+            <button class="diff-btn active" data-diff="normal">NORMAL</button>
+            <button class="diff-btn" data-diff="expert">EXPERT</button>
+          </div>
+        </div>
+
+        <p class="subtitle">Strike the 4 glowing neon drum lanes in sync with 8 original CC0 synth tracks. Build combos to ignite <strong>FEVER 4x</strong> and earn <strong>S / A / B / C</strong> ranks on every song.</p>
+
+        <div id="songGrid" class="song-grid"></div>
+
+        <div class="controls-bar">
+          <span><kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> or Click/Tap Pads</span>
+          <span><kbd>P</kbd> / <kbd>Esc</kbd> Pause</span>
+          <span><kbd>M</kbd> Mute Audio</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnPlaySelected" class="btn primary">PLAY SELECTED TRACK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pauseScreen" class="overlay hidden">
+      <div class="panel small-panel">
+        <h2>BEAT PAUSED</h2>
+        <p class="subtitle">Catch your breath before dropping back into the groove.</p>
+        <div class="btn-row">
+          <button id="btnResume" class="btn primary">RESUME</button>
+          <button id="btnRestart" class="btn secondary">RESTART TRACK</button>
+          <button id="btnExitSongs" class="btn secondary">SONG SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Overlay -->
+    <section id="resultScreen" class="overlay hidden">
+      <div class="panel small-panel">
+        <div class="brand-tag">TRACK COMPLETE</div>
+        <h2 id="resTrackName">ROOFTOP BREAKBEAT</h2>
+        <div id="resRank" class="big-rank rank-S">S</div>
+        <div class="result-grid">
+          <div><span>SCORE</span><strong id="resScore">0</strong></div>
+          <div><span>ACCURACY</span><strong id="resAcc">100%</strong></div>
+          <div><span>MAX COMBO</span><strong id="resCombo">0</strong></div>
+          <div><span>PERFECT</span><strong id="resPerf" class="cyan">0</strong></div>
+          <div><span>GREAT</span><strong id="resGreat" class="emerald">0</strong></div>
+          <div><span>GOOD / MISS</span><strong id="resGoodMiss">0 / 0</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="btnPlayAgain" class="btn primary">PLAY AGAIN</button>
+          <button id="btnBackSongs" class="btn secondary">SONG SELECT</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

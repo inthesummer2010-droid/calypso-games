@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calypso Arcade</title>
+  <link rel="icon" href="/arcade-logo.png">
+  <link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-nav="home">
+      <img src="/arcade-logo.png" alt="">
+      Calypso Arcade
+    </a>
+    <label class="search">
+      <span class="sr">Search games</span>
+      <input id="search" type="search" placeholder="Search games" autocomplete="off">
+    </label>
+    <div class="nav-actions">
+      <button class="chip" data-nav="home" type="button">Home</button>
+      <button class="chip" data-nav="rankings" type="button">Rankings</button>
+      <a class="chip" href="/online">Online</a>
+      <a class="chip" href="/hub">Classic Hub</a>
+      <button class="chip" id="hubSound" type="button" aria-pressed="false" title="Hub music">Music</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="homeView">
+      <div class="hero">
+        <h1>Play instantly</h1>
+        <p>Jump into a recommended game, vote with a like or dislike, and keep going without a cluttered menu.</p>
+      </div>
+      <section class="section">
+        <h2>Recommended For You</h2>
+        <div id="forYou" class="row"></div>
+      </section>
+      <section class="section">
+        <h2>Top Rated &amp; Trending</h2>
+        <div id="trending" class="rank-strip"></div>
+      </section>
+      <section class="section" id="recentSection">
+        <h2>Recently Played</h2>
+        <div id="recent" class="row"></div>
+      </section>
+      <section class="section">
+        <h2>Discover</h2>
+        <div id="genres" class="pills"></div>
+        <div id="discover" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="playView" class="hidden">
+      <div class="play-shell">
+        <div id="leftTiles" class="side-col" aria-label="Recommended games"></div>
+        <div>
+          <div class="stage" id="stage">
+            <iframe id="gameFrame" title="Game player" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+          </div>
+          <div class="actionbar">
+            <img class="play-icon" id="playIcon" alt="">
+            <div>
+              <h1 id="playTitle">Game</h1>
+              <div class="muted" id="playMeta"></div>
+            </div>
+            <div class="vote">
+              <button class="chip like" id="likeBtn" type="button">Like <span id="likeCount">0</span></button>
+              <button class="chip dislike" id="dislikeBtn" type="button">Dislike <span id="dislikeCount">0</span></button>
+            </div>
+            <button class="chip" id="muteBtn" type="button">Sound</button>
+            <button class="chip" id="fullBtn" type="button">Fullscreen</button>
+            <button class="chip" id="backBtn" type="button">Back to Home</button>
+          </div>
+        </div>
+        <div id="rightTiles" class="side-col" aria-label="More recommended games"></div>
+      </div>
+      <section class="section bottom-recs">
+        <h2>Next Up For You</h2>
+        <div id="bottomTiles" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="rankView" class="hidden">
+      <h1>Portal Rankings</h1>
+      <section class="section">
+        <h2>Top Rated Games</h2>
+        <p class="muted">Ranked by Wilson score of likes and dislikes.</p>
+        <div id="topRated"></div>
+      </section>
+      <section class="section">
+        <h2>Most Played Games</h2>
+        <div id="mostPlayed"></div>
+      </section>
+      <section class="section">
+        <h2>High-Score Leaderboards</h2>
+        <div id="highScores"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/nutzungsbedingungen">Nutzungsbedingungen</a>
+      <a href="/kontakt">Kontakt</a>
+      <a href="/audio/CREDITS.txt">Audio credits</a>
+    </nav>
+    <div>Calypso Arcade · Instant browser games</div>
+  </footer>
+
+  <script src="/portal-catalog.js"></script>
+  <script src="/portal-recommend.js"></script>
+  <script src="/portal/portal.js"></script>
+</body>
+</html>

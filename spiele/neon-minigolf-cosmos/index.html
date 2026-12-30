@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Mini-Golf Cosmos | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="top-hud">
+      <div class="hud-group">
+        <div class="hud-pill"><span class="lbl">HOLE</span><span id="hud-hole" class="val">1 / 18</span></div>
+        <div class="hud-pill"><span class="lbl">PAR</span><span id="hud-par" class="val">2</span></div>
+        <div class="hud-pill"><span class="lbl">STROKES</span><span id="hud-strokes" class="val">0</span></div>
+        <div class="hud-pill"><span class="lbl">TOTAL</span><span id="hud-score" class="val">E (0)</span></div>
+      </div>
+      <div class="hud-center">
+        <span id="hud-hole-name">NEBULA TEE-OFF</span>
+        <span id="hud-turn-badge" class="turn-badge hidden">P1 TURN</span>
+      </div>
+      <div class="hud-group right">
+        <div class="hud-pill stars"><span class="lbl">STARS</span><span id="hud-stars" class="val">0</span></div>
+        <button id="btn-scorecard" class="icon-btn" title="Scorecard">CARD</button>
+        <button id="btn-mute" class="icon-btn" title="Mute (M)">SFX ON</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1120" height="620"></canvas>
+
+      <!-- Title / Menu Overlay -->
+      <div id="menu-overlay" class="overlay">
+        <div class="panel menu-panel">
+          <div class="brand-tag">CALYPSO ARCADE</div>
+          <h1 class="neon-title">NEON MINI-GOLF<br /><span>COSMOS</span></h1>
+          <p class="subtitle">18 handcrafted sci-fi holes with laser gates, gravity wells, wormholes, boost pads, and cosmic physics.</p>
+
+          <div class="mode-row">
+            <button id="btn-solo" class="primary-btn">SOLO 18-HOLE TOUR</button>
+            <button id="btn-2p" class="secondary-btn">2P PASS-AND-PLAY</button>
+          </div>
+
+          <div class="menu-subrow">
+            <button id="btn-open-balls" class="ghost-btn">NEON BALLS (<span id="menu-balls-count">1/6</span>)</button>
+            <button id="btn-open-holes" class="ghost-btn">HOLE SELECT</button>
+          </div>
+
+          <div class="best-strip">
+            <span>BEST TOUR: <strong id="menu-best-tour">--</strong></span>
+            <span>HOLES-IN-ONE: <strong id="menu-hio-count">0</strong></span>
+            <span>COSMIC STARS: <strong id="menu-stars-count">0</strong></span>
+          </div>
+
+          <div class="controls-hint">
+            <span><strong>Mouse / Touch:</strong> Drag &amp; release to putt</span>
+            <span><strong>Keyboard:</strong> A/D aim &bull; Space hold/tap to shoot &bull; P pause &bull; M mute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ball Hangar Modal -->
+      <div id="balls-overlay" class="overlay hidden">
+        <div class="panel modal-panel">
+          <div class="modal-head">
+            <h2>NEON BALL GARAGE</h2>
+            <span class="star-counter">STARS: <strong id="garage-stars">0</strong></span>
+          </div>
+          <div id="balls-grid" class="balls-grid"></div>
+          <div class="modal-actions">
+            <button id="btn-close-balls" class="primary-btn">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hole Select Modal -->
+      <div id="holes-overlay" class="overlay hidden">
+        <div class="panel modal-panel">
+          <div class="modal-head">
+            <h2>SELECT COSMIC HOLE</h2>
+            <span class="star-counter">18 HANDCRAFTED COURSES</span>
+          </div>
+          <div id="holes-grid" class="holes-grid"></div>
+          <div class="modal-actions">
+            <button id="btn-close-holes" class="primary-btn">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hole Complete Banner -->
+      <div id="hole-complete-overlay" class="overlay hidden">
+        <div class="panel result-panel">
+          <div id="hc-badge" class="celebration-badge">BIRDIE!</div>
+          <h2 id="hc-title">HOLE 1 COMPLETE</h2>
+          <p id="hc-details" class="result-details">Strokes: 1 | Par: 2 | +3 Stars</p>
+          <div id="hc-2p-summary" class="two-p-summary hidden"></div>
+          <div class="modal-actions">
+            <button id="btn-replay-hole" class="ghost-btn">REPLAY</button>
+            <button id="btn-next-hole" class="primary-btn">NEXT HOLE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour Complete Overlay -->
+      <div id="tour-complete-overlay" class="overlay hidden">
+        <div class="panel result-panel">
+          <div class="celebration-badge">TOUR COMPLETE!</div>
+          <h2 id="tc-headline">COSMIC CHAMPION</h2>
+          <p id="tc-details" class="result-details"></p>
+          <div id="tc-scorecard" class="scorecard-mini"></div>
+          <div class="modal-actions">
+            <button id="btn-tc-menu" class="ghost-btn">MAIN MENU</button>
+            <button id="btn-tc-again" class="primary-btn">PLAY AGAIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scorecard Modal -->
+      <div id="scorecard-overlay" class="overlay hidden">
+        <div class="panel modal-panel">
+          <div class="modal-head">
+            <h2>GALACTIC SCORECARD</h2>
+            <button id="btn-close-scorecard" class="ghost-btn small">CLOSE</button>
+          </div>
+          <div id="scorecard-table" class="scorecard-table"></div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel pause-panel">
+          <h2>PAUSED</h2>
+          <div class="pause-actions">
+            <button id="btn-resume" class="primary-btn">RESUME</button>
+            <button id="btn-reset-hole" class="secondary-btn">RESTART HOLE</button>
+            <button id="btn-pause-balls" class="ghost-btn">CHANGE BALL</button>
+            <button id="btn-quit-menu" class="ghost-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <!-- Touch / Quick Controls Bar -->
+    <footer id="touch-bar">
+      <div class="touch-left">
+        <button id="touch-aim-left" class="touch-btn" aria-label="Aim Left">&larr; AIM</button>
+        <button id="touch-aim-right" class="touch-btn" aria-label="Aim Right">AIM &rarr;</button>
+      </div>
+      <div class="power-bar-wrap">
+        <span class="power-lbl">POWER</span>
+        <div class="power-track"><div id="power-fill" class="power-fill" style="width: 55%"></div></div>
+        <span id="power-pct" class="power-pct">55%</span>
+      </div>
+      <div class="touch-right">
+        <button id="touch-power-down" class="touch-btn small-btn" aria-label="Less Power">&minus;</button>
+        <button id="touch-power-up" class="touch-btn small-btn" aria-label="More Power">+</button>
+        <button id="touch-shoot" class="touch-btn shoot-btn">PUTT!</button>
+      </div>
+    </footer>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

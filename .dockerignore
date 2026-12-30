@@ -38,3 +38,14 @@
 
 !spiele
 !spiele/**
+
+!portal
+!portal/**
+
+!audio
+!audio/**
+
+!portal-catalog.js
+!portal-recommend.js
+!portal-store.cjs
+!portal-api.cjs

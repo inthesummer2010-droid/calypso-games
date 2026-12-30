@@ -1,0 +1,11 @@
+{
+  "name": "Neon Galaxy Pinball",
+  "short_name": "Galaxy Pinball",
+  "description": "Multi-ball cosmic neon pinball table with realistic 2D flipper, bumper, slingshot, spinner, warp-ramp, and black-hole multiball physics plus 3 Galaxy Themes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040510",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}

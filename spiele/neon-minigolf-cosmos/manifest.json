@@ -1,0 +1,11 @@
+{
+  "name": "Neon Mini-Golf Cosmos",
+  "short_name": "Mini-Golf Cosmos",
+  "description": "Top-down glowing cosmic mini-golf with 18 handcrafted sci-fi holes, laser gates, gravity wells, wormhole portals, boost pads, 2P Pass-and-Play, and 6 unlockable Neon Balls.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040614",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}

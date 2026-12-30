@@ -1,0 +1,11 @@
+{
+  "name": "Neon Paintball Arena",
+  "short_name": "Paintball Arena",
+  "description": "Fast 4v4 top-down neon paintball arena with persistent glowing paint splatters, inflatable cover bunkers, 3 game modes, 5 arenas, and 4 marker upgrades.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050712",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}

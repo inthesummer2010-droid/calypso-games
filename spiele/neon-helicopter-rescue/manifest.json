@@ -1,0 +1,11 @@
+{
+  "name": "Neon Helicopter Rescue",
+  "short_name": "Heli Rescue",
+  "description": "Side-scrolling neon cyber-city rescue helicopter action game. Airlift stranded survivors from burning skyscrapers, dodge storm lightning and rogue drones, fire defensive pulse flares, and upgrade your chopper across 12 missions plus Endless Storm.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050716",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}
