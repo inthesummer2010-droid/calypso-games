@@ -54,20 +54,28 @@
       </section>
       <section class="section">
         <h2>Recommended For You</h2>
-        <div id="forYou" class="row"></div>
+        <div id="forYou" class="bento"></div>
       </section>
       <section class="section">
         <h2>Top Rated &amp; Trending</h2>
-        <div id="trending" class="rank-strip"></div>
+        <div id="trending" class="bento bento-trend"></div>
+      </section>
+      <section class="section">
+        <h2>Multiplayer &amp; Classics</h2>
+        <div id="classics" class="bento"></div>
       </section>
       <section class="section" id="recentSection">
         <h2>Recently Played</h2>
-        <div id="recent" class="row"></div>
+        <div id="recent" class="shelf"></div>
+      </section>
+      <section class="section">
+        <h2>Genre Discovery</h2>
+        <div id="genres" class="pills"></div>
+        <div id="genreShelves"></div>
       </section>
       <section class="section">
         <h2>Discover</h2>
-        <div id="genres" class="pills"></div>
-        <div id="discover" class="grid"></div>
+        <div id="discover" class="bento"></div>
       </section>
     </section>
 
@@ -76,7 +84,8 @@
         <div id="leftTiles" class="side-col" aria-label="Recommended games"></div>
         <div>
           <div class="stage" id="stage">
-            <iframe id="gameFrame" title="Game player" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+            <iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+            <button class="exit-full" id="exitFullBtn" type="button" hidden>Exit Fullscreen</button>
           </div>
           <div class="actionbar">
             <img class="play-icon" id="playIcon" alt="">
@@ -90,6 +99,7 @@
             </div>
             <button class="chip" id="muteBtn" type="button">Sound</button>
             <button class="chip" id="fullBtn" type="button">Fullscreen</button>
+            <button class="chip" id="theaterBtn" type="button">Theater</button>
             <button class="chip" id="onlineGameBtn" type="button" hidden>Play Online</button>
             <button class="chip" id="backBtn" type="button">Home</button>
           </div>
@@ -98,7 +108,7 @@
       </div>
       <section class="section bottom-recs">
         <h2>Next Up For You</h2>
-        <div id="bottomTiles" class="grid"></div>
+        <div id="bottomTiles" class="bento"></div>
       </section>
     </section>
 
@@ -126,7 +136,7 @@
       <div class="feature-row" id="lobbyExtras" hidden>
         <button class="feature-card" id="schrottOnlineBtn" type="button"><strong>Schrottflitzer Online</strong><span>Create or join a Schrottflitzer room on this Calypso server.</span></button>
       </div>
-      <iframe class="feature-frame" id="featureFrame" title="Calypso feature"></iframe>
+      <iframe class="feature-frame" id="featureFrame" title="Calypso feature" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
     </section>
   </main>
 

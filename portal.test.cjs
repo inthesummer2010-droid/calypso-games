@@ -32,6 +32,15 @@ test('portal pages, html5 games, votes, rankings and legal routes respond cleanl
     }
     const home=await (await get('/')).text();
     assert.match(home,/Recommended For You/);
+    assert.match(home,/Multiplayer &amp; Classics/);
+    assert.match(home,/Genre Discovery/);
+    assert.match(home,/allowfullscreen/);
+    const royal=await get('/portal/covers/royal.png');
+    const salvage=await get('/portal/covers/salvage.png');
+    assert.equal(royal.status,200);
+    assert.equal(salvage.status,200);
+    assert.ok(Number(royal.headers.get('content-length')||0)>20000);
+    assert.ok(Number(salvage.headers.get('content-length')||0)>20000);
     assert.match(home,/Like/);
     assert.match(home,/Light mode/);
     assert.match(home,/data-theme="dark"/);

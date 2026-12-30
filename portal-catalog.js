@@ -10,7 +10,7 @@
     {id:'breaker',title:'Neon Breaker',genre:'Arcade',tags:['arcade','physics','classic'],cover:'/portal/covers/breaker.webp',playUrl:'/spiele/breaker',kind:'hub',blurb:'Bounce the ball and smash every brick.'},
     {id:'rally',title:'Neon Rally',genre:'Sports',tags:['sports','arcade','multiplayer'],cover:'/portal/covers/rally.webp',playUrl:'/spiele/rally',kind:'hub',blurb:'Fast paddle rallies to seven points.'},
     {id:'orbit',title:'Orbit Dash',genre:'Arcade',tags:['arcade','space','reflex'],cover:'/portal/covers/orbit.webp',playUrl:'/spiele/orbit',kind:'hub',blurb:'Dash through space, grab stars, dodge rocks.'},
-    {id:'salvage',title:'Neon Salvage',genre:'Shooter',tags:['shooter','space','coop'],cover:'/portal/covers/salvage.svg',playUrl:'/spiele/salvage',kind:'hub',blurb:'Break asteroids and survive the void.'},
+    {id:'salvage',title:'Neon Salvage',genre:'Shooter',tags:['shooter','space','coop'],cover:'/portal/covers/salvage.png',playUrl:'/spiele/salvage',kind:'hub',blurb:'Break asteroids and survive the void.'},
     {id:'prism',title:'Prism Merge',genre:'Puzzle',tags:['puzzle','merge','brain'],cover:'/portal/covers/prism.webp',playUrl:'/spiele/prism',kind:'hub',blurb:'Slide matching numbers into bigger prisms.'},
     {id:'cloud',title:'Cloud Hop',genre:'Platform',tags:['platform','arcade','jump'],cover:'/portal/covers/cloud.webp',playUrl:'/spiele/cloud',kind:'hub',blurb:'Hop cloud to cloud without falling.'},
     {id:'tower',title:'Tower Bastion',genre:'Strategy',tags:['strategy','tower-defense','tactics'],cover:'/portal/covers/tower.webp',playUrl:'/spiele/tower',kind:'hub',blurb:'Place towers and hold the path.'},

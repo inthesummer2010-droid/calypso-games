@@ -87,7 +87,7 @@ a { color: inherit; }
 .chip[aria-pressed="true"], .chip.active, .pill.active {
   background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
 }
-.page { padding: 20px 18px 28px; max-width: 1440px; margin: 0 auto; }
+.page { padding: 20px 18px 28px; max-width: 1680px; margin: 0 auto; }
 .hero, .section { margin-bottom: 24px; }
 .section h2, .hero h1, .rankView h1, #rankView h1, #featureView h1 { margin: 0 0 12px; letter-spacing: -0.03em; }
 .hero p { margin: 0 0 14px; color: var(--muted); max-width: 62ch; }
@@ -100,10 +100,20 @@ a { color: inherit; }
 }
 .feature-card strong { display: block; margin-bottom: 6px; }
 .feature-card span { color: var(--muted); font-size: 13px; line-height: 1.4; }
-.row, .grid, .rank-strip { display: grid; gap: 12px; }
+.row, .grid, .rank-strip, .shelf, .bento { display: grid; gap: 12px; }
 .row { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
 .grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
 .rank-strip { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.shelf { grid-auto-flow: column; grid-auto-columns: minmax(148px, 168px); overflow-x: auto; padding-bottom: 6px; }
+.bento { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 148px; grid-auto-flow: dense; }
+.tile.hero { grid-column: span 2; grid-row: span 2; }
+.tile.wide { grid-column: span 2; grid-row: span 1; }
+.tile.std { grid-column: span 1; grid-row: span 1; }
+.bento .tile { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.bento .tile img { flex: 1 1 auto; width: 100%; height: auto; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center; }
+.bento .tile span { flex: 0 0 auto; }
+.genre-shelves { display: grid; gap: 18px; }
+.genre-shelf h3 { margin: 0 0 8px; font-size: 16px; color: var(--muted); }
 .tile, .rank-card, .side-tile, .feature-card {
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
@@ -127,8 +137,8 @@ a { color: inherit; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .play-shell {
   display: grid;
-  grid-template-columns: var(--tile) minmax(0, 1fr) var(--tile);
-  gap: 12px;
+  grid-template-columns: 108px minmax(0, 1fr) 108px;
+  gap: 14px;
   align-items: start;
 }
 .side-col { display: grid; gap: 10px; }
@@ -138,13 +148,27 @@ a { color: inherit; }
 }
 .side-tile span { display: none; }
 .stage {
+  position: relative;
   background: #071018; border-radius: 20px; overflow: hidden; box-shadow: var(--glow);
-  min-height: 280px; border: 1px solid var(--line);
+  min-height: 420px; border: 1px solid var(--line);
 }
 .stage iframe, .feature-frame {
   width: 100%; border: 0; display: block; background: #071018;
 }
-.stage iframe { aspect-ratio: 16/9; }
+.stage iframe { aspect-ratio: 16/9; min-height: min(72vh, 820px); height: min(72vh, 820px); }
+.exit-full {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px;
+  background: rgba(12, 20, 33, 0.88); color: #eef5fb; font-weight: 800; cursor: pointer;
+}
+body.theater, body.is-fullscreen { overflow: hidden; }
+body.theater .stage, .stage:fullscreen, .stage:-webkit-full-screen {
+  position: fixed; inset: 0; z-index: 90; width: 100vw; height: 100vh;
+  min-height: 100vh; border-radius: 0; border: 0;
+}
+body.theater .stage iframe, .stage:fullscreen iframe, .stage:-webkit-full-screen iframe {
+  width: 100%; height: 100%; min-height: 100%; aspect-ratio: auto;
+}
 .feature-frame { min-height: 72vh; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
 .actionbar {
   margin-top: 12px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow);
@@ -185,6 +209,13 @@ a { color: inherit; }
   .side-col { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
   .topbar { flex-wrap: wrap; }
   .search { order: 3; max-width: none; width: 100%; }
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 132px; }
+  .stage iframe { min-height: 52vh; height: 52vh; }
+}
+@media (max-width: 640px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 140px; }
+  .tile.hero, .tile.wide { grid-column: span 2; }
+  .tile.hero { grid-row: span 2; }
 }
 @media (max-width: 640px) {
   .page { padding: 12px; }

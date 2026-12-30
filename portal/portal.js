@@ -80,12 +80,12 @@
     return rec.rank(state.catalog,{profile:mergedProfile(),stats:state.stats,current,seed:Date.now()/864e5|0});
   }
 
-  function tile(game,compact){
+  function tile(game,compact,size){
     const a=document.createElement('a');
     a.href='/play/'+game.id;
-    a.className=compact?'side-tile':'tile';
+    a.className=compact?'side-tile':'tile'+(size?' '+size:'');
     a.dataset.game=game.id;
-    a.innerHTML='<img src="'+game.cover+'" alt=""><span>'+game.title+'</span>';
+    a.innerHTML='<img src="'+game.cover+'" alt="'+game.title+'"><span>'+game.title+'</span>';
     a.addEventListener('mouseenter',()=>sfx('ui_hover'));
     a.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -94,6 +94,11 @@
       openGame(game.id);
     });
     return a;
+  }
+  function tileSize(index){
+    if(index===0)return 'hero';
+    if(index===1||index===2||index===5)return 'wide';
+    return 'std';
   }
 
   function renderHome(){
@@ -104,37 +109,52 @@
       return genreOk&&(!q||text.includes(q));
     });
     const recs=ranked().map(row=>row.game).filter(game=>filtered.includes(game));
-    fill($('forYou'),(recs.length?recs:filtered).slice(0,8),false);
-    const trending=[...state.catalog].sort((a,b)=>(statsOf(b.id).wilson-statsOf(a.id).wilson)||(statsOf(b.id).plays-statsOf(a.id).plays)).slice(0,6);
-    $('trending').replaceChildren(...trending.map(game=>{
-      const card=document.createElement('a');
-      card.className='rank-card';card.href='/play/'+game.id;
-      const s=statsOf(game.id);
-      card.innerHTML='<img src="'+game.cover+'" alt=""><div><strong>'+game.title+'</strong><small>'+Math.round(s.wilson*100)+'% liked · '+s.plays+' plays</small></div>';
-      card.addEventListener('click',e=>{e.preventDefault();openGame(game.id);});
-      return card;
-    }));
+    fillBento($('forYou'),(recs.length?recs:filtered).slice(0,14));
+    const trending=[...filtered].sort((a,b)=>(statsOf(b.id).wilson-statsOf(a.id).wilson)||(statsOf(b.id).plays-statsOf(a.id).plays)).slice(0,10);
+    fillBento($('trending'),trending);
+    const classics=filtered.filter(game=>game.kind==='hub'||game.tags.includes('multiplayer'));
+    fillBento($('classics'),classics);
     const recent=mergedProfile().recent.map(gameById).filter(Boolean);
     $('recentSection').classList.toggle('hidden',recent.length===0);
-    fill($('recent'),recent.slice(0,8),false);
+    fill($('recent'),recent.slice(0,10),false);
     $('genres').replaceChildren(...['All',...catalogApi.genres].map(name=>{
       const b=document.createElement('button');
       b.type='button';b.className='pill'+(state.genre===name?' active':'');b.textContent=name;
       b.addEventListener('click',()=>{state.genre=name;sfx('ui_click');renderHome();});
       return b;
     }));
-    fill($('discover'),filtered,false);
+    const shelves=document.createElement('div');
+    shelves.className='genre-shelves';
+    const genreNames=state.genre==='All'?catalogApi.genres:[state.genre];
+    for(const genre of genreNames){
+      const games=filtered.filter(game=>game.genre===genre);
+      if(!games.length)continue;
+      const block=document.createElement('section');
+      block.className='genre-shelf';
+      const title=document.createElement('h3');
+      title.textContent=genre;
+      const row=document.createElement('div');
+      row.className='shelf';
+      fill(row,games,false);
+      block.append(title,row);
+      shelves.append(block);
+    }
+    $('genreShelves').replaceChildren(shelves);
+    fillBento($('discover'),filtered);
   }
 
   function fill(node,games,compact){
     node.replaceChildren(...games.map(game=>tile(game,compact)));
+  }
+  function fillBento(node,games){
+    node.replaceChildren(...games.map((game,index)=>tile(game,false,tileSize(index))));
   }
 
   function renderPlay(game){
     const recs=ranked(game.id).map(row=>row.game);
     fill($('leftTiles'),recs.slice(0,6),true);
     fill($('rightTiles'),recs.slice(6,12),true);
-    fill($('bottomTiles'),recs.slice(0,12),false);
+    fillBento($('bottomTiles'),recs.slice(0,16));
     $('playIcon').src=game.cover;
     $('playTitle').textContent=game.title;
     const s=statsOf(game.id);
@@ -297,6 +317,64 @@
       doc.querySelectorAll('audio,video').forEach(el=>{el.muted=muted;});
     }catch{}
   }
+  function fitFrame(){
+    try{
+      const doc=frame.contentDocument;if(!doc||!doc.head)return;
+      let style=doc.getElementById('calypso-portal-fit');
+      if(!style){
+        style=doc.createElement('style');
+        style.id='calypso-portal-fit';
+        style.textContent='html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important;background:#071018!important}canvas{max-width:100%!important;max-height:100%!important}body>canvas,#gameCanvas,.sf,.royal-hub-view,.schrottflitzer-hub-view{width:100%!important;height:100%!important}';
+        doc.head.appendChild(style);
+      }
+      frame.contentWindow.dispatchEvent(new Event('resize'));
+    }catch{}
+  }
+  function fullscreenElement(){
+    return document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement||null;
+  }
+  function requestFs(el){
+    const req=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+    if(!req)return Promise.reject(new Error('fullscreen_unavailable'));
+    return Promise.resolve(req.call(el));
+  }
+  function exitFs(){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+    if(!exit)return Promise.resolve();
+    return Promise.resolve(exit.call(document));
+  }
+  function setExpanded(on,mode){
+    document.body.classList.toggle('theater',!!on&&mode==='theater');
+    document.body.classList.toggle('is-fullscreen',!!on);
+    $('exitFullBtn').hidden=!on;
+    $('fullBtn').textContent=on&&mode!=='theater'?'Exit Fullscreen':'Fullscreen';
+    $('theaterBtn').textContent=on&&mode==='theater'?'Exit Theater':'Theater';
+    fitFrame();
+  }
+  async function toggleFullscreen(){
+    const stage=$('stage');
+    if(fullscreenElement()||document.body.classList.contains('theater')){
+      document.body.classList.remove('theater');
+      if(fullscreenElement())await exitFs().catch(()=>{});
+      setExpanded(false);
+      return;
+    }
+    try{
+      await requestFs(stage);
+      setExpanded(true,'fullscreen');
+    }catch{
+      setExpanded(true,'theater');
+    }
+  }
+  function toggleTheater(){
+    if(document.body.classList.contains('theater')||fullscreenElement()){
+      document.body.classList.remove('theater');
+      if(fullscreenElement())exitFs().catch(()=>{});
+      setExpanded(false);
+      return;
+    }
+    setExpanded(true,'theater');
+  }
 
   function route(){
     const path=location.pathname.replace(/\/$/,'')||'/';
@@ -337,11 +415,13 @@
       let tries=40;const timer=setInterval(()=>{if(tryOpen()||--tries<=0)clearInterval(timer);},200);
     }
   });
-  $('fullBtn').addEventListener('click',()=>{
-    const stage=$('stage');
-    if(document.fullscreenElement)document.exitFullscreen();
-    else stage.requestFullscreen?.();
-  });
+  $('fullBtn').addEventListener('click',()=>{sfx('ui_click');toggleFullscreen();});
+  $('theaterBtn').addEventListener('click',()=>{sfx('ui_click');toggleTheater();});
+  $('exitFullBtn').addEventListener('click',()=>{sfx('ui_back');toggleFullscreen();});
+  document.addEventListener('fullscreenchange',()=>{if(!fullscreenElement()&&!document.body.classList.contains('theater'))setExpanded(false);else if(fullscreenElement())setExpanded(true,'fullscreen');});
+  document.addEventListener('webkitfullscreenchange',()=>{if(!fullscreenElement()&&!document.body.classList.contains('theater'))setExpanded(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(fullscreenElement()||document.body.classList.contains('theater'))){document.body.classList.remove('theater');if(fullscreenElement())exitFs().catch(()=>{});setExpanded(false);}});
+  window.addEventListener('resize',()=>fitFrame());
   $('muteBtn').addEventListener('click',()=>{
     state.muted=!state.muted;
     $('muteBtn').textContent=state.muted?'Muted':'Sound';
@@ -353,7 +433,7 @@
   $('schrottOnlineBtn').addEventListener('click',()=>{sfx('ui_click');openGame('schrottflitzer');setTimeout(()=>$('onlineGameBtn').click(),800);});
   window.addEventListener('popstate',route);
   window.addEventListener('pagehide',()=>{finishPlay();});
-  frame.addEventListener('load',()=>muteFrame(state.muted));
+  frame.addEventListener('load',()=>{muteFrame(state.muted);fitFrame();});
 
   applyTheme(state.theme);
   api('/api/portal/bootstrap').then(data=>{
