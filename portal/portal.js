@@ -4,6 +4,7 @@
 
   const PROFILE_KEY='calypso_portal_profile_v1';
   const SOUND_KEY='calypso_portal_sound_v1';
+  const THEME_KEY='calypso_portal_theme_v1';
   const catalogApi=window.CalypsoCatalog;
   const rec=window.CalypsoRecommend;
   const state={
@@ -16,12 +17,13 @@
     current:null,
     startedAt:0,
     muted:false,
-    hubMusic:localStorage.getItem(SOUND_KEY)==='1'
+    hubMusic:localStorage.getItem(SOUND_KEY)==='1',
+    theme:document.documentElement.dataset.theme==='light'?'light':'dark'
   };
 
   const $=id=>document.getElementById(id);
-  const homeView=$('homeView'), playView=$('playView'), rankView=$('rankView');
-  const frame=$('gameFrame');
+  const homeView=$('homeView'), playView=$('playView'), rankView=$('rankView'), featureView=$('featureView');
+  const frame=$('gameFrame'), featureFrame=$('featureFrame');
   let hubAudio=null;
 
   function loadProfile(){
@@ -31,6 +33,17 @@
   function saveProfile(){localStorage.setItem(PROFILE_KEY,JSON.stringify(state.profile));}
   function gameById(id){return state.catalog.find(g=>g.id===id)||catalogApi.get(id);}
   function statsOf(id){return state.stats[id]||{plays:0,likes:0,dislikes:0,wilson:0.5};}
+  function hubStats(){
+    try{return JSON.parse(localStorage.getItem('ua_stats')||'{}')||{};}catch{return {};}
+  }
+
+  function applyTheme(theme){
+    state.theme=theme==='light'?'light':'dark';
+    document.documentElement.dataset.theme=state.theme;
+    localStorage.setItem(THEME_KEY,state.theme);
+    $('themeToggle').textContent=state.theme==='dark'?'Light mode':'Dark mode';
+    $('themeToggle').setAttribute('aria-pressed',String(state.theme==='light'));
+  }
 
   function sfx(name){
     if(state.muted)return;
@@ -126,6 +139,7 @@
     $('playTitle').textContent=game.title;
     const s=statsOf(game.id);
     $('playMeta').textContent=game.genre+' · '+game.blurb;
+    $('onlineGameBtn').hidden=game.id!=='schrottflitzer';
     $('likeCount').textContent=s.likes;
     $('dislikeCount').textContent=s.dislikes;
     const vote=mergedProfile().votes[game.id]||null;
@@ -138,6 +152,12 @@
     homeView.classList.toggle('hidden',view!=='home');
     playView.classList.toggle('hidden',view!=='play');
     rankView.classList.toggle('hidden',view!=='rankings');
+    featureView.classList.toggle('hidden',view!=='feature');
+    document.querySelectorAll('[data-nav]').forEach(el=>{
+      const nav=el.dataset.nav;
+      const active=(view==='home'&&nav==='home')||(view==='rankings'&&nav==='rankings')||(view==='feature'&&((nav==='lobby'&&location.pathname.startsWith('/lobby'))||(nav==='profile'&&location.pathname.startsWith('/profile'))||(nav==='achievements'&&location.pathname.startsWith('/achievements'))));
+      if(el.classList.contains('chip'))el.classList.toggle('active',!!active);
+    });
   }
 
   async function openGame(id,push=true){
@@ -147,6 +167,7 @@
     show('play');
     renderPlay(game);
     frame.src=game.playUrl;
+    featureFrame.src='about:blank';
     sfx('start');
     state.profile=rec.recordPlay(state.profile,id,0);
     saveProfile();
@@ -169,7 +190,7 @@
 
   async function goHome(push=true){
     await finishPlay();
-    state.current=null;frame.src='about:blank';
+    state.current=null;frame.src='about:blank';featureFrame.src='about:blank';
     show('home');renderHome();
     document.title='Calypso Arcade';
     if(push)history.pushState({view:'home'},'', '/');
@@ -177,7 +198,7 @@
 
   async function goRankings(push=true){
     await finishPlay();
-    state.current=null;frame.src='about:blank';
+    state.current=null;frame.src='about:blank';featureFrame.src='about:blank';
     show('rankings');
     document.title='Rankings · Calypso Arcade';
     if(push)history.pushState({view:'rankings'},'', '/rankings');
@@ -190,6 +211,62 @@
     }catch{
       $('topRated').innerHTML='<p class="muted">Rankings are temporarily unavailable.</p>';
     }
+  }
+
+  function featureStats(){
+    const stats=hubStats();
+    const rounds=Number(stats.hub_rounds)||0;
+    const weekly=Number(stats.weekly_challenges)||0;
+    const quests=Number(stats.quest_completions)||0;
+    const salvage=Object.values(stats.salvage_challenges?.records||{}).filter(row=>row&&row.completions>0).length;
+    $('featureStats').replaceChildren(...[
+      ['Rounds',rounds],
+      ['Weekly challenges',weekly],
+      ['Arcade quests',quests],
+      ['Salvage missions',salvage]
+    ].map(([label,value])=>{
+      const card=document.createElement('div');
+      card.className='stat-card';
+      card.innerHTML='<small>'+label+'</small><strong>'+value+'</strong>';
+      return card;
+    }));
+  }
+
+  function waitForHub(win,tries=40){
+    return new Promise(resolve=>{
+      const tick=()=>{
+        try{if(win.HubActions){resolve(win.HubActions);return;}}catch{}
+        if(--tries<=0){resolve(null);return;}
+        setTimeout(tick,150);
+      };
+      tick();
+    });
+  }
+
+  async function openFeature(kind,push=true){
+    await finishPlay();
+    state.current=null;frame.src='about:blank';
+    show('feature');
+    featureStats();
+    const copy={
+      profile:{title:'Account & Profile',lead:'Sign in, edit your profile, and manage friends without leaving Calypso Arcade.',src:'/hub',open:actions=>actions.openAccount?.('profile')||actions.info?.('PROFILE')},
+      lobby:{title:'Online Multiplayer',lead:'Create a room, invite friends, or join a public match. Schrottflitzer online uses the same Calypso server.',src:'/online',open:null},
+      achievements:{title:'Achievements, Challenges & Badges',lead:'Weekly challenges, arcade quests, badges, and Neon Salvage missions stay connected to your Calypso progress.',src:'/hub',open:actions=>actions.info?.('ACHIEVEMENTS')}
+    }[kind];
+    if(!copy)return goHome();
+    $('featureTitle').textContent=copy.title;
+    $('featureLead').textContent=copy.lead;
+    document.title=copy.title+' · Calypso Arcade';
+    featureFrame.src=copy.src;
+    $('lobbyExtras').hidden=kind!=='lobby';
+    if(copy.open){
+      featureFrame.onload=async()=>{
+        const actions=await waitForHub(featureFrame.contentWindow);
+        try{copy.open(actions||{});}catch{}
+      };
+    }else featureFrame.onload=null;
+    const path=kind==='lobby'?'/lobby':kind==='profile'?'/profile':'/achievements';
+    if(push)history.pushState({view:'feature',kind},'', path);
   }
 
   function table(headers,rows){
@@ -224,6 +301,9 @@
   function route(){
     const path=location.pathname.replace(/\/$/,'')||'/';
     if(path==='/rankings')return goRankings(false);
+    if(path==='/profile')return openFeature('profile',false);
+    if(path==='/lobby')return openFeature('lobby',false);
+    if(path==='/achievements')return openFeature('achievements',false);
     const play=path.match(/^\/play\/([a-z0-9-]+)$/);
     if(play)return openGame(play[1],false);
     return goHome(false);
@@ -231,14 +311,32 @@
 
   $('search').addEventListener('input',e=>{state.query=e.target.value;if(!homeView.classList.contains('hidden'))renderHome();});
   document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',e=>{
+    if(el.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
     e.preventDefault();
     sfx('ui_click');
-    if(el.dataset.nav==='rankings')goRankings();
+    const nav=el.dataset.nav;
+    if(nav==='rankings')goRankings();
+    else if(nav==='lobby'||nav==='profile'||nav==='achievements')openFeature(nav);
     else goHome();
   }));
   $('likeBtn').addEventListener('click',()=>vote('like'));
   $('dislikeBtn').addEventListener('click',()=>vote('dislike'));
   $('backBtn').addEventListener('click',()=>{sfx('ui_back');goHome();});
+  $('onlineGameBtn').addEventListener('click',()=>{
+    sfx('ui_click');
+    const tryOpen=()=>{
+      try{
+        const doc=frame.contentDocument;
+        const btn=doc&&doc.querySelector('.sf-online-open');
+        if(btn){btn.click();return true;}
+      }catch{}
+      return false;
+    };
+    if(!tryOpen()){
+      frame.src='/spiele/schrottflitzer';
+      let tries=40;const timer=setInterval(()=>{if(tryOpen()||--tries<=0)clearInterval(timer);},200);
+    }
+  });
   $('fullBtn').addEventListener('click',()=>{
     const stage=$('stage');
     if(document.fullscreenElement)document.exitFullscreen();
@@ -251,10 +349,13 @@
     muteFrame(state.muted);
   });
   $('hubSound').addEventListener('click',()=>{sfx('ui_click');setHubMusic(!state.hubMusic);});
+  $('themeToggle').addEventListener('click',()=>{sfx('ui_click');applyTheme(state.theme==='dark'?'light':'dark');});
+  $('schrottOnlineBtn').addEventListener('click',()=>{sfx('ui_click');openGame('schrottflitzer');setTimeout(()=>$('onlineGameBtn').click(),800);});
   window.addEventListener('popstate',route);
   window.addEventListener('pagehide',()=>{finishPlay();});
   frame.addEventListener('load',()=>muteFrame(state.muted));
 
+  applyTheme(state.theme);
   api('/api/portal/bootstrap').then(data=>{
     state.catalog=data.catalog;state.stats=data.stats;state.player=data.player||{votes:{},plays:{}};
     route();

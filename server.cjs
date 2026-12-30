@@ -6,6 +6,7 @@ const {createSocial}=require('./social-server.cjs');
 const {createPortalStore}=require('./portal-store.cjs');
 const {createPortalApi}=require('./portal-api.cjs');
 const PortalCatalog=require('./portal-catalog.js');
+const {createSchrottflitzerRooms}=require('./schrottflitzer-server.cjs');
 const {Model:SalvageModel}=require('./neon-salvage-model.js');
 const SalvageChallenges=require('./neon-salvage-challenges.js');
 const {isIP}=require('node:net');
@@ -482,8 +483,8 @@ function createServer(options={}){
     }
     if(serveHtml5Game(req,res,url))return;
     if(url.pathname==='/health'){sendJson(req,res,200,{ok:true,protocol:1});return;}
-    if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
-    if(url.pathname==='/'||url.pathname==='/index.html'||url.pathname==='/rankings'||/^\/play\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(url.pathname)){
+    if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),schrottflitzerServerUrl:wsUrl().replace(/\/play$/,'/schrottflitzer'),siteUrl:site.href});return;}
+    if(url.pathname==='/'||url.pathname==='/index.html'||url.pathname==='/rankings'||url.pathname==='/profile'||url.pathname==='/lobby'||url.pathname==='/achievements'||/^\/play\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(url.pathname)){
       const file=path.join(__dirname,'portal','index.html');
       if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin',...pageHeaders}}))json(res,503,{error:'Portal is unavailable.'});
       return;
@@ -502,6 +503,7 @@ function createServer(options={}){
     if(!portalStorePromise)portalStorePromise=createPortalStore({connectionString:options.databaseUrl??process.env.DATABASE_URL,db:options.socialDb,file:options.portalStoreFile});
     return portalStorePromise;
   }
+  portalStore().catch(()=>{});
   function portalApi(){
     if(!portalApiPromise)portalApiPromise=portalStore().then(store=>createPortalApi({store,originAllowed,clientAddress,secureCookies:!local}));
     return portalApiPromise;
@@ -549,14 +551,27 @@ function createServer(options={}){
   // Expired connection-address counters must not wait for another request or
   // for a large map. A 60-second window is retained for at most one more heartbeat.
   function clearExpiredRates(){const now=Date.now();for(const map of [addresses,roomAttempts])for(const [ip,entry]of map)if(now>=entry.end)map.delete(ip);}
+  const schrottRooms=createSchrottflitzerRooms();
+  const schrottWss=new WebSocketServer({noServer:true,maxPayload:128*1024,perMessageDeflate:false});
   server.on('upgrade',(req,socket,head)=>{
     let url;try{url=new URL(req.url,'http://internal');}catch{socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');return;}
-    if(url.pathname!=='/play'||!originAllowed(req.headers.origin)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
+    const origin=req.headers.origin;
+    const originOk=!origin||originAllowed(origin);
+    if(!originOk||(url.pathname!=='/play'&&url.pathname!=='/schrottflitzer')){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     const ip=clientAddress(req);
     // handleUpgrade is synchronous here (no asynchronous verifyClient). Only its
     // successful callback inserts a socket; failed handshakes retain no allowance.
     if(connections.size>=maxClients||[...connections].filter(ws=>ws.clientAddress===ip).length>=maxClientsPerAddress||!rate(addresses,ip,120,60000)){socket.end('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');return;}
-    wss.handleUpgrade(req,socket,head,ws=>{ws.clientAddress=ip;wss.emit('connection',ws,req);});
+    const target=url.pathname==='/schrottflitzer'?schrottWss:wss;
+    target.handleUpgrade(req,socket,head,ws=>{ws.clientAddress=ip;target.emit('connection',ws,req);});
+  });
+  schrottWss.on('connection',ws=>{
+    connections.add(ws);ws.alive=true;ws.messages={count:0,start:Date.now()};ws.on('pong',()=>ws.alive=true);
+    ws.on('message',(raw,binary)=>{
+      const now=Date.now();if(now-ws.messages.start>1000)ws.messages={count:0,start:now};if(++ws.messages.count>90||binary){ws.close(1008,'Invalid message rate or format');return;}
+      schrottRooms.handle(ws,raw);
+    });
+    ws.on('close',()=>{connections.delete(ws);schrottRooms.leave(ws);});ws.on('error',()=>{});
   });
   wss.on('connection',ws=>{
     connections.add(ws);ws.alive=true;ws.messages={count:0,start:Date.now()};ws.on('pong',()=>ws.alive=true);safeSend(ws,{type:'hello',v:1});
@@ -582,12 +597,12 @@ function createServer(options={}){
     ws.on('close',()=>{connections.delete(ws);rooms.disconnect(ws);});ws.on('error',()=>{});
   });
   let last=performance.now(),acc=0,broadcastAcc=0;
-  const loop=setInterval(()=>{const now=performance.now(),elapsed=Math.min(.1,(now-last)/1000);last=now;acc+=elapsed;broadcastAcc+=elapsed;while(acc>=1/60){rooms.tick(1/60);acc-=1/60;}if(broadcastAcc>=1/30){broadcastAcc=0;for(const r of rooms.rooms.values())rooms.broadcastTick(r);}},1000/60);loop.unref();
+  const loop=setInterval(()=>{const now=performance.now(),elapsed=Math.min(.1,(now-last)/1000);last=now;acc+=elapsed;broadcastAcc+=elapsed;while(acc>=1/60){rooms.tick(1/60);acc-=1/60;}if(broadcastAcc>=1/30){broadcastAcc=0;for(const r of rooms.rooms.values())rooms.broadcastTick(r);}schrottRooms.tick();},1000/60);loop.unref();
   const heartbeat=setInterval(()=>{clearExpiredRates();for(const ws of connections){if(!ws.alive||ws.bufferedAmount>MAX_BUFFERED_BYTES){ws.terminate();continue;}ws.alive=false;ws.ping();}},10000);heartbeat.unref();
   // Render routes traffic to the container network interface. Keep local tests
   // on loopback, but never let a production process bind only to localhost.
   const defaultHost=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');
-  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();if(portalStorePromise)await (await portalStorePromise).close();monitor.close();}};
+  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();schrottWss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();if(portalStorePromise)await (await portalStorePromise).close();monitor.close();}};
 }
 if(require.main===module){const app=createServer();app.listen().then(a=>console.log(`Arcade room server listening on port ${a.port}`));for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
 module.exports={Rooms,createServer,SnakeDuel,TowerCoop,MinigolfDuel,SalvageCoop,OriginalArenaRelay,clientAddress};

@@ -100,7 +100,7 @@ function createJsonStore(file){
 function createPgStore(db){
   let readyPromise=null;
   async function ready(){
-    if(!readyPromise)readyPromise=db.query(SCHEMA).then(()=>true);
+    if(!readyPromise)readyPromise=(async()=>{for(const sql of SCHEMA.split(';').map(s=>s.trim()).filter(Boolean))await db.query(sql);return true;})();
     return readyPromise;
   }
   async function snapshot(){

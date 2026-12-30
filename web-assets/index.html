@@ -1626,7 +1626,8 @@ window.HubOnlineConfig = {
   document.addEventListener('visibilitychange',visibility);
   load().then(module=>{
    if(closed)return;loading.remove();const audio=root.HubAudio?.getSettings()||{};
-   instance=module.mount(slot,{assetBaseUrl:base+'assets/audio/',storage:root.HubStorage,
+   const sfProto=location.protocol==='https:'?'wss:':'ws:';
+   instance=module.mount(slot,{assetBaseUrl:base+'assets/audio/',storage:root.HubStorage,serverUrl:sfProto+'//'+location.host+'/schrottflitzer',
     musicVolume:audio.muted||audio.music===false?0:(audio.volume??1)*(audio.musicVolume??1),
     effectsVolume:audio.muted||audio.effects===false?0:(audio.volume??1)*(audio.effectsVolume??1),
     quality:'hoch',onExit:()=>view.exit(),onGameComplete:()=>{}

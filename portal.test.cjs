@@ -26,13 +26,16 @@ test('portal pages, html5 games, votes, rankings and legal routes respond cleanl
   const origin='http://127.0.0.1:'+addr.port;
   const get=route=>fetch(origin+route);
   try{
-    for(const route of ['/','/rankings','/play/snake','/play/neon-galaxy-pinball','/hub','/impressum','/datenschutz','/nutzungsbedingungen','/kontakt','/spiele/snake','/spiele/neon-monster-truck-stunt/','/spiele/neon-galaxy-pinball/game.js','/portal/portal.css','/portal/covers/neon-rhythm-drums.png','/audio/sfx/ui_click.ogg','/audio/music/01_calypso_hub_theme.ogg','/music/hub.mp3']){
+    for(const route of ['/','/rankings','/profile','/lobby','/achievements','/play/snake','/play/schrottflitzer','/play/neon-galaxy-pinball','/hub','/online','/impressum','/datenschutz','/nutzungsbedingungen','/kontakt','/spiele/snake','/spiele/schrottflitzer','/spiele/neon-monster-truck-stunt/','/spiele/neon-galaxy-pinball/game.js','/portal/portal.css','/portal/covers/neon-rhythm-drums.png','/audio/sfx/ui_click.ogg','/audio/music/01_calypso_hub_theme.ogg','/music/hub.mp3','/online-config.json']){
       const res=await get(route);
       assert.equal(res.status,200,route);
     }
     const home=await (await get('/')).text();
     assert.match(home,/Recommended For You/);
     assert.match(home,/Like/);
+    assert.match(home,/Light mode/);
+    assert.match(home,/data-theme="dark"/);
+    assert.match(home,/Account &amp; Profile/);
     const bootRes=await get('/api/portal/bootstrap');
     const boot=await bootRes.json();
     assert.equal(boot.catalog.length,Catalog.games.length);
