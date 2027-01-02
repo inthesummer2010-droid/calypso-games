@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Neon Salvage">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071525"/>
+      <stop offset="1" stop-color="#12344a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="72" fill="url(#g)"/>
+  <circle cx="320" cy="300" r="150" fill="none" stroke="#75f3d6" stroke-width="18"/>
+  <circle cx="320" cy="300" r="54" fill="#75f3d6"/>
+  <path d="M180 470 L320 390 L460 470" fill="none" stroke="#f6d58b" stroke-width="16" stroke-linecap="round"/>
+  <text x="320" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#eef5fb">SALVAGE</text>
+</svg>

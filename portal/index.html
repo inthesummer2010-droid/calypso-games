@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calypso Arcade</title>
+  <link rel="icon" href="/arcade-logo.png">
+  <link rel="stylesheet" href="/portal/portal.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('calypso_portal_theme_v1');
+      document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-nav="home">
+      <img src="/arcade-logo.png" alt="">
+      Calypso Arcade
+    </a>
+    <label class="search">
+      <span class="sr">Search games</span>
+      <input id="search" type="search" placeholder="Search games" autocomplete="off">
+    </label>
+    <div class="nav-actions">
+      <button class="chip" data-nav="home" type="button">Home</button>
+      <button class="chip" data-nav="rankings" type="button">Rankings</button>
+      <button class="chip" data-nav="lobby" type="button">Online</button>
+      <button class="chip" data-nav="profile" type="button">Profile</button>
+      <button class="chip" data-nav="achievements" type="button">Achievements</button>
+      <a class="chip" href="/hub">Classic Hub</a>
+      <button class="chip" id="hubSound" type="button" aria-pressed="false" title="Hub music">Music</button>
+      <button class="chip" id="themeToggle" type="button" aria-pressed="false">Light mode</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="homeView">
+      <div class="hero">
+        <h1>Calypso Arcade</h1>
+        <p>Instant-play games, personal recommendations, and the full Calypso feature set in one midnight arcade.</p>
+      </div>
+      <section class="section">
+        <h2>Arcade features</h2>
+        <div class="feature-row">
+          <a class="feature-card" href="/profile" data-nav="profile"><strong>Account &amp; Profile</strong><span>Sign in, manage your profile, friends, and saved progress.</span></a>
+          <a class="feature-card" href="/lobby" data-nav="lobby"><strong>Online Multiplayer</strong><span>Create or join rooms for Rally, Snake, Tower, Golf, Arena, Salvage, and Schrottflitzer.</span></a>
+          <a class="feature-card" href="/achievements" data-nav="achievements"><strong>Achievements &amp; Challenges</strong><span>Weekly challenges, arcade quests, badges, and Neon Salvage missions.</span></a>
+          <a class="feature-card" href="/rankings" data-nav="rankings"><strong>Rankings &amp; High Scores</strong><span>Top rated games, most played titles, and public high-score boards.</span></a>
+        </div>
+      </section>
+      <section class="section">
+        <h2>Recommended For You</h2>
+        <div id="forYou" class="bento"></div>
+      </section>
+      <section class="section">
+        <h2>Top Rated &amp; Trending</h2>
+        <div id="trending" class="bento bento-trend"></div>
+      </section>
+      <section class="section">
+        <h2>Multiplayer &amp; Classics</h2>
+        <div id="classics" class="bento"></div>
+      </section>
+      <section class="section" id="recentSection">
+        <h2>Recently Played</h2>
+        <div id="recent" class="shelf"></div>
+      </section>
+      <section class="section">
+        <h2>Genre Discovery</h2>
+        <div id="genres" class="pills"></div>
+        <div id="genreShelves"></div>
+      </section>
+      <section class="section">
+        <h2>Discover</h2>
+        <div id="discover" class="bento"></div>
+      </section>
+    </section>
+
+    <section id="playView" class="hidden">
+      <div class="play-shell">
+        <div id="leftTiles" class="side-col" aria-label="Recommended games"></div>
+        <div>
+          <div class="stage" id="stage">
+            <iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+            <button class="exit-full" id="exitFullBtn" type="button" hidden>Exit Fullscreen</button>
+          </div>
+          <div class="actionbar">
+            <img class="play-icon" id="playIcon" alt="">
+            <div>
+              <h1 id="playTitle">Game</h1>
+              <div class="muted" id="playMeta"></div>
+            </div>
+            <div class="vote">
+              <button class="chip like" id="likeBtn" type="button">Like <span id="likeCount">0</span></button>
+              <button class="chip dislike" id="dislikeBtn" type="button">Dislike <span id="dislikeCount">0</span></button>
+            </div>
+            <button class="chip" id="muteBtn" type="button">Sound</button>
+            <button class="chip" id="fullBtn" type="button">Fullscreen</button>
+            <button class="chip" id="theaterBtn" type="button">Theater</button>
+            <button class="chip" id="onlineGameBtn" type="button" hidden>Play Online</button>
+            <button class="chip" id="backBtn" type="button">Home</button>
+          </div>
+        </div>
+        <div id="rightTiles" class="side-col" aria-label="More recommended games"></div>
+      </div>
+      <section class="section bottom-recs">
+        <h2>Next Up For You</h2>
+        <div id="bottomTiles" class="bento"></div>
+      </section>
+    </section>
+
+    <section id="rankView" class="hidden">
+      <h1>Portal Rankings</h1>
+      <section class="section">
+        <h2>Top Rated Games</h2>
+        <p class="muted">Ranked by Wilson score of likes and dislikes.</p>
+        <div id="topRated"></div>
+      </section>
+      <section class="section">
+        <h2>Most Played Games</h2>
+        <div id="mostPlayed"></div>
+      </section>
+      <section class="section">
+        <h2>High-Score Leaderboards</h2>
+        <div id="highScores"></div>
+      </section>
+    </section>
+
+    <section id="featureView" class="hidden">
+      <h1 id="featureTitle">Arcade feature</h1>
+      <p class="muted" id="featureLead"></p>
+      <div class="stat-grid" id="featureStats"></div>
+      <div class="feature-row" id="lobbyExtras" hidden>
+        <button class="feature-card" id="schrottOnlineBtn" type="button"><strong>Schrottflitzer Online</strong><span>Create or join a Schrottflitzer room on this Calypso server.</span></button>
+      </div>
+      <iframe class="feature-frame" id="featureFrame" title="Calypso feature" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/nutzungsbedingungen">Nutzungsbedingungen</a>
+      <a href="/kontakt">Kontakt</a>
+      <a href="/audio/CREDITS.txt">Audio credits</a>
+    </nav>
+    <div>Calypso Arcade · Instant browser games</div>
+  </footer>
+
+  <script src="/portal-catalog.js"></script>
+  <script src="/portal-recommend.js"></script>
+  <script src="/portal/portal.js"></script>
+</body>
+</html>

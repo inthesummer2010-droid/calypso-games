@@ -45,7 +45,21 @@ function verify(root=__dirname){
    }else if(/<script src="\/web-assets\/js\//.test(read('web-assets/index.html')))throw Error('scripts-manifest.json fehlt');
   }catch(error){errors.push('Ausgelagerte Web-Skripte unvollständig: '+error.message);}
  }
+ if(required.has('portal')){
+  for(const name of ['index.html','portal.css','portal.js','covers/salvage.svg'])required.add('portal/'+name);
+  try{for(const file of fs.readdirSync(path.join(root,'portal','covers')))required.add('portal/covers/'+file);}catch{errors.push('Portal-Cover fehlen');}
+ }
+ if(required.has('audio')){
+  required.add('audio/CREDITS.txt');
+  try{
+   for(const folder of ['sfx','music'])for(const file of fs.readdirSync(path.join(root,'audio',folder)))required.add('audio/'+folder+'/'+file);
+  }catch{errors.push('CC0-Audio fehlt');}
+ }
  if(required.has('spiele')){
+  for(const slug of ['neon-monster-truck-stunt','neon-galaxy-pinball','neon-paintball-arena','neon-helicopter-rescue','neon-sniper-range','neon-harbor-fishing','neon-minigolf-cosmos','neon-tower-defense','neon-survivors','neon-snake-royale','neon-billiards-8ball','neon-rhythm-drums']){
+   required.add('spiele/'+slug+'/index.html');
+   try{for(const file of fs.readdirSync(path.join(root,'spiele',slug),{recursive:true})){const name='spiele/'+slug+'/'+String(file).replace(/\\/g,'/');if(fs.statSync(path.join(root,name)).isFile())required.add(name);}}catch{errors.push('HTML5-Spiel fehlt: '+slug);}
+  }
   for(const name of ['schrottflitzer.js','schrottflitzer.css','preview.webm','preview.mp4','ASSETS.md','CREDITS.md','licenses/three.js-LICENSE.txt','licenses/CC0-1.0-Universal.txt','assets/audio/licenses/Kenney_Impact_Sounds_License.txt','assets/audio/licenses/Kenney_Interface_Sounds_License.txt','assets/audio/licenses/Kenney_Music_Jingles_License.txt'])required.add('spiele/schrottflitzer/'+name);
   const audio='spiele/schrottflitzer/assets/audio';required.add(audio);
   try{const files=fs.readdirSync(path.join(root,audio));if(!files.some(n=>/\.(mp3|ogg|wav)$/.test(n)))errors.push('Schrottflitzer-Audio fehlt');for(const n of files)required.add(audio+'/'+n);}catch{errors.push('Schrottflitzer-Audioordner fehlt');}

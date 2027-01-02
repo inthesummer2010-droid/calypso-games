@@ -1,0 +1,11 @@
+{
+  "name": "Neon Harbor Fishing",
+  "short_name": "Harbor Fishing",
+  "description": "Cozy-arcade side-view neon bioluminescent harbor fishing game with power-meter casting, 3 depth zones, 24 cyber-fish & legendary sea creatures, tension-bar reeling, Rod/Line/Lure/Sonar upgrades, and Fish Encyclopedia.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040817",
+  "theme_color": "#00f5ff",
+  "publisher": "Calypso Arcade",
+  "version": "1.0.0"
+}

@@ -365,7 +365,7 @@
       this.resizeListener=()=>this.resize();this.blurListener=()=>{this.swipes.clear();if(this.page==='playing')this.setPage('pause');};window.addEventListener('blur',this.blurListener);this.visibilityListener=()=>{if(document.hidden&&this.page==='playing')this.setPage('pause');};
       window.addEventListener('keydown',this.keyListener,true);window.addEventListener('resize',this.resizeListener);document.addEventListener('visibilitychange',this.visibilityListener);this.canvas.addEventListener('pointermove',this.pointerListener);this.canvas.addEventListener('click',this.clickListener);
       this.resize();this.canvas.focus();this.lastTime=performance.now();this.setPage('menu');
-      const frame=now=>{if(this.closed)return;const dt=Math.min(.1,Math.max(0,(now-this.lastTime)/1000));this.lastTime=now;this.update(dt);this.draw(this.ctx);this.raf=requestAnimationFrame(frame);};this.raf=requestAnimationFrame(frame);
+      const frame=now=>{if(this.closed)return;const dt=Math.min(.05,Math.max(0,(now-this.lastTime)/1000));this.lastTime=now;this.update(dt);this.draw(this.ctx);this.raf=requestAnimationFrame(frame);};this.raf=requestAnimationFrame(frame);
     }
     language(){const raw=typeof this.options.language==='function'?this.options.language():this.options.language;const candidate=raw||document.documentElement.lang||'de';return String(candidate).slice(0,2).toLowerCase();}
     tr(key){return COPY[this.language()]?.[key]||COPY.en[key]||key;}

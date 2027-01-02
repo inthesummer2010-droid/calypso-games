@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>QA-Review</title>
+  <link rel="icon" href="/arcade-logo.png">
+  <link rel="stylesheet" href="/portal/qa-review.css">
+</head>
+<body>
+  <header class="qa-top">
+    <div>
+      <strong>QA-Review</strong>
+      <span id="progress">0 / 26 geprüft · 0 Bugs offen</span>
+    </div>
+    <div class="qa-actions">
+      <span id="saveBadge" class="badge">Nur lokal im Browser</span>
+      <button type="button" id="copyMd">Alle Bugs als Markdown kopieren</button>
+      <button type="button" id="downloadJson">JSON herunterladen</button>
+      <button type="button" id="downloadMd">Markdown herunterladen</button>
+    </div>
+  </header>
+  <div class="qa-shell">
+    <aside class="qa-side">
+      <input id="search" type="search" placeholder="Spiel suchen">
+      <div id="filters" class="pills"></div>
+      <div id="gameList" class="game-list"></div>
+    </aside>
+    <main class="qa-stage">
+      <div class="toolbar">
+        <button type="button" id="reloadBtn">Neu laden</button>
+        <button type="button" id="fullBtn">Vollbild</button>
+        <button type="button" id="deviceBtn">Desktop / Mobil</button>
+        <button type="button" id="prevBtn">Vorheriges Spiel</button>
+        <button type="button" id="nextBtn">Nächstes Spiel</button>
+        <button type="button" id="consoleBtn">Konsole &amp; Fehler-Log <span id="errorBadge" hidden>0</span></button>
+      </div>
+      <div id="stageWrap" class="stage-wrap">
+        <iframe id="gameFrame" title="Spiel" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+      </div>
+      <section id="consolePanel" class="console" hidden>
+        <h2>Konsole &amp; Fehler-Log</h2>
+        <pre id="consoleLog"></pre>
+      </section>
+    </main>
+    <aside class="qa-report">
+      <h1 id="gameTitle">Spiel</h1>
+      <div id="statusPills" class="pills"></div>
+      <div id="tagPills" class="pills"></div>
+      <label>Neuer Bug
+        <textarea id="bugText" rows="6" placeholder="Was ist passiert? Gerne diktieren."></textarea>
+      </label>
+      <label>Schwere
+        <select id="bugSeverity">
+          <option value="klein">Kleiner Bug</option>
+          <option value="schwer">Schwerer Bug</option>
+        </select>
+      </label>
+      <button type="button" id="shotBtn">Canvas-Screenshot anhängen</button>
+      <p id="shotStatus" class="muted"></p>
+      <button type="button" id="addBug">Bug speichern</button>
+      <div id="bugList" class="bug-list"></div>
+    </aside>
+  </div>
+  <script src="/portal-catalog.js"></script>
+  <script src="/portal/qa-review.js"></script>
+</body>
+</html>

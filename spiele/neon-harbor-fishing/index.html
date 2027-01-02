@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Harbor Fishing | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <header id="hud" class="hidden">
+      <div class="hud-group">
+        <div class="hud-pill"><span class="label">ZONE</span><span id="hudZone">SHALLOW PIER</span></div>
+        <div class="hud-pill"><span class="label">DEPTH</span><span id="hudDepth">0.0 m</span></div>
+        <div class="hud-pill"><span class="label">LIVEWELL</span><span id="hudBag">0 Fish (0 CR)</span></div>
+        <div class="hud-pill"><span class="label">CODEX</span><span id="hudCodex">0 / 24</span></div>
+      </div>
+      <div class="hud-group">
+        <div class="hud-pill credits-pill"><span class="label">CREDITS</span><span id="hudCredits">0 CR</span></div>
+        <button id="btnSell" class="action-pill sell-pill" title="Sell All (E)">SELL ALL</button>
+        <button id="btnShop" class="action-pill" title="Upgrades (U)">UPGRADES</button>
+        <button id="btnCodex" class="action-pill" title="Encyclopedia (C)">CODEX</button>
+        <button id="btnMute" class="icon-btn" title="Mute (M)" aria-label="Mute">🔊</button>
+        <button id="btnPause" class="icon-btn" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+    </header>
+
+    <div id="touchControls" class="hidden">
+      <div class="steer-group">
+        <button id="btnLeft" class="touch-btn">◀</button>
+        <button id="btnRight" class="touch-btn">▶</button>
+      </div>
+      <button id="btnAction" class="touch-btn action-btn">HOLD TO CAST</button>
+    </div>
+
+    <section id="menuOverlay" class="overlay">
+      <div class="panel menu-panel">
+        <div class="brand">CALYPSO ARCADE ORIGINAL</div>
+        <h1>NEON HARBOR <span class="accent">FISHING</span></h1>
+        <p class="subtitle">Cast your glowing lure through twilight pier waters, neon coral reefs, and the abyssal trench to hook 24 bioluminescent cyber-fish.</p>
+        <div class="stats-bar">
+          <div><span class="label">CREDITS</span><strong id="menuCredits">0 CR</strong></div>
+          <div><span class="label">DISCOVERED</span><strong id="menuDiscovered">0 / 24</strong></div>
+          <div><span class="label">TOTAL CAUGHT</span><strong id="menuTotalCaught">0</strong></div>
+          <div><span class="label">MAX DEPTH</span><strong id="menuMaxDepth">35 m</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btnStartFishing" class="btn primary">STEP ONTO PIER</button>
+          <button id="btnMenuShop" class="btn secondary">HARBOR SHOP</button>
+          <button id="btnMenuCodex" class="btn ghost">FISH ENCYCLOPEDIA</button>
+        </div>
+        <div class="controls-hint">
+          <span><b>Cast / Reel:</b> Hold Space or Left-Click</span>
+          <span><b>Guide Lure:</b> A/D, Arrows, or Mouse/Touch</span>
+          <span><b>Menus:</b> E Sell • U Shop • C Codex • P Pause • M Mute</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="shopOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>HARBOR TACKLE SHOP</h2>
+          <div class="shop-cr">Credits: <strong id="shopCredits">0 CR</strong></div>
+          <button id="btnCloseShop" class="btn small ghost">BACK</button>
+        </div>
+        <div id="shopGrid" class="shop-grid"></div>
+      </div>
+    </section>
+
+    <section id="codexOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>BIOLUMINESCENT FISH ENCYCLOPEDIA</h2>
+          <div class="shop-cr">Discovered: <strong id="codexCount">0 / 24</strong></div>
+          <button id="btnCloseCodex" class="btn small ghost">BACK</button>
+        </div>
+        <div id="codexGrid" class="codex-grid"></div>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="overlay hidden">
+      <div class="panel compact-panel">
+        <h2>HARBOR PAUSED</h2>
+        <p class="subtitle">The neon tide waits gently beneath the pier.</p>
+        <div class="menu-actions vertical">
+          <button id="btnResume" class="btn primary">RESUME FISHING</button>
+          <button id="btnQuitMenu" class="btn ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="catchBanner" class="catch-banner hidden">
+      <div id="catchRarity" class="catch-rarity">RARE CATCH</div>
+      <div id="catchName" class="catch-name">Neon Puffer</div>
+      <div id="catchMeta" class="catch-meta">3.4 kg • +85 CR</div>
+      <div id="catchNew" class="catch-new hidden">★ NEW ENCYCLOPEDIA ENTRY!</div>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

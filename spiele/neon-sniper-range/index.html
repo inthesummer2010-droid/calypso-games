@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Sniper Range | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <header id="hud" class="hidden">
+      <div class="hud-group">
+        <div class="hud-pill"><span class="label">MODE</span><span id="hudMode">STAGE 1</span></div>
+        <div class="hud-pill"><span class="label">SCORE</span><span id="hudScore">0</span></div>
+        <div class="hud-pill"><span class="label">STREAK</span><span id="hudStreak">x1</span></div>
+        <div class="hud-pill"><span class="label">TARGETS</span><span id="hudTargets">0/8</span></div>
+      </div>
+      <div class="hud-group">
+        <div class="hud-pill wind-pill"><span class="label">WIND</span><span id="hudWind">0.0 m/s</span></div>
+        <div class="hud-pill"><span class="label">TIME</span><span id="hudTime">45.0s</span></div>
+        <div class="hud-pill"><span class="label">AMMO</span><span id="hudAmmo">6 / 6</span></div>
+        <div class="hud-pill credits-pill"><span class="label">CREDITS</span><span id="hudCredits">0</span></div>
+        <button id="btnMute" class="icon-btn" title="Mute (M)" aria-label="Mute">🔊</button>
+        <button id="btnPause" class="icon-btn" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+    </header>
+
+    <div id="touchControls" class="hidden">
+      <button id="btnTouchBreath" class="touch-btn breath-btn">BREATH</button>
+      <button id="btnTouchReload" class="touch-btn reload-btn">RELOAD</button>
+      <button id="btnTouchFire" class="touch-btn fire-btn">FIRE</button>
+    </div>
+
+    <section id="menuOverlay" class="overlay">
+      <div class="panel menu-panel">
+        <div class="brand">CALYPSO ARCADE ORIGINAL</div>
+        <h1>NEON SNIPER <span class="accent">RANGE</span></h1>
+        <p class="subtitle">Holographic precision shooting with magnified optics, wind drift, bullet drop &amp; moving drones.</p>
+
+        <div class="stats-bar">
+          <div><span class="label">CREDITS</span><strong id="menuCredits">0 CR</strong></div>
+          <div><span class="label">STAGES CLEARED</span><strong id="menuStages">0 / 20</strong></div>
+          <div><span class="label">RAPID BEST</span><strong id="menuRapidBest">0</strong></div>
+          <div><span class="label">EQUIPPED</span><strong id="menuRifle">MK-1 Pulse</strong></div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnPlayStage" class="btn primary">PLAY NEXT STAGE</button>
+          <button id="btnRapidTrial" class="btn secondary">60s RAPID-FIRE TRIAL</button>
+          <button id="btnStageSelect" class="btn ghost">20 STAGES</button>
+          <button id="btnArmory" class="btn ghost">OPTICS ARMORY (5)</button>
+        </div>
+
+        <div class="controls-hint">
+          <span><b>Aim:</b> Mouse / Touch Drag</span>
+          <span><b>Fire:</b> Left-Click / Space</span>
+          <span><b>Hold Breath:</b> Right-Click / Shift</span>
+          <span><b>Reload:</b> R</span>
+          <span><b>Pause / Mute:</b> P / M</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="stageOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>PRECISION RANGE STAGES (1–20)</h2>
+          <button id="btnCloseStages" class="btn small ghost">BACK</button>
+        </div>
+        <div id="stageGrid" class="stage-grid"></div>
+      </div>
+    </section>
+
+    <section id="armoryOverlay" class="overlay hidden">
+      <div class="panel wide-panel">
+        <div class="panel-head">
+          <h2>OPTICS &amp; RIFLE ARMORY</h2>
+          <div class="armory-cr">Credits: <strong id="armoryCredits">0 CR</strong></div>
+          <button id="btnCloseArmory" class="btn small ghost">BACK</button>
+        </div>
+        <div id="armoryGrid" class="armory-grid"></div>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="overlay hidden">
+      <div class="panel compact-panel">
+        <h2>RANGE PAUSED</h2>
+        <p class="subtitle">Take a breath and line up your next shot.</p>
+        <div class="menu-actions vertical">
+          <button id="btnResume" class="btn primary">RESUME</button>
+          <button id="btnRestart" class="btn secondary">RESTART</button>
+          <button id="btnQuitMenu" class="btn ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultOverlay" class="overlay hidden">
+      <div class="panel compact-panel">
+        <div id="resultBadge" class="brand">STAGE COMPLETE</div>
+        <h2 id="resultTitle">PRECISION CLEAR</h2>
+        <div id="resultStars" class="stars-row">★★★</div>
+        <div class="result-stats">
+          <div><span class="label">SCORE</span><strong id="resScore">0</strong></div>
+          <div><span class="label">ACCURACY</span><strong id="resAcc">0%</strong></div>
+          <div><span class="label">BULLSEYES</span><strong id="resBullseyes">0</strong></div>
+          <div><span class="label">REWARD</span><strong id="resCredits">+0 CR</strong></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btnResultNext" class="btn primary">NEXT STAGE</button>
+          <button id="btnResultRetry" class="btn secondary">RETRY</button>
+          <button id="btnResultMenu" class="btn ghost">MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

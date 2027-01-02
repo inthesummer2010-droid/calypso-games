@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Survivors — Calypso Arcade</title>
+  <meta name="description" content="60fps Neon Arena Bullet-Heaven Roguelite by Calypso Arcade. Pilot 3 ships, evolve 6 auto-firing weapons, and survive escalating waves and bosses." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Cpolygon points='32,8 54,48 32,40 10,48' fill='%2300f5ff' stroke='%23ffffff' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas" aria-label="Neon Survivors Game Arena"></canvas>
+    <header id="hud" class="hud hidden">
+      <div class="xp-bar-wrap" aria-label="Experience Progress">
+        <div id="xpFill" class="xp-fill"></div>
+        <span id="xpLabel" class="xp-label">LVL 1 • 0 / 15 XP</span>
+      </div>
+      <div class="hud-row">
+        <div class="hud-left">
+          <div class="hp-box">
+            <span class="hp-icon">♥</span>
+            <div class="hp-track"><div id="hpFill" class="hp-fill"></div></div>
+            <span id="hpText" class="hp-text">100/100</span>
+          </div>
+          <div id="weaponBar" class="weapon-bar" aria-label="Active Weapons"></div>
+        </div>
+        <div class="hud-center">
+          <div id="timerDisplay" class="timer-display">00:00</div>
+          <div id="waveBadge" class="wave-badge">SECTOR 1</div>
+        </div>
+        <div class="hud-right">
+          <div class="stat-pill"><span class="stat-lbl">SCORE</span><strong id="scoreDisplay">0</strong></div>
+          <div class="stat-pill"><span class="stat-lbl">KILLS</span><strong id="killsDisplay">0</strong></div>
+          <button id="btnShake" class="icon-btn active" title="Toggle Screen Shake" aria-label="Toggle Screen Shake">⚡</button>
+          <button id="btnMute" class="icon-btn" title="Mute Audio (M)" aria-label="Mute Audio">🔊</button>
+          <button id="btnPause" class="icon-btn" title="Pause (Esc)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+      <div id="bossBarWrap" class="boss-bar-wrap hidden">
+        <div class="boss-meta">
+          <span id="bossName" class="boss-name">CORE WARDEN</span>
+          <span id="bossHpText" class="boss-hp-text">100%</span>
+        </div>
+        <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
+      </div>
+    </header>
+    <div id="joystickBase" class="joystick-base hidden">
+      <div id="joystickKnob" class="joystick-knob"></div>
+    </div>
+    <section id="titleOverlay" class="overlay">
+      <div class="panel panel-wide">
+        <div class="brand-tag">CALYPSO ARCADE ORIGINAL</div>
+        <h1 class="game-title">NEON <span>SURVIVORS</span></h1>
+        <p class="subtitle">Bullet-Heaven Arena Roguelite • Auto-Fire • 12 Upgrades • 60s Boss Encounters</p>
+        <div class="section-label">SELECT YOUR SHIP</div>
+        <div id="shipGrid" class="ship-grid">
+          <button class="ship-card selected" data-ship="vanguard" type="button">
+            <div class="ship-badge cyan">VANGUARD PULSE</div>
+            <div class="ship-weapon">Starts with: <strong>Pulse Laser</strong></div>
+            <div class="ship-stats"><span>HP 100</span><span>SPD ★★★★☆</span><span>CRIT 10%</span></div>
+            <p class="ship-desc">Balanced interceptor firing rapid piercing plasma bolts at the nearest threat.</p>
+          </button>
+          <button class="ship-card" data-ship="nova" type="button">
+            <div class="ship-badge magenta">NOVA ORBITALS</div>
+            <div class="ship-weapon">Starts with: <strong>Plasma Blades</strong></div>
+            <div class="ship-stats"><span>HP 125</span><span>SPD ★★★☆☆</span><span>MAG +30%</span></div>
+            <p class="ship-desc">Heavy armored core surrounded by twin orbiting blades that shred close-range swarms.</p>
+          </button>
+          <button class="ship-card" data-ship="volt" type="button">
+            <div class="ship-badge amber">VOLT CHAIN</div>
+            <div class="ship-weapon">Starts with: <strong>Chain Lightning</strong></div>
+            <div class="ship-stats"><span>HP 85</span><span>SPD ★★★★★</span><span>CRIT 18%</span></div>
+            <p class="ship-desc">High-velocity striker discharging arcing voltage bolts across clustered enemy waves.</p>
+          </button>
+        </div>
+        <div class="best-strip" id="titleBests">
+          <div><span>BEST TIME</span><strong id="bestTimeTitle">00:00</strong></div>
+          <div><span>BEST KILLS</span><strong id="bestKillsTitle">0</strong></div>
+          <div><span>HIGH SCORE</span><strong id="bestScoreTitle">0</strong></div>
+        </div>
+        <div class="cta-row">
+          <button id="btnStart" class="btn-primary" type="button">LAUNCH RUN</button>
+          <button id="btnMuteTitle" class="btn-secondary" type="button">AUDIO: ON</button>
+        </div>
+        <div class="controls-hint">
+          <span>Move: <strong>WASD / Arrows</strong> • Touch Drag • Gamepad</span>
+          <span>Pause: <strong>Esc / P</strong> • Quick Pick: <strong>1 / 2 / 3</strong></span>
+        </div>
+        <footer class="brand-footer">
+          <a href="https://calypso-games.onrender.com" target="_blank" rel="noopener noreferrer">Calypso Arcade</a> • 100% Standalone HTML5
+        </footer>
+      </div>
+    </section>
+    <section id="levelUpOverlay" class="overlay hidden">
+      <div class="panel panel-wide">
+        <div class="levelup-kicker">SYSTEM UPGRADE READY</div>
+        <h2 id="levelUpTitle" class="modal-title">LEVEL 2 — CHOOSE 1 OF 3</h2>
+        <div id="upgradeChoices" class="upgrade-grid"></div>
+        <div class="controls-hint">Click a card or press <strong>1</strong>, <strong>2</strong>, or <strong>3</strong></div>
+      </div>
+    </section>
+    <section id="pauseOverlay" class="overlay hidden">
+      <div class="panel panel-narrow">
+        <div class="brand-tag">PAUSED</div>
+        <h2 class="modal-title">RUN SUSPENDED</h2>
+        <div class="toggle-list">
+          <label class="toggle-item"><span>Screen Shake</span><input type="checkbox" id="chkShake" checked /></label>
+          <label class="toggle-item"><span>Audio Enabled</span><input type="checkbox" id="chkAudio" checked /></label>
+        </div>
+        <div class="cta-col">
+          <button id="btnResume" class="btn-primary" type="button">RESUME</button>
+          <button id="btnRestartPause" class="btn-secondary" type="button">RESTART RUN</button>
+          <button id="btnMenuPause" class="btn-ghost" type="button">SHIP SELECT</button>
+        </div>
+      </div>
+    </section>
+    <section id="gameOverOverlay" class="overlay hidden">
+      <div class="panel panel-narrow">
+        <div class="brand-tag danger">HULL DESTROYED</div>
+        <h2 class="modal-title">RUN TERMINATED</h2>
+        <div id="newRecordBadge" class="record-badge hidden">★ NEW PERSONAL BEST ★</div>
+        <div class="summary-grid">
+          <div><span>SURVIVAL TIME</span><strong id="goTime">00:00</strong></div>
+          <div><span>FINAL SCORE</span><strong id="goScore">0</strong></div>
+          <div><span>ENEMIES SLAIN</span><strong id="goKills">0</strong></div>
+          <div><span>LEVEL REACHED</span><strong id="goLevel">1</strong></div>
+          <div><span>BOSSES DEFEATED</span><strong id="goBosses">0</strong></div>
+          <div><span>HIGH SCORE</span><strong id="goBestScore">0</strong></div>
+        </div>
+        <div class="cta-col">
+          <button id="btnPlayAgain" class="btn-primary" type="button">PLAY AGAIN</button>
+          <button id="btnMenuOver" class="btn-secondary" type="button">CHANGE SHIP</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -3,6 +3,11 @@ const Unlocks=require('./arcade-unlocks.js');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
 const {WebSocketServer}=require('ws'),QRCode=require('qrcode'),{Rally}=require('./arcade.js'),{Model:SnakeModel,DEFAULTS:SnakeDefaults}=require('./snake.js'),{TowerDefense}=require('./bonus-games.js'),{Model:MinigolfModel}=require('./minigolf.js');
 const {createSocial}=require('./social-server.cjs');
+const {createPortalStore}=require('./portal-store.cjs');
+const {createPortalApi}=require('./portal-api.cjs');
+const PortalCatalog=require('./portal-catalog.js');
+const {attachSchrottflitzer}=require('./schrottflitzer-server.cjs');
+const {createQaApi}=require('./qa-api.cjs');
 const {Model:SalvageModel}=require('./neon-salvage-model.js');
 const SalvageChallenges=require('./neon-salvage-challenges.js');
 const {isIP}=require('node:net');
@@ -439,6 +444,8 @@ function createServer(options={}){
       let raw='',size=0,done=false;req.on('data',chunk=>{size+=chunk.length;if(size>256){if(!done){done=true;json(res,413,{error:'invalid_input'});}return;}raw+=chunk;});req.on('error',()=>{done=true;});req.on('end',()=>{if(done)return;try{const body=JSON.parse(raw);if(!body||Object.keys(body).length!==1||!['browser_runtime','browser_rejection'].includes(body.category))throw Error();monitor.record(body.category);json(res,200,{ok:true});}catch{json(res,400,{error:'invalid_input'});}});return;
     }
     if(url.pathname.startsWith('/social/')){social.handle(req,res,url).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});else res.end();});return;}
+    if(url.pathname.startsWith('/api/portal/')){Promise.resolve(url.pathname==='/api/portal/rankings'?social.ready:null).then(()=>portalApi()).then(api=>api.handle(req,res,url)).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});});return;}
+    if(url.pathname==='/api/qa-bugs'){qaApi.handle(req,res,url).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});});return;}
     if(url.pathname==='/rooms/public'){
       const origin=req.headers.origin;if(origin&&!originAllowed(origin)){json(res,403,{error:'forbidden'});return;}
       if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
@@ -459,11 +466,37 @@ function createServer(options={}){
     }
     if(['/arcade-logo.png','/arcade-logo.svg'].includes(url.pathname)){const file=path.join(__dirname,url.pathname.slice(1));if(!sendFile(req,res,file,{mime:url.pathname.endsWith('.png')?'image/png':'image/svg+xml',cacheControl:'public, max-age=604800'}))json(res,404,{error:'not_found'});return;}
     if(url.pathname.startsWith('/royal-cards/')){const name=url.pathname.slice(1);if(!/^royal-cards\/(?:CREDITS\.txt|[a-z][a-z0-9-]*\.(?:html|js|css|txt)|assets\/(?:cards|kenney)\/[a-zA-Z0-9_-]+\.(?:svg|png|ogg|txt)|assets\/royale-room\.webp)$/.test(name)){json(res,404,{error:'not_found'});return;}const file=path.join(__dirname,name);const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8'}[path.extname(file)];if(!sendFile(req,res,file,{mime,cacheControl:/\.(html|js|css)$/.test(file)?'no-cache':/\.txt$/.test(file)?'public, max-age=86400':'public, max-age=604800',extraHeaders:file.endsWith('.html')?pageHeaders:undefined}))json(res,404,{error:'not_found'});return;}
-    // Withdrawn pending a purchased output license; never serve stale deployed files.
-    if(url.pathname.startsWith('/music/')){res.writeHead(410,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:JSON.stringify({error:'music_license_required'}));return;}
+    // Unlicensed MP3s stay withdrawn. Compatible hub requests receive CC0 OGG loops.
+    if(url.pathname.startsWith('/music/')){
+      const mapped=MUSIC_MAP[url.pathname.slice('/music/'.length)];
+      if(!mapped){res.writeHead(410,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:JSON.stringify({error:'music_license_required'}));return;}
+      const file=path.join(__dirname,'audio','music',mapped);
+      if(!sendFile(req,res,file,{mime:'audio/ogg',cacheControl:'public, max-age=604800'}))json(res,404,{error:'not_found'});
+      return;
+    }
+    if(url.pathname==='/portal-catalog.js'||url.pathname==='/portal-recommend.js'){
+      const file=path.join(__dirname,url.pathname.slice(1));
+      if(!sendFile(req,res,file,{mime:'text/javascript; charset=utf-8',cacheControl:'no-cache'}))json(res,404,{error:'not_found'});
+      return;
+    }
+    if(url.pathname.startsWith('/portal/')||url.pathname.startsWith('/audio/')){
+      if(!servePublicAsset(req,res,url.pathname))json(res,404,{error:'not_found'});
+      return;
+    }
+    if(serveHtml5Game(req,res,url))return;
     if(url.pathname==='/health'){sendJson(req,res,200,{ok:true,protocol:1});return;}
-    if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),siteUrl:site.href});return;}
-    if(url.pathname==='/'||url.pathname==='/index.html'||/^\/(?:impressum|datenschutz|legal|privacy)\/?$/.test(url.pathname)||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal|schrottflitzer)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
+    if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),schrottflitzerServerUrl:wsUrl().replace(/\/play$/,'/schrottflitzer'),siteUrl:site.href});return;}
+    if(url.pathname==='/qa-review'||url.pathname==='/qa-review/'){
+      const file=path.join(__dirname,'portal','qa-review.html');
+      if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin','X-Robots-Tag':'noindex, nofollow',...pageHeaders}}))json(res,503,{error:'QA review is unavailable.'});
+      return;
+    }
+    if(url.pathname==='/'||url.pathname==='/index.html'||url.pathname==='/rankings'||url.pathname==='/profile'||url.pathname==='/lobby'||url.pathname==='/achievements'||/^\/play\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(url.pathname)){
+      const file=path.join(__dirname,'portal','index.html');
+      if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin',...pageHeaders}}))json(res,503,{error:'Portal is unavailable.'});
+      return;
+    }
+    if(/^\/(?:impressum|datenschutz|legal|privacy|nutzungsbedingungen|kontakt|hub)\/?$/.test(url.pathname)||/^\/room\/[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}\/?$/i.test(url.pathname)||/^\/spiele\/(?:arena|snake|breaker|rally|orbit|salvage|prism|cloud|tower|crystalrun|newyork|minigolf|royal|schrottflitzer)\/?$/.test(url.pathname)||/^\/online(?:\/(?:rally|snake|tower|minigolf|salvage|arena-catch|arena-zombie|arena-boss))?\/?$/.test(url.pathname)){
       // Explicit allowlist: neither source, configuration secrets nor user paths are served.
       const file=path.join(__dirname,'web-assets','index.html');
       if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin',...pageHeaders}}))json(res,503,{error:'Build index.html first.'});
@@ -472,19 +505,77 @@ function createServer(options={}){
   });
   function originAllowed(origin){if(allowed.has(origin))return true;if(local){try{const u=new URL(origin);return u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)&&u.port===String(server.address().port);}catch{}}return false;}
   const social=createSocial({connectionString:options.databaseUrl??process.env.DATABASE_URL,db:options.socialDb,mailer:options.socialMailer,rooms,originAllowed,clientAddress,monitor,now:options.socialNow||Date.now,...(options.oauthProviders?{oauthProviders:options.oauthProviders}:{})});
+  let portalStorePromise=null,portalApiPromise=null;
+  function portalStore(){
+    if(!portalStorePromise)portalStorePromise=createPortalStore({connectionString:options.databaseUrl??process.env.DATABASE_URL,db:options.socialDb,file:options.portalStoreFile});
+    return portalStorePromise;
+  }
+  portalStore().catch(()=>{});
+  function portalApi(){
+    if(!portalApiPromise)portalApiPromise=portalStore().then(store=>createPortalApi({store,originAllowed,clientAddress,secureCookies:!local}));
+    return portalApiPromise;
+  }
+  const qaApi=createQaApi({clientAddress});
+  const MUSIC_MAP={
+    'hub.mp3':'01_calypso_hub_theme.ogg','arena.mp3':'04_derby_turbo_industrial.ogg','snake.mp3':'06_snake_retro_chip.ogg',
+    'breaker.mp3':'01_rooftop_breakbeat.ogg','rally.mp3':'04_schrottflitzer_arena.ogg','orbit.mp3':'05_orbit_dash_deep_space.ogg',
+    'salvage.mp3':'06_galactic_boss_omega.ogg','prism.mp3':'08_card_table_lounge.ogg','cloud.mp3':'07_minigolf_sunny_chill.ogg',
+    'tower.mp3':'04_derby_turbo_industrial.ogg','crystalrun.mp3':'02_crystal_run_3d_rush.ogg','newyork.mp3':'03_new_york_rush_beats.ogg',
+    'minigolf.mp3':'07_minigolf_sunny_chill.ogg','royal.mp3':'08_card_table_lounge.ogg'
+  };
+  const PUBLIC_MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg','.txt':'text/plain; charset=utf-8','.ico':'image/x-icon'};
+  function safePublicFile(root,rel){
+    if(!rel||rel.includes('\\')||rel.split('/').some(part=>!part||part==='.'||part==='..'))return null;
+    if(!/^[A-Za-z0-9._\/-]+$/.test(rel))return null;
+    const file=path.join(root,rel);
+    try{if(!fs.realpathSync(file).startsWith(fs.realpathSync(root)+path.sep))return null;if(!fs.statSync(file).isFile())return null;return file;}catch{return null;}
+  }
+  function servePublicAsset(req,res,pathname){
+    const prefix=pathname.startsWith('/portal/')?'/portal/':'/audio/';
+    const rel=pathname.slice(prefix.length);
+    const file=safePublicFile(path.join(__dirname,prefix.slice(1,-1)),rel);
+    const mime=file?PUBLIC_MIME[path.extname(file)]:null;
+    if(!file||!mime)return false;
+    return sendFile(req,res,file,{mime,cacheControl:/\.(html|js|css)$/.test(file)?'no-cache':'public, max-age=604800'});
+  }
+  function serveHtml5Game(req,res,url){
+    const match=url.pathname.match(/^\/spiele\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/(.*))?$/);
+    if(!match||!PortalCatalog.html5Ids.includes(match[1]))return false;
+    const slug=match[1],rest=match[2];
+    if(rest===undefined||rest===''){
+      if(!url.pathname.endsWith('/')){res.writeHead(302,{Location:'/spiele/'+slug+'/'});res.end();return true;}
+      const file=path.join(__dirname,'spiele',slug,'index.html');
+      if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:pageHeaders}))json(res,404,{error:'not_found'});
+      return true;
+    }
+    const file=safePublicFile(path.join(__dirname,'spiele',slug),rest);
+    const mime=file?PUBLIC_MIME[path.extname(file)]||({'.wasm':'application/wasm'}[path.extname(file)]):null;
+    if(!file||!mime){json(res,404,{error:'not_found'});return true;}
+    sendFile(req,res,file,{mime,cacheControl:/\.(html|js|css|json)$/.test(file)?'no-cache':'public, max-age=604800'});
+    return true;
+  }
   rooms.resolveCosmeticAccess=ws=>social.cosmeticAccess(ws);rooms.rankingsAvailable=()=>social.rankingsAvailable;rooms.saveSalvageRun=run=>social.saveSalvageRun(run);rooms.saveOnlineResult=run=>social.saveOnlineResult(run);
   function rate(map,key,max,windowMs){const now=Date.now(),old=map.get(key);if(!old||now>=old.end){if(map.size>10000){for(const [k,v]of map)if(now>=v.end)map.delete(k);if(map.size>10000)return false;}map.set(key,{count:1,end:now+windowMs});return true;}return ++old.count<=max;}
   // Expired connection-address counters must not wait for another request or
   // for a large map. A 60-second window is retained for at most one more heartbeat.
   function clearExpiredRates(){const now=Date.now();for(const map of [addresses,roomAttempts])for(const [ip,entry]of map)if(now>=entry.end)map.delete(ip);}
+  const schrottWss=new WebSocketServer({noServer:true,maxPayload:512*1024,perMessageDeflate:false});
+  const schrottRuntime=attachSchrottflitzer(schrottWss,options.schrottflitzer||{});
   server.on('upgrade',(req,socket,head)=>{
     let url;try{url=new URL(req.url,'http://internal');}catch{socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');return;}
-    if(url.pathname!=='/play'||!originAllowed(req.headers.origin)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
+    const origin=req.headers.origin;
+    const originOk=!origin||originAllowed(origin);
+    if(!originOk||(url.pathname!=='/play'&&url.pathname!=='/schrottflitzer')){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     const ip=clientAddress(req);
     // handleUpgrade is synchronous here (no asynchronous verifyClient). Only its
     // successful callback inserts a socket; failed handshakes retain no allowance.
     if(connections.size>=maxClients||[...connections].filter(ws=>ws.clientAddress===ip).length>=maxClientsPerAddress||!rate(addresses,ip,120,60000)){socket.end('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n');return;}
-    wss.handleUpgrade(req,socket,head,ws=>{ws.clientAddress=ip;wss.emit('connection',ws,req);});
+    const target=url.pathname==='/schrottflitzer'?schrottWss:wss;
+    target.handleUpgrade(req,socket,head,ws=>{ws.clientAddress=ip;target.emit('connection',ws,req);});
+  });
+  schrottWss.on('connection',ws=>{
+    connections.add(ws);ws.alive=true;ws.on('pong',()=>ws.alive=true);
+    ws.on('close',()=>connections.delete(ws));ws.on('error',()=>{});
   });
   wss.on('connection',ws=>{
     connections.add(ws);ws.alive=true;ws.messages={count:0,start:Date.now()};ws.on('pong',()=>ws.alive=true);safeSend(ws,{type:'hello',v:1});
@@ -515,7 +606,7 @@ function createServer(options={}){
   // Render routes traffic to the container network interface. Keep local tests
   // on loopback, but never let a production process bind only to localhost.
   const defaultHost=process.env.HOST||(process.env.NODE_ENV==='production'?'0.0.0.0':'127.0.0.1');
-  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();monitor.close();}};
+  return {server,rooms,wss,social,monitor,listen:(port=Number(process.env.PORT)||8080,host=defaultHost)=>new Promise(resolve=>server.listen(port,host,()=>resolve(server.address()))),close:async()=>{clearInterval(loop);clearInterval(heartbeat);addresses.clear();roomAttempts.clear();compressedCache.clear();compressInFlight.clear();compressedBytes=0;for(const ws of connections)ws.terminate();wss.close();await schrottRuntime.close();schrottWss.close();await new Promise(resolve=>server.close(resolve));await Promise.allSettled([...rooms.pendingRankings]);await social.close();if(portalStorePromise)await (await portalStorePromise).close();monitor.close();}};
 }
 if(require.main===module){const app=createServer();app.listen().then(a=>console.log(`Arcade room server listening on port ${a.port}`));for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));}
 module.exports={Rooms,createServer,SnakeDuel,TowerCoop,MinigolfDuel,SalvageCoop,OriginalArenaRelay,clientAddress};

@@ -1,0 +1,8 @@
+Calypso Arcade CC0 audio
+
+Hub UI sounds and optional music loops in this folder are original
+procedural CC0 1.0 Public Domain recordings approved for Calypso Arcade.
+They replace the withdrawn unlicensed /music/*.mp3 files.
+
+No third-party samples are included. Attribution is not required.
+Public credit: Calypso Arcade.

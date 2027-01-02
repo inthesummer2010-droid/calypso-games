@@ -30877,8 +30877,9 @@ function F_(i) {
   if (i) return i;
   const e = U_?.VITE_SERVER_URL;
   if (e) return e;
-  const t = typeof location < "u" && location.protocol === "https:", n = typeof location < "u" && location.hostname ? location.hostname : "localhost";
-  return `${t ? "wss" : "ws"}://${n}:8787`;
+  const t = typeof location < "u" && location.protocol === "https:";
+  const host = typeof location < "u" && location.host ? location.host : "localhost:8080";
+  return `${t ? "wss" : "ws"}://${host}/schrottflitzer`;
 }
 const ud = { blau: "Team Blau", koralle: "Team Koralle" };
 class O_ {

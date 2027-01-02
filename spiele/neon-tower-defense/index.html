@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Tower Defense — Calypso Arcade</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2300f5ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff2a85'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-badge">CALYPSO ARCADE</span>
+        <h1>NEON TOWER DEFENSE</h1>
+        <span id="mode-pill" class="pill">STANDARD</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><span class="label">WAVE</span><span id="hud-wave" class="val cyan">0 / 30</span></div>
+        <div class="stat"><span class="label">CREDITS</span><span id="hud-gold" class="val amber">160</span></div>
+        <div class="stat"><span class="label">CORE HP</span><span id="hud-lives" class="val magenta">20</span></div>
+        <div class="stat"><span class="label">KILLS</span><span id="hud-kills" class="val lime">0</span></div>
+      </div>
+      <div class="hud-controls">
+        <button id="btn-speed" class="ctrl-btn" title="Game Speed (F)">1x</button>
+        <button id="btn-emp" class="ctrl-btn emp-btn" title="EMP Shockwave (E)">EMP READY</button>
+        <button id="btn-wave" class="ctrl-btn primary" title="Start / Call Wave Early (Space)">START WAVE</button>
+        <button id="btn-mute" class="ctrl-btn icon-btn" title="Mute (M)">SFX ON</button>
+        <button id="btn-pause" class="ctrl-btn icon-btn" title="Pause (P / Esc)">PAUSE</button>
+      </div>
+    </header>
+
+    <div id="wave-preview-bar">
+      <span class="preview-title">NEXT WAVE:</span>
+      <div id="wave-preview-list"></div>
+      <span id="early-bonus-hint" class="early-hint"></span>
+    </div>
+
+    <main id="stage-wrap">
+      <div id="canvas-container">
+        <canvas id="game-canvas" width="960" height="600"></canvas>
+        <div id="toast" class="toast hidden"></div>
+      </div>
+
+      <aside id="sidebar">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>TOWER ARSENAL</h2>
+            <span class="hint">Keys 1-6</span>
+          </div>
+          <div id="tower-dock" class="tower-dock"></div>
+        </section>
+
+        <section id="inspector" class="panel">
+          <div class="panel-head">
+            <h2 id="insp-title">TACTICAL INFO</h2>
+            <span id="insp-tier" class="tier-badge hidden">T1</span>
+          </div>
+          <div id="insp-empty" class="insp-empty">
+            Select a tower below to place on dark circuit tiles, or click a placed tower to upgrade, retarget, or sell.
+          </div>
+          <div id="insp-body" class="insp-body hidden">
+            <div id="insp-desc" class="insp-desc"></div>
+            <div id="insp-stats" class="insp-stats"></div>
+            <div id="insp-actions" class="insp-actions">
+              <button id="btn-target" class="act-btn">TARGET: FIRST</button>
+              <button id="btn-upgrade" class="act-btn upgrade">UPGRADE</button>
+              <button id="btn-sell" class="act-btn sell">SELL</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel mini-keys">
+          <span><b>Space</b> Wave</span>
+          <span><b>E</b> EMP</span>
+          <span><b>F</b> Speed</span>
+          <span><b>U</b> Upgrade</span>
+          <span><b>S</b> Sell</span>
+          <span><b>M</b> Mute</span>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Title / Map Select Overlay -->
+    <div id="overlay-menu" class="overlay">
+      <div class="modal menu-modal">
+        <div class="modal-eyebrow">CALYPSO ARCADE PRESENTS</div>
+        <h2 class="modal-title">NEON TOWER DEFENSE</h2>
+        <p class="modal-sub">Defend the data core across 5 synthwave circuits, 30 handcrafted waves, Boss assaults, Endless Mode, and Daily Seeds.</p>
+
+        <div class="mode-row">
+          <button id="mode-standard" class="mode-btn active">30 WAVES</button>
+          <button id="mode-endless" class="mode-btn">ENDLESS</button>
+          <button id="mode-daily" class="mode-btn">DAILY SEED <span id="daily-date-tag"></span></button>
+        </div>
+
+        <div id="daily-banner" class="daily-banner hidden"></div>
+
+        <div id="map-grid" class="map-grid"></div>
+
+        <div class="menu-footer">
+          <button id="btn-play" class="cta-btn">DEPLOY DEFENSES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="overlay-pause" class="overlay hidden">
+      <div class="modal small-modal">
+        <div class="modal-eyebrow">SYSTEM PAUSED</div>
+        <h2 class="modal-title">TACTICAL STANDBY</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="cta-btn">RESUME</button>
+          <button id="btn-restart" class="ctrl-btn">RESTART MAP</button>
+          <button id="btn-to-menu" class="ctrl-btn">MAP SELECT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over / Victory Overlay -->
+    <div id="overlay-end" class="overlay hidden">
+      <div class="modal small-modal">
+        <div id="end-eyebrow" class="modal-eyebrow">MISSION REPORT</div>
+        <h2 id="end-title" class="modal-title">CORE BREACHED</h2>
+        <div id="end-stars" class="end-stars"></div>
+        <div id="end-stats" class="end-stats"></div>
+        <div class="modal-actions">
+          <button id="btn-endless-continue" class="cta-btn hidden">CONTINUE ENDLESS</button>
+          <button id="btn-end-retry" class="cta-btn">PLAY AGAIN</button>
+          <button id="btn-end-menu" class="ctrl-btn">MAP SELECT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

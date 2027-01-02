@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Galaxy Pinball | Calypso Arcade</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="layout">
+      <div class="table-wrap">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+
+      <aside class="side-panel">
+        <div class="brand-row">
+          <div>
+            <div class="brand-tag">CALYPSO ARCADE</div>
+            <h1 class="side-title">NEON GALAXY PINBALL</h1>
+          </div>
+          <div class="top-btns">
+            <button id="btnTheme" class="mini-btn" title="Switch Galaxy Theme">THEME</button>
+            <button id="btnMute" class="mini-btn" title="Mute (M)">SFX ON</button>
+            <button id="btnPause" class="mini-btn" title="Pause (P)">PAUSE</button>
+          </div>
+        </div>
+
+        <div class="score-box">
+          <div class="score-label">SCORE</div>
+          <div id="scoreVal" class="score-main">0</div>
+          <div class="score-sub-row">
+            <span>BEST: <strong id="bestVal">0</strong></span>
+            <span>BALL: <strong id="ballVal">1 / 3</strong></span>
+            <span>MULT: <strong id="multVal" class="accent">1x</strong></span>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <span class="s-lbl">COMBO</span>
+            <span id="comboVal" class="s-val">1x</span>
+          </div>
+          <div class="status-card">
+            <span class="s-lbl">BALLS LIVE</span>
+            <span id="liveBallsVal" class="s-val">1</span>
+          </div>
+          <div class="status-card">
+            <span class="s-lbl">TILT METER</span>
+            <div class="tilt-track"><div id="tiltFill" class="tilt-fill" style="width:0%"></div></div>
+          </div>
+          <div class="status-card">
+            <span class="s-lbl">THEME</span>
+            <span id="themeNameVal" class="s-val small">Nebula Core</span>
+          </div>
+        </div>
+
+        <div class="missions-box">
+          <div class="box-title">COSMIC MISSIONS</div>
+          <div id="missionList" class="mission-list"></div>
+        </div>
+
+        <div class="event-banner" id="eventBanner">HOLD SPACE OR LAUNCH TO FIRE PLUNGER</div>
+
+        <div class="controls-card">
+          <div><strong>A / Left:</strong> Left Flipper</div>
+          <div><strong>D / Right:</strong> Right Flipper</div>
+          <div><strong>Space / Down:</strong> Plunger</div>
+          <div><strong>Shift:</strong> Nudge (Tilt Risk)</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Touch Bar -->
+    <div id="touchBar" class="touch-bar hidden">
+      <button id="tLeft" class="t-btn flip">LEFT FLIPPER</button>
+      <button id="tNudge" class="t-btn small">NUDGE</button>
+      <button id="tLaunch" class="t-btn launch">LAUNCH</button>
+      <button id="tRight" class="t-btn flip">RIGHT FLIPPER</button>
+    </div>
+
+    <!-- Start Menu Overlay -->
+    <div id="menuOverlay" class="overlay">
+      <div class="modal">
+        <div class="brand-tag">CALYPSO ARCADE</div>
+        <h2 class="modal-title">NEON GALAXY PINBALL</h2>
+        <p class="modal-sub">Multi-Ball Cosmic Arcade Table with Warp Ramp &amp; Black Hole Singularity</p>
+
+        <div class="stats-strip">
+          <span>HIGH SCORE: <strong id="menuBest">0</strong></span>
+          <span>BEST COMBO: <strong id="menuBestCombo">1x</strong></span>
+          <span>MISSIONS CLEARED: <strong id="menuMissions">0</strong></span>
+        </div>
+
+        <div class="theme-picker">
+          <label>SELECT GALAXY THEME</label>
+          <div id="themeButtons" class="pill-row"></div>
+        </div>
+
+        <button id="btnStart" class="primary-btn">LAUNCH TABLE</button>
+
+        <div class="modal-hints">
+          <span><strong>A / Left</strong> &amp; <strong>D / Right</strong> Flippers</span>
+          <span><strong>Space / Down</strong> Plunger</span>
+          <span><strong>Shift</strong> Nudge</span>
+          <span><strong>P</strong> Pause</span>
+          <span><strong>M</strong> Mute</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="modal compact">
+        <h2 class="modal-title">TABLE PAUSED</h2>
+        <div class="btn-stack">
+          <button id="btnResume" class="primary-btn">RESUME</button>
+          <button id="btnRestart" class="secondary-btn">NEW GAME</button>
+          <button id="btnToMenu" class="secondary-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="endOverlay" class="overlay hidden">
+      <div class="modal compact">
+        <div class="brand-tag">TABLE COMPLETE</div>
+        <h2 class="modal-title">COSMIC RUN FINISHED</h2>
+        <div id="endSummary" class="end-summary"></div>
+        <div class="btn-stack">
+          <button id="btnPlayAgain" class="primary-btn">PLAY AGAIN</button>
+          <button id="btnEndMenu" class="secondary-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+`events.ts`: EventCursor verbraucht monotone Ereignis-IDs innerhalb einer Partiekennung genau einmal, auch bei wiederholten/veralteten Snapshots. Das Rendering verwendet denselben Cursor lokal. Protokoll, Interpolation und Verbindungsverwaltung folgen in Phase 6. `server/index.ts` bleibt ein ausdrücklicher WS-Platzhalter; lokale Kämpfe benötigen ihn nicht.

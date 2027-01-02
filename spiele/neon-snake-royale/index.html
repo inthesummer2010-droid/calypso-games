@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Snake Royale — Calypso Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ff3ea5' stroke-width='4'/%3E%3Ccircle cx='28' cy='32' r='10' fill='%2300f0ff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="stat-pill">
+          <span class="stat-label">MASS</span>
+          <span id="hudMass" class="stat-value">100</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">KILLS</span>
+          <span id="hudKills" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" id="hudModeLabel">ALIVE</span>
+          <span id="hudModeValue" class="stat-value">13</span>
+        </div>
+        <div class="stat-pill" id="hudTimerPill">
+          <span class="stat-label">TIME</span>
+          <span id="hudTimer" class="stat-value">00:00</span>
+        </div>
+        <div id="powerupBars" class="powerup-bars"></div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="leaderboard-card">
+          <div class="lb-title">LEADERBOARD</div>
+          <ol id="leaderboardList" class="lb-list"></ol>
+          <div id="playerRankRow" class="lb-player-rank"></div>
+        </div>
+        <div class="hud-actions">
+          <button id="btnMute" class="icon-btn" title="Mute (M)">🔊</button>
+          <button id="btnPause" class="icon-btn" title="Pause (P)">⏸</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="boost-wrap">
+          <span class="boost-label">TURBO BOOST [SPACE / CLICK]</span>
+          <div class="boost-bar-bg"><div id="boostBarFill" class="boost-bar-fill"></div></div>
+        </div>
+        <div class="controls-hint">Steer: Mouse / Touch / A-D / Arrows · Boost: Hold Click or Space · M: Mute · P: Pause</div>
+      </div>
+
+      <button id="touchBoostBtn" class="touch-boost-btn">BOOST</button>
+    </div>
+
+    <!-- Storm / Kill Feed Banner -->
+    <div id="killFeed" class="kill-feed"></div>
+    <div id="bannerAlert" class="banner-alert hidden"></div>
+
+    <!-- Main Menu Overlay -->
+    <div id="menuOverlay" class="overlay">
+      <div class="menu-panel">
+        <div class="brand-badge">CALYPSO ARCADE</div>
+        <h1 class="game-title">NEON SNAKE <span>ROYALE</span></h1>
+        <p class="subtitle">360° Neon Hex-Arena Battle Royale · 12 Rival AI Snakes · 4 Power-Ups · 10 Skins</p>
+
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-card active" data-mode="royale">
+            <div class="mode-name">Arena Royale</div>
+            <div class="mode-desc">Shrinking neon storm ring. Last snake standing wins!</div>
+          </button>
+          <button class="mode-card" data-mode="blitz">
+            <div class="mode-name">2-Minute Blitz</div>
+            <div class="mode-desc">Non-stop respawning rivals. Max mass &amp; kills in 120s!</div>
+          </button>
+          <button class="mode-card" data-mode="daily">
+            <div class="mode-name">Daily Seed</div>
+            <div class="mode-desc" id="dailySeedLabel">Today's fixed arena seed</div>
+          </button>
+        </div>
+
+        <div class="skin-section">
+          <div class="section-header">
+            <span>NEON SKINS (<span id="skinCount">3/10</span> UNLOCKED)</span>
+            <span id="selectedSkinName" class="skin-selected-label">Cyber Cyan</span>
+          </div>
+          <div id="skinGrid" class="skin-grid"></div>
+        </div>
+
+        <div class="records-row">
+          <div class="record-box"><span>BEST MASS</span><strong id="recBestMass">0</strong></div>
+          <div class="record-box"><span>ROYALE WINS</span><strong id="recWins">0</strong></div>
+          <div class="record-box"><span>TOTAL KILLS</span><strong id="recKills">0</strong></div>
+          <div class="record-box"><span>DAILY BEST</span><strong id="recDaily">0</strong></div>
+        </div>
+
+        <div class="menu-footer">
+          <button id="btnPlay" class="primary-btn">ENTER ARENA</button>
+          <button id="btnMenuMute" class="secondary-btn">Sound: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2>PAUSED</h2>
+        <p class="modal-sub">Take a breather — the hex arena awaits.</p>
+        <div class="modal-actions">
+          <button id="btnResume" class="primary-btn">RESUME</button>
+          <button id="btnRestartPause" class="secondary-btn">RESTART</button>
+          <button id="btnQuitPause" class="secondary-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over / Victory Overlay -->
+    <div id="endOverlay" class="overlay hidden">
+      <div class="modal-card">
+        <div id="endBadge" class="end-badge">ELIMINATED</div>
+        <h2 id="endTitle">ARENA RUN COMPLETE</h2>
+        <p id="endReason" class="modal-sub"></p>
+        <div class="end-stats-grid">
+          <div class="record-box"><span>FINAL MASS</span><strong id="endMass">0</strong></div>
+          <div class="record-box"><span>ELIMINATIONS</span><strong id="endKills">0</strong></div>
+          <div class="record-box"><span>FINAL RANK</span><strong id="endRank">#1</strong></div>
+          <div class="record-box"><span>SURVIVED</span><strong id="endTime">00:00</strong></div>
+        </div>
+        <div id="unlockToast" class="unlock-toast hidden"></div>
+        <div class="modal-actions">
+          <button id="btnPlayAgain" class="primary-btn">PLAY AGAIN</button>
+          <button id="btnBackMenu" class="secondary-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="skins.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

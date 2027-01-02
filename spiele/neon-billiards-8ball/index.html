@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Billiards 8-Ball | Calypso Arcade</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23050a18' stroke='%2300f0ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff2bd6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <div class="brand">NEON BILLIARDS <span>8-BALL</span></div>
+        <div class="pill" id="hud-mode">VS AI (ROOKIE)</div>
+        <div class="pill turn-pill" id="hud-turn">PLAYER 1 TURN</div>
+      </div>
+      <div class="hud-center">
+        <div class="stat"><span class="lbl">SCORE</span><strong id="hud-score">0</strong></div>
+        <div class="stat"><span class="lbl">CREDITS</span><strong id="hud-credits">150</strong></div>
+        <div class="stat"><span class="lbl">SHOTS</span><strong id="hud-shots">0</strong></div>
+        <div class="stat"><span class="lbl">GROUP</span><strong id="hud-group">OPEN</strong></div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-shop" title="Cues &amp; Tables">SHOP</button>
+        <button class="icon-btn" id="btn-mute" title="Mute (M)">SFX ON</button>
+        <button class="icon-btn" id="btn-pause" title="Pause (P)">PAUSE</button>
+      </div>
+    </header>
+
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- Spin & Power side dock -->
+      <div id="shot-dock" class="hidden">
+        <div class="dock-card">
+          <div class="dock-title">SPIN / ENGLISH</div>
+          <canvas id="spin-canvas" width="84" height="84" title="Click or drag to set spin"></canvas>
+          <button id="btn-reset-spin" class="mini-btn">CENTER</button>
+        </div>
+        <div class="dock-card">
+          <div class="dock-title">POWER</div>
+          <div id="power-bar-wrap"><div id="power-bar-fill"></div></div>
+          <div id="power-pct">0%</div>
+        </div>
+      </div>
+
+      <!-- Mobile / Touch Controls -->
+      <div id="touch-controls" class="hidden">
+        <div class="touch-group">
+          <button class="t-btn" id="t-left">&#9664; AIM</button>
+          <button class="t-btn" id="t-fine">FINE</button>
+          <button class="t-btn" id="t-right">AIM &#9654;</button>
+        </div>
+        <div class="touch-group">
+          <button class="t-btn shoot-btn" id="t-shoot">HOLD TO SHOOT</button>
+        </div>
+      </div>
+
+      <!-- Main Menu Overlay -->
+      <div id="menu-overlay" class="overlay">
+        <div class="panel menu-panel">
+          <div class="badge">CALYPSO ARCADE ORIGINAL</div>
+          <h1>NEON BILLIARDS <span>8-BALL</span></h1>
+          <p class="subtitle">Precision 2D elastic physics, ghost-ball deflection, English spin &amp; 12 Neon Trick Shots.</p>
+
+          <div class="mode-grid">
+            <button class="mode-btn primary" data-action="ai-rookie">
+              <strong>CLASSIC 8-BALL</strong>
+              <span>vs Rookie AI</span>
+            </button>
+            <button class="mode-btn" data-action="ai-hustler">
+              <strong>HUSTLER TIER</strong>
+              <span>vs Smart AI</span>
+            </button>
+            <button class="mode-btn" data-action="ai-pro">
+              <strong>CYBER PRO</strong>
+              <span>vs Master AI</span>
+            </button>
+            <button class="mode-btn accent" data-action="2p">
+              <strong>2P LOCAL MATCH</strong>
+              <span>Pass-and-Play</span>
+            </button>
+            <button class="mode-btn gold" data-action="tricks">
+              <strong>12 TRICK SHOTS</strong>
+              <span id="menu-trick-progress">0 / 12 Cleared</span>
+            </button>
+            <button class="mode-btn" data-action="shop">
+              <strong>NEON GARAGE</strong>
+              <span>6 Cues &amp; 6 Tables</span>
+            </button>
+          </div>
+
+          <div class="controls-hint">
+            <span><strong>Mouse / Touch:</strong> Aim &amp; drag back to shoot</span>
+            <span><strong>Keyboard:</strong> A/D Aim &bull; Shift Fine &bull; Space Hold/Shoot &bull; P Pause &bull; M Mute</span>
+          </div>
+          <div class="career-bar" id="menu-career">Wins: 0 &bull; Credits: 150 &bull; Best Streak: 0</div>
+        </div>
+      </div>
+
+      <!-- Trick Shot Selector Overlay -->
+      <div id="trick-overlay" class="overlay hidden">
+        <div class="panel wide-panel">
+          <div class="panel-head">
+            <h2>12 NEON TRICK-SHOT CHALLENGES</h2>
+            <button class="mini-btn" id="btn-close-tricks">BACK</button>
+          </div>
+          <div id="trick-grid" class="trick-grid"></div>
+        </div>
+      </div>
+
+      <!-- Shop Overlay -->
+      <div id="shop-overlay" class="overlay hidden">
+        <div class="panel wide-panel">
+          <div class="panel-head">
+            <h2>NEON CUES &amp; TABLES <span id="shop-credits-lbl"></span></h2>
+            <button class="mini-btn" id="btn-close-shop">BACK</button>
+          </div>
+          <div class="shop-section-title">NEON CUES (6)</div>
+          <div id="shop-cues" class="shop-grid"></div>
+          <div class="shop-section-title">NEON TABLES (6)</div>
+          <div id="shop-tables" class="shop-grid"></div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel small-panel">
+          <h2>GAME PAUSED</h2>
+          <div class="btn-col">
+            <button class="mode-btn primary" id="btn-resume">RESUME MATCH</button>
+            <button class="mode-btn" id="btn-restart">RESTART RACK</button>
+            <button class="mode-btn" id="btn-to-menu">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="panel small-panel">
+          <div class="badge" id="res-badge">MATCH COMPLETE</div>
+          <h2 id="res-title">VICTORY!</h2>
+          <p id="res-desc" class="subtitle"></p>
+          <div class="res-stats" id="res-stats"></div>
+          <div class="btn-col">
+            <button class="mode-btn primary" id="btn-res-next">PLAY AGAIN</button>
+            <button class="mode-btn" id="btn-res-menu">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
