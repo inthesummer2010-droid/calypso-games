@@ -1011,11 +1011,17 @@
       e.preventDefault();
       beginCharge();
     }
-    if (e.code === "ArrowLeft" || e.code === "KeyA") { pointerSteerX = null; steerLeft = true; }
-    if (e.code === "ArrowRight" || e.code === "KeyD") { pointerSteerX = null; steerRight = true; }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { e.preventDefault(); pointerSteerX = null; steerLeft = true; }
+    if (e.code === "ArrowRight" || e.code === "KeyD") { e.preventDefault(); pointerSteerX = null; steerRight = true; }
     if (e.code === "KeyE") sellAllFish();
     if (e.code === "KeyU") { appState = "paused"; openShop(); }
     if (e.code === "KeyC") { appState = "paused"; openCodex(); }
+  });
+  window.addEventListener("blur", () => {
+    steerLeft = false;
+    steerRight = false;
+    holdingAction = false;
+    if (phase === "charging") { phase = "idle"; power = 0; }
   });
 
   window.addEventListener("keyup", (e) => {

@@ -1121,6 +1121,7 @@
   // Input listeners
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyM") {
       audio.setMuted(!audio.muted);
       save.muted = audio.muted;
@@ -1137,6 +1138,7 @@
     }
   });
   window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+  window.addEventListener("blur", () => { for (const key of Object.keys(keys)) keys[key] = false; });
 
   canvas.addEventListener("mousedown", (e) => {
     if (screen !== "playing") return;

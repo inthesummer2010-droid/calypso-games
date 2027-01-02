@@ -1085,6 +1085,7 @@
   // Keyboard controls
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyM") {
       const m = window.BilliardsAudio.toggleMute();
       document.getElementById("btn-mute").textContent = m ? "SFX OFF" : "SFX ON";
@@ -1115,6 +1116,7 @@
       executeShot(aimAngle, power, spin.x, spin.y);
     }
   });
+  window.addEventListener("blur", () => { for (const key of Object.keys(keys)) keys[key] = false; charging = false; });
 
   // Touch buttons
   function bindTouch(id, key) {

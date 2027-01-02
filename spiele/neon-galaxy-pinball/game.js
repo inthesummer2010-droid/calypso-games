@@ -846,6 +846,7 @@
     if (e.code === "KeyD" || e.code === "ArrowRight") rightFlipHeld = false;
     if (e.code === "Space" || e.code === "ArrowDown") releasePlunger();
   });
+  window.addEventListener("blur", () => { leftFlipHeld = false; rightFlipHeld = false; plungerHeld = false; });
 
   // Touch controls
   function bindHold(id, onDown, onUp) {

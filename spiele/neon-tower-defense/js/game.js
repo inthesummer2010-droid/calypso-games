@@ -215,6 +215,7 @@
       });
 
       window.addEventListener("keydown", (e) => this.onKeyDown(e));
+      window.addEventListener("blur", () => { if (this.state === "playing") this.togglePause(true); });
     }
 
     setMenuMode(mode) {
@@ -827,6 +828,7 @@
       if (e.repeat) return;
       const k = e.key.toLowerCase();
       if (k === "m") { this.toggleMute(); return; }
+      if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) e.preventDefault();
       if (k === "p" || k === "escape") {
         if (this.state === "playing" && (this.placingType || this.selectedTower) && k === "escape") {
           this.placingType = null;

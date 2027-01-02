@@ -274,8 +274,8 @@
   // Pointer & Keyboard Input
   canvas.addEventListener("mousemove", (e) => {
     const rect = canvas.getBoundingClientRect();
-    input.pointerX = e.clientX - rect.left;
-    input.pointerY = e.clientY - rect.top;
+    input.pointerX = (e.clientX - rect.left) * (width / Math.max(1, rect.width));
+    input.pointerY = (e.clientY - rect.top) * (height / Math.max(1, rect.height));
     input.pointerActive = true;
   });
   canvas.addEventListener("mousedown", (e) => {
@@ -290,16 +290,18 @@
     AudioMgr.unlock();
     if (e.touches.length > 0) {
       const t = e.touches[0];
-      input.pointerX = t.clientX;
-      input.pointerY = t.clientY;
+      const rect = canvas.getBoundingClientRect();
+      input.pointerX = (t.clientX - rect.left) * (width / Math.max(1, rect.width));
+      input.pointerY = (t.clientY - rect.top) * (height / Math.max(1, rect.height));
       input.pointerActive = true;
     }
   }, { passive: true });
   canvas.addEventListener("touchmove", (e) => {
     if (e.touches.length > 0) {
       const t = e.touches[0];
-      input.pointerX = t.clientX;
-      input.pointerY = t.clientY;
+      const rect = canvas.getBoundingClientRect();
+      input.pointerX = (t.clientX - rect.left) * (width / Math.max(1, rect.width));
+      input.pointerY = (t.clientY - rect.top) * (height / Math.max(1, rect.height));
       input.pointerActive = true;
     }
   }, { passive: true });
@@ -316,6 +318,7 @@
     AudioMgr.unlock();
     const k = e.key.toLowerCase();
     input.keys[k] = true;
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
     if (k === "m") {
       toggleMuteAll();
     } else if (k === "p" || k === "escape") {
@@ -326,6 +329,12 @@
   });
   window.addEventListener("keyup", (e) => {
     input.keys[e.key.toLowerCase()] = false;
+  });
+  window.addEventListener("blur", () => {
+    input.keys = {};
+    input.mouseDown = false;
+    input.touchBoost = false;
+    input.pointerActive = false;
   });
 
   function togglePause(force) {

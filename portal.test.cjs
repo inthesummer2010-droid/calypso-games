@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http');
 const {createServer}=require('./server.cjs');
 const Catalog=require('./portal-catalog.js');
 const Recommend=require('./portal-recommend.js');
@@ -45,6 +45,17 @@ test('portal pages, html5 games, votes, rankings and legal routes respond cleanl
     assert.match(home,/Light mode/);
     assert.match(home,/data-theme="dark"/);
     assert.match(home,/Account &amp; Profile/);
+    assert.doesNotMatch(home,/qa-review/);
+    const qaPage=await get('/qa-review');
+    assert.equal(qaPage.status,200);
+    assert.match(await qaPage.text(),/QA-Review/);
+    const qaLocal=await get('/api/qa-bugs');
+    assert.equal(qaLocal.status,200);
+    const qaRemote=await new Promise((resolve,reject)=>{
+      const req=http.get({hostname:'127.0.0.1',port:addr.port,path:'/api/qa-bugs',headers:{Host:'calypso-games.onrender.com'}},res=>{res.resume();resolve(res.statusCode);});
+      req.on('error',reject);
+    });
+    assert.equal(qaRemote,403);
     const bootRes=await get('/api/portal/bootstrap');
     const boot=await bootRes.json();
     assert.equal(boot.catalog.length,Catalog.games.length);

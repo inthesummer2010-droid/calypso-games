@@ -7,6 +7,7 @@ const {createPortalStore}=require('./portal-store.cjs');
 const {createPortalApi}=require('./portal-api.cjs');
 const PortalCatalog=require('./portal-catalog.js');
 const {attachSchrottflitzer}=require('./schrottflitzer-server.cjs');
+const {createQaApi}=require('./qa-api.cjs');
 const {Model:SalvageModel}=require('./neon-salvage-model.js');
 const SalvageChallenges=require('./neon-salvage-challenges.js');
 const {isIP}=require('node:net');
@@ -444,6 +445,7 @@ function createServer(options={}){
     }
     if(url.pathname.startsWith('/social/')){social.handle(req,res,url).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});else res.end();});return;}
     if(url.pathname.startsWith('/api/portal/')){Promise.resolve(url.pathname==='/api/portal/rankings'?social.ready:null).then(()=>portalApi()).then(api=>api.handle(req,res,url)).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});});return;}
+    if(url.pathname==='/api/qa-bugs'){qaApi.handle(req,res,url).catch(()=>{if(!res.headersSent)json(res,503,{error:'unavailable'});});return;}
     if(url.pathname==='/rooms/public'){
       const origin=req.headers.origin;if(origin&&!originAllowed(origin)){json(res,403,{error:'forbidden'});return;}
       if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
@@ -484,6 +486,11 @@ function createServer(options={}){
     if(serveHtml5Game(req,res,url))return;
     if(url.pathname==='/health'){sendJson(req,res,200,{ok:true,protocol:1});return;}
     if(url.pathname==='/online-config.json'){sendJson(req,res,200,{serverUrl:wsUrl(),schrottflitzerServerUrl:wsUrl().replace(/\/play$/,'/schrottflitzer'),siteUrl:site.href});return;}
+    if(url.pathname==='/qa-review'||url.pathname==='/qa-review/'){
+      const file=path.join(__dirname,'portal','qa-review.html');
+      if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin','X-Robots-Tag':'noindex, nofollow',...pageHeaders}}))json(res,503,{error:'QA review is unavailable.'});
+      return;
+    }
     if(url.pathname==='/'||url.pathname==='/index.html'||url.pathname==='/rankings'||url.pathname==='/profile'||url.pathname==='/lobby'||url.pathname==='/achievements'||/^\/play\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(url.pathname)){
       const file=path.join(__dirname,'portal','index.html');
       if(!sendFile(req,res,file,{mime:'text/html; charset=utf-8',cacheControl:'no-cache',extraHeaders:{'Referrer-Policy':'strict-origin-when-cross-origin',...pageHeaders}}))json(res,503,{error:'Portal is unavailable.'});
@@ -508,6 +515,7 @@ function createServer(options={}){
     if(!portalApiPromise)portalApiPromise=portalStore().then(store=>createPortalApi({store,originAllowed,clientAddress,secureCookies:!local}));
     return portalApiPromise;
   }
+  const qaApi=createQaApi({clientAddress});
   const MUSIC_MAP={
     'hub.mp3':'01_calypso_hub_theme.ogg','arena.mp3':'04_derby_turbo_industrial.ogg','snake.mp3':'06_snake_retro_chip.ogg',
     'breaker.mp3':'01_rooftop_breakbeat.ogg','rally.mp3':'04_schrottflitzer_arena.ogg','orbit.mp3':'05_orbit_dash_deep_space.ogg',

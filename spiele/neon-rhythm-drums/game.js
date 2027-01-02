@@ -608,6 +608,7 @@
       hitLane(laneIdx);
       return;
     }
+    if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyP" || e.code === "Escape") {
       togglePause();
     } else if (e.code === "KeyM") {
@@ -615,6 +616,7 @@
       ui.btnMute.textContent = m ? "MUTED" : "SFX ON";
     }
   });
+  window.addEventListener("blur", () => { if (state === "playing") togglePause(); });
 
   // Pad click / touch listeners
   ui.drumPads.querySelectorAll(".pad-btn").forEach((btn) => {
@@ -629,7 +631,7 @@
   canvas.addEventListener("pointerdown", (e) => {
     if (state !== "playing") return;
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = (e.clientX - rect.left) * (width / Math.max(1, rect.width));
     const g = getHighwayGeometry();
     if (x >= g.left && x <= g.left + g.hw) {
       const lane = Math.min(3, Math.max(0, Math.floor((x - g.left) / g.laneW)));

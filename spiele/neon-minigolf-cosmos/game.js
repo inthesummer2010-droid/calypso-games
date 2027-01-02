@@ -1432,6 +1432,7 @@
   // Keyboard controls
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyM") {
       audio.setMuted(!audio.muted);
       save.muted = audio.muted;
@@ -1464,6 +1465,7 @@
       shootBall(aimAngle, aimPower);
     }
   });
+  window.addEventListener("blur", () => { for (const key of Object.keys(keys)) keys[key] = false; spaceCharging = false; });
 
   // Touch Bar Buttons
   let touchHoldInterval = null;

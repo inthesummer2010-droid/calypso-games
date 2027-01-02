@@ -27,7 +27,7 @@
     pause(){if(this.phase==='playing'){this.phase='paused';this.sound('pause');}}
     resume(){if(this.phase==='paused'){this.phase='playing';this.sound('resume');}}
     finish(){if(this.reported)return;this.reported=true;this.phase='over';this.winner=this.scores[0]>=7?0:1;this.sound('win',this.winner);this.options.onRoundEnd?.({won:this.winner===0,solo:this.solo,difficulty:this.difficulty,hits:this.hits,rally:this.longest,score:this.scores[0],opponent:this.scores[1],seconds:Math.floor(this.elapsed)});}
-    update(dt,input={}){if(this.phase!=='playing')return;dt=clamp(dt,0,.1);const steps=Math.ceil(dt*180);if(!steps)return;for(let j=0;j<steps&&this.phase==='playing';j++)this.step(dt/steps,input);}
+    update(dt,input={}){if(this.phase!=='playing')return;dt=clamp(dt,0,.05);const steps=Math.ceil(dt*180);if(!steps)return;for(let j=0;j<steps&&this.phase==='playing';j++)this.step(dt/steps,input);}
     step(dt,input){
       this.elapsed+=dt;const half=this.paddleWidth/2;
       for(let p=0;p<2;p++){
@@ -57,7 +57,7 @@
     resume(){if(this.phase==='paused'){this.phase='playing';this.sound('resume');}}
     activate(){if(this.phase!=='playing'||this.cooldown>0)return false;this.shield=1.6;this.cooldown=7;this.sound('orbit_shield');return true;}
     finish(){if(this.reported)return;this.reported=true;this.phase='over';this.sound('gameover');this.options.onRoundEnd?.({score:this.score,stars:this.stars,seconds:Math.floor(this.time),combo:this.maxCombo});}
-    update(dt,input={}){if(this.phase!=='playing')return;dt=clamp(dt,0,.1);const steps=Math.ceil(dt*120);if(!steps)return;for(let j=0;j<steps&&this.phase==='playing';j++)this.step(dt/steps,input);}
+    update(dt,input={}){if(this.phase!=='playing')return;dt=clamp(dt,0,.05);const steps=Math.ceil(dt*120);if(!steps)return;for(let j=0;j<steps&&this.phase==='playing';j++)this.step(dt/steps,input);}
     step(dt,input){
       this.time+=dt;for(const k of ['cooldown','shield','invincible'])this[k]=Math.max(0,this[k]-dt);
       let dx=input.x||0,dy=input.y||0;const len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len;}
@@ -321,7 +321,7 @@
       this.listen(window,'keydown',e=>this.key(e,true),true);this.listen(window,'keyup',e=>this.key(e,false),true);
       this.listen(this.canvas,'pointerdown',e=>this.pointer(e,'down'));this.listen(this.canvas,'pointermove',e=>this.pointer(e,'move'));this.listen(this.canvas,'pointerup',e=>this.pointer(e,'up'));this.listen(this.canvas,'pointercancel',e=>this.pointer(e,'up'));this.listen(this.canvas,'lostpointercapture',e=>this.pointer(e,'up'));
       this.resize();this.refresh();this.menuButtons()[0]?.focus();this.lastTime=performance.now();
-      const frame=now=>{if(this.closed)return;const dt=clamp((now-this.lastTime)/1000,0,.1);this.lastTime=now;this.update(dt);this.draw();this.raf=requestAnimationFrame(frame);};this.raf=requestAnimationFrame(frame);
+      const frame=now=>{if(this.closed)return;const dt=clamp((now-this.lastTime)/1000,0,.05);this.lastTime=now;this.update(dt);this.draw();this.raf=requestAnimationFrame(frame);};this.raf=requestAnimationFrame(frame);
     }
     get title(){return this.kind==='rally'?'Neon Rally':'Orbit Dash';}
     tr(key){return (COPY[this.options.language?.()]||COPY.de)[key]||key;}

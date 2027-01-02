@@ -50,6 +50,7 @@
 !portal-store.cjs
 !portal-api.cjs
 !schrottflitzer-server.cjs
+!qa-api.cjs
 !schrottflitzer-online
 !schrottflitzer-online/dist
 !schrottflitzer-online/dist/roomServer.cjs

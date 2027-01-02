@@ -1102,6 +1102,12 @@
     }
   });
   window.addEventListener("keyup", (e) => keys.delete(e.code));
+  window.addEventListener("blur", () => {
+    keys.clear();
+    touchId = null;
+    joyVec = { x: 0, y: 0 };
+    joystickBase.classList.add("hidden");
+  });
 
   canvas.addEventListener("touchstart", (e) => {
     if (state !== "playing" || touchId !== null) return;

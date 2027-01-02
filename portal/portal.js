@@ -328,6 +328,7 @@
         doc.head.appendChild(style);
       }
       frame.contentWindow.dispatchEvent(new Event('resize'));
+      frame.contentWindow.focus();
     }catch{}
   }
   function fullscreenElement(){
@@ -433,7 +434,14 @@
   $('schrottOnlineBtn').addEventListener('click',()=>{sfx('ui_click');openGame('schrottflitzer');setTimeout(()=>$('onlineGameBtn').click(),800);});
   window.addEventListener('popstate',route);
   window.addEventListener('pagehide',()=>{finishPlay();});
-  frame.addEventListener('load',()=>{muteFrame(state.muted);fitFrame();});
+  frame.addEventListener('load',()=>{muteFrame(state.muted);fitFrame();try{frame.contentWindow.focus();}catch{}});
+  frame.addEventListener('pointerdown',()=>{try{frame.contentWindow.focus();}catch{}});
+  window.addEventListener('keydown',e=>{
+    if(playView.classList.contains('hidden'))return;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && document.activeElement!==frame){
+      try{frame.contentWindow.focus();}catch{}
+    }
+  });
 
   applyTheme(state.theme);
   api('/api/portal/bootstrap').then(data=>{

@@ -1274,6 +1274,7 @@
   // Keyboard
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyM") {
       const m = audio.toggleMute();
       btnMute.textContent = m ? "🔇" : "🔊";
@@ -1306,6 +1307,7 @@
     keys[e.code] = false;
     if (e.code === "ShiftLeft" || e.code === "ShiftRight") holdingBreath = false;
   });
+  window.addEventListener("blur", () => { for (const key of Object.keys(keys)) keys[key] = false; holdingBreath = false; });
 
   // UI Buttons
   document.getElementById("btnPlayStage").addEventListener("click", () => {

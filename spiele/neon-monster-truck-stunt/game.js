@@ -1157,8 +1157,9 @@
   // Event listeners
   window.addEventListener("keydown", (e) => {
     AUDIO.unlock();
-    if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = true;
-    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+    if (e.code === "ArrowRight" || e.code === "KeyD") { keys.right = true; }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { keys.left = true; }
     if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") {
       if (state === "playing") e.preventDefault();
       keys.nitro = true;
@@ -1186,6 +1187,7 @@
     if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
     if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") keys.nitro = false;
   });
+  window.addEventListener("blur", () => { keys.left = false; keys.right = false; keys.nitro = false; });
 
   // Touch buttons
   function bindTouch(id, keyName) {

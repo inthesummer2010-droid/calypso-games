@@ -252,6 +252,12 @@
   function screenToWorld(cx, cy) {
     return { x: (cx - viewOffX) / viewScale, y: (cy - viewOffY) / viewScale };
   }
+  function pointerToWorld(e) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) * (window.innerWidth / Math.max(1, rect.width));
+    const cy = (e.clientY - rect.top) * (window.innerHeight / Math.max(1, rect.height));
+    return screenToWorld(cx, cy);
+  }
 
   function renderArenaButtons() {
     arenaButtons.innerHTML = "";
@@ -855,6 +861,7 @@
 
   window.addEventListener("keydown", (e) => {
     keys[e.code] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
     if (e.code === "KeyM") { profile.muted = !profile.muted; saveProfile(); syncMuteUI(); }
     else if (e.code === "KeyP" || e.code === "Escape") {
       if (state === "playing") { state = "paused"; pauseOverlay.classList.remove("hidden"); }
@@ -873,9 +880,10 @@
     }
   });
   window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+  window.addEventListener("blur", () => { for (const key of Object.keys(keys)) keys[key] = false; mouse.down = false; });
 
-  canvas.addEventListener("mousemove", (e) => { const pt = screenToWorld(e.clientX, e.clientY); mouse.x = pt.x; mouse.y = pt.y; });
-  canvas.addEventListener("mousedown", (e) => { if (e.button === 0) { mouse.down = true; const pt = screenToWorld(e.clientX, e.clientY); mouse.x = pt.x; mouse.y = pt.y; } });
+  canvas.addEventListener("mousemove", (e) => { const pt = pointerToWorld(e); mouse.x = pt.x; mouse.y = pt.y; });
+  canvas.addEventListener("mousedown", (e) => { if (e.button === 0) { mouse.down = true; const pt = pointerToWorld(e); mouse.x = pt.x; mouse.y = pt.y; } });
   window.addEventListener("mouseup", () => { mouse.down = false; });
 
   function bindStick(elId, knobId, side) {
